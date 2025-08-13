@@ -82,10 +82,17 @@
     <categoryEntry name="Engineer" id="fea7-21e6-bb88-f8ed" hidden="false"/>
     <categoryEntry name="Crewed Weapon" id="0210-dcc7-546b-3981" hidden="false"/>
     <categoryEntry name="Specialist" id="65b3-23be-2255-a9f6" hidden="false"/>
-    <categoryEntry name="Field Gun" id="6458-4093-473e-e12f" hidden="false"/>
+    <categoryEntry name="Siege" id="6458-4093-473e-e12f" hidden="false"/>
     <categoryEntry name="Veteran" id="7cbc-7bcb-5750-df1d" hidden="false"/>
     <categoryEntry name="Attache" id="6cee-690d-b6de-aa15" hidden="false"/>
     <categoryEntry name="Scout" id="2aa2-d811-87ac-0844" hidden="false"/>
+    <categoryEntry name="SPC Armor" id="c650-aa93-b1ce-0970" hidden="false"/>
+    <categoryEntry name="SPC Artillery" id="adc7-9c83-fa3a-e7da" hidden="false"/>
+    <categoryEntry name="SPC Infantry" id="eae9-4e17-22cb-4491" hidden="false"/>
+    <categoryEntry name="SPC Mechanized" id="cf6f-f672-129a-1bfb" hidden="false"/>
+    <categoryEntry name="SPC Recon" id="893b-458b-4e03-6e5e" hidden="false"/>
+    <categoryEntry name="SPC Support" id="869c-51f1-d04f-a8ce" hidden="false"/>
+    <categoryEntry name="Army Specialization" id="b200-6914-09f3-4db0" hidden="false"/>
   </categoryEntries>
   <forceEntries>
     <forceEntry name="Armor Platoon" id="fae0-4a12-4ae4-5f9b" hidden="false">
@@ -93,12 +100,20 @@
         <categoryLink name="Armor Platoon Configuration" hidden="false" id="4d46-8d92-2967-4294" targetId="8d88-522f-d086-d712" primary="false"/>
         <categoryLink name="Command" hidden="false" id="125f-6646-3405-160a" targetId="70eb-c264-a9cb-1bfe">
           <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="beab-a037-c98d-f6d4" includeChildSelections="false"/>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="beab-a037-c98d-f6d4" includeChildSelections="false"/>
             <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="ba6a-c5a4-a551-3580" includeChildSelections="false"/>
           </constraints>
         </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="3743-e631-0685-3b76" targetId="33a5-8b7e-49bb-c30d"/>
-        <categoryLink name="Specialist" hidden="false" id="f768-49ba-fcaa-de92" targetId="65b3-23be-2255-a9f6"/>
+        <categoryLink name="Hero" hidden="false" id="3743-e631-0685-3b76" targetId="33a5-8b7e-49bb-c30d">
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="8751-b495-524f-c137"/>
+          </constraints>
+        </categoryLink>
+        <categoryLink name="SPC Armor" hidden="false" id="da17-3405-b817-5a30" targetId="c650-aa93-b1ce-0970">
+          <constraints>
+            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="dd77-3d7e-e6a2-8422"/>
+          </constraints>
+        </categoryLink>
         <categoryLink name="CORE Armor" hidden="false" id="6eed-d29d-0cfc-4d40" targetId="7950-f6f1-38c2-f2dd" primary="false">
           <constraints>
             <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="61af-eb8a-5621-2d51" includeChildSelections="false"/>
@@ -128,7 +143,16 @@
             <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="158e-4dc3-eef8-441e" includeChildSelections="false"/>
           </constraints>
         </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="d656-c8f5-c8aa-0237" targetId="33a5-8b7e-49bb-c30d"/>
+        <categoryLink name="Hero" hidden="false" id="d656-c8f5-c8aa-0237" targetId="33a5-8b7e-49bb-c30d">
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="283a-2a05-a1d8-2eff"/>
+          </constraints>
+        </categoryLink>
+        <categoryLink name="SPC Artillery" hidden="false" id="4bdd-15d5-43b5-643c" targetId="adc7-9c83-fa3a-e7da">
+          <constraints>
+            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="f25d-b77c-27da-eeab"/>
+          </constraints>
+        </categoryLink>
         <categoryLink name="CORE Artillery" hidden="false" id="1ece-36c4-7a7d-dfa4" targetId="8679-d614-ae03-de2c" primary="false">
           <constraints>
             <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="d249-a21e-6882-50c4" includeChildSelections="false"/>
@@ -177,7 +201,16 @@
             <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="f3e6-48cc-7e0d-ccee" includeChildSelections="false"/>
           </constraints>
         </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="e9ab-289-2a22-9f66" targetId="33a5-8b7e-49bb-c30d"/>
+        <categoryLink name="Hero" hidden="false" id="e9ab-289-2a22-9f66" targetId="33a5-8b7e-49bb-c30d">
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="155a-4dbd-0cdb-52cc"/>
+          </constraints>
+        </categoryLink>
+        <categoryLink name="SPC Infantry" hidden="false" id="8aaf-1ee2-beaa-4f41" targetId="eae9-4e17-22cb-4491">
+          <constraints>
+            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="a530-1aeb-51e2-0e7a"/>
+          </constraints>
+        </categoryLink>
         <categoryLink name="CORE Infantry" hidden="false" id="e84a-3154-3391-7316" targetId="26a5-76cb-5d13-b4a7" primary="false">
           <constraints>
             <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="e12e-dfb1-d241-43fc" includeChildSelections="false"/>
@@ -227,7 +260,16 @@
             <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="38d-65c8-3c98-5755" includeChildSelections="false"/>
           </constraints>
         </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="1898-9002-611f-d2db" targetId="33a5-8b7e-49bb-c30d"/>
+        <categoryLink name="Hero" hidden="false" id="1898-9002-611f-d2db" targetId="33a5-8b7e-49bb-c30d">
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b5f3-8c3a-0f2c-6012"/>
+          </constraints>
+        </categoryLink>
+        <categoryLink name="SPC Mechanized" hidden="false" id="958a-4fcf-e83a-a6f5" targetId="cf6f-f672-129a-1bfb">
+          <constraints>
+            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="36ec-e3b9-607a-1e0b"/>
+          </constraints>
+        </categoryLink>
         <categoryLink name="CORE Mechanized" hidden="false" id="0a9c-4572-fdc3-8da3" targetId="7ce6-55a5-44aa-7258" primary="false">
           <constraints>
             <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="f5d6-ee93-6772-3ac6" includeChildSelections="false"/>
@@ -277,7 +319,16 @@
             <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="1f9a-cd1e-e58c-ceec" includeChildSelections="false"/>
           </constraints>
         </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="7c5e-509d-4afa-375f" targetId="33a5-8b7e-49bb-c30d"/>
+        <categoryLink name="Hero" hidden="false" id="7c5e-509d-4afa-375f" targetId="33a5-8b7e-49bb-c30d">
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="2905-d55c-72c5-28a9"/>
+          </constraints>
+        </categoryLink>
+        <categoryLink name="SPC Recon" hidden="false" id="ac56-00da-aa45-1569" targetId="893b-458b-4e03-6e5e">
+          <constraints>
+            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="5809-5c32-3d1f-decf"/>
+          </constraints>
+        </categoryLink>
         <categoryLink name="CORE Recon" hidden="false" id="c950-a3cd-d372-f174" targetId="54db-5889-a382-77cb" primary="false">
           <constraints>
             <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="4f8-6ba7-7b4d-88c" includeChildSelections="false"/>
@@ -326,7 +377,16 @@
             <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="5f1e-1dc5-5700-801a" includeChildSelections="false"/>
           </constraints>
         </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="f976-e1cd-f502-94b8" targetId="33a5-8b7e-49bb-c30d"/>
+        <categoryLink name="Hero" hidden="false" id="f976-e1cd-f502-94b8" targetId="33a5-8b7e-49bb-c30d">
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="5060-289c-cec0-8ae1"/>
+          </constraints>
+        </categoryLink>
+        <categoryLink name="SPC Support" hidden="false" id="1635-4c0b-6ed5-0d6a" targetId="869c-51f1-d04f-a8ce">
+          <constraints>
+            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="1dfc-105e-83a1-d600"/>
+          </constraints>
+        </categoryLink>
         <categoryLink name="CORE Support" hidden="false" id="a522-66b7-f6d9-edd1" targetId="7110-7fe8-80e2-5e81" primary="false">
           <constraints>
             <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="4f28-f1a3-12bb-a1b" includeChildSelections="false"/>
@@ -417,6 +477,11 @@
             </modifier>
           </modifiers>
         </categoryLink>
+      </categoryLinks>
+    </forceEntry>
+    <forceEntry name="Army Specialization" id="2e26-17bf-8119-1fdc" hidden="false">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="5c42-63b0-1c59-f99f" targetId="b200-6914-09f3-4db0" type="categoryEntry"/>
       </categoryLinks>
     </forceEntry>
   </forceEntries>
@@ -987,22 +1052,6 @@
         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="02d3-7730-e55a-87ce-max" includeChildSelections="false"/>
       </constraints>
     </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Designate Command Squad" hidden="false" id="b3fb-3e65-7a94-ddb7">
-      <infoLinks>
-        <infoLink name="Attached Commander" id="e92f-9185-941b-0699" hidden="false" type="rule" targetId="0fed-696b-7352-68a8"/>
-      </infoLinks>
-      <constraints>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="1421-997e-2333-e735" includeChildSelections="false"/>
-        <constraint type="max" value="1" field="selections" scope="force" shared="true" id="835d-fcf6-9767-ef24" includeChildSelections="true"/>
-      </constraints>
-      <modifiers>
-        <modifier type="set" value="0" field="1421-997e-2333-e735">
-          <conditions>
-            <condition type="atLeast" value="1" field="selections" scope="parent" childId="4f50-ceb9-f07a-86c0" shared="true"/>
-          </conditions>
-        </modifier>
-      </modifiers>
-    </selectionEntry>
     <selectionEntry type="upgrade" import="true" name="Distributed Elements" hidden="false" id="c361-52d6-40f6-2cee">
       <constraints>
         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="69ec-552b-2cf6-061d" includeChildSelections="false"/>
@@ -1030,14 +1079,22 @@
         </modifier>
         <modifier type="set" value="false" field="hidden">
           <conditions>
-            <condition type="atLeast" value="1" field="selections" scope="force" childId="b6e2-dc80-3c48-1dc4" shared="true" includeChildSelections="true"/>
+            <condition type="atLeast" value="1" field="selections" scope="force" childId="70eb-c264-a9cb-1bfe" shared="true" includeChildSelections="true"/>
           </conditions>
         </modifier>
+        <modifier type="set" value="true" field="hidden">
+          <repeats>
+            <repeat value="1" repeats="1" field="selections" scope="parent" childId="824b-bf81-ea20-17d4" shared="true" roundUp="false"/>
+          </repeats>
+        </modifier>
       </modifiers>
+      <infoLinks>
+        <infoLink name="Attached Commander" id="48ba-e0e3-3f55-39e0" hidden="false" type="rule" targetId="0fed-696b-7352-68a8"/>
+      </infoLinks>
     </selectionEntry>
     <selectionEntry type="upgrade" import="true" name="Mounted Officer" hidden="false" id="b6e2-dc80-3c48-1dc4">
       <infoLinks>
-        <infoLink name="Mounted Officer" id="a6c3-20cc-de7c-7fe4" hidden="false" type="rule" targetId="421e-d2ba-263f-83f2"/>
+        <infoLink name="Mounted Attache" id="a6c3-20cc-de7c-7fe4" hidden="false" type="rule" targetId="421e-d2ba-263f-83f2"/>
       </infoLinks>
       <constraints>
         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="dfdf-5853-a7a5-5e7d" includeChildSelections="false"/>
@@ -1058,6 +1115,25 @@
       <constraints>
         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="f7bf-e431-f38a-7456" includeChildSelections="false"/>
       </constraints>
+    </selectionEntry>
+    <selectionEntry type="upgrade" import="true" name="Veteran" hidden="false" id="b068-de68-7a68-a938">
+      <rules>
+        <rule name="Veteran" id="b6c8-f73c-5ade-f649" hidden="false">
+          <description>During the Command Phase, if this Unit&apos;s original Leader Model has not been destroyed, it issues this Unit an Order. This Unit only loses one Action per two Suppression or Concussion Tokens.</description>
+        </rule>
+      </rules>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="25"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
+      <constraints>
+        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="daaa-b1b9-7d9e-b2a6" includeChildSelections="false"/>
+      </constraints>
+      <modifiers>
+        <modifier type="add" value="7cbc-7bcb-5750-df1d" field="category"/>
+      </modifiers>
     </selectionEntry>
   </sharedSelectionEntries>
   <sharedRules>
@@ -1189,7 +1265,7 @@
       <description>Instead of deploying this Unit at the start of the game, you may declare that this model is in En Route. During any Setup Phase after the first Round, you may deploy this unit anywhere on the battlefield no closer than 8&quot; from an Enemy Unit.</description>
     </rule>
     <rule name="Not My Job" id="824b-bf81-ea20-17d4" hidden="false">
-      <description>This Unit may not take the Capture Action.</description>
+      <description>This Unit may not take the Capture Action. This Unit may not have Attaches attached to it.</description>
     </rule>
     <rule name="Aerial Deployment" id="a61e-7e07-d7da-e915" hidden="false">
       <description>Instead of deploying this Unit at the start of the game, you may declare that this model is in En Route. During any Setup Phase after the first Round you may deploy this unit anywhere on the battlefield no closer than 8&quot; from an Enemy Unit.</description>
@@ -1415,7 +1491,7 @@ Under Fire: Units with this Condition may not take the Move Action. (They may st
     <rule name="Binoculars" id="d8aa-96b2-fd3d-8958" hidden="false">
       <description>This Unit may take the Intel Gatheriu as a Standard Action</description>
     </rule>
-    <rule name="Mounted Officer" id="421e-d2ba-263f-83f2" hidden="false">
+    <rule name="Mounted Attache" id="421e-d2ba-263f-83f2" hidden="false">
       <description>This Selection does not have a Model, it must Mount a Vehicle or Carriage Unit within its Platoon.</description>
     </rule>
     <rule name="Distributed Elements" id="3a38-3263-bf73-12e0" hidden="false">
@@ -1441,7 +1517,7 @@ are in your army only one counter is ticked down at a time.</description>
       <description>When you make an Attack with this Weapon, for each failed Hit Check, reroll that Check. This may only be done once per Check.</description>
     </rule>
     <rule name="Trailer" id="7a67-4ab9-90c2-ed3d" hidden="false">
-      <description>This Unit does not activate as normal and may not perform actions. It may be detached from a Unit towing it on that Unit&apos;s turn as a free action.</description>
+      <description>This Unit does not Activate as normal and may not perform Actions. This Unit may not take Upgrades. It may be detached from a Unit towing it on that Unit&apos;s turn as a free action.</description>
     </rule>
     <rule name="On Assignment" id="e2b8-2d66-35a1-c0c3" hidden="false">
       <description>This Unit has a base of three Actions.</description>
@@ -1522,13 +1598,13 @@ are in your army only one counter is ticked down at a time.</description>
       <description>No other Units or Commanders may be attached to this one.</description>
     </rule>
     <rule name="Rapid Deployment" id="9776-f4fe-ef62-3956" hidden="false">
-      <description>At the start of the first Action Phase, this Unit may immediately take a Free Move action. They may not end this move within Engagement Range of an Enemy Unit.</description>
+      <description>At the start of the first Action Phase, this Unit may immediately take a Free Move action. They may not end this movement within Engagement Range of an Enemy Unit.</description>
     </rule>
     <rule name="All-Terrain-Vehicle" id="38b4-ccd9-b38d-a70c" hidden="false">
       <description>When this Unit enters Rough Terrain, roll a die, on a 5+, ignore the effect of Rough Terrain for the rest of the Round.</description>
     </rule>
     <rule name="Attached Commander" id="0fed-696b-7352-68a8" hidden="false">
-      <description>This Unit may be reduced in Model Count by 1.</description>
+      <description>This Unit has a Command Attache attached to it. If this Unit has the Troop or Cavalry keyword and does not have the Crewed Weapon or Battlesuit Keyword, its minimum Model Count may be reduced by 1.</description>
     </rule>
     <rule name="Tank Destroyer" id="c8ab-8177-6dc3-df26" hidden="false">
       <description>This Unit may take the Overwatch Action as a Standard Action.</description>
@@ -1548,9 +1624,9 @@ are in your army only one counter is ticked down at a time.</description>
     </profile>
     <profile id="ed5a-9492-6407-a9f1" name="Vehicle Actions" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
       <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Move, Attack, Take Aim, Dash</characteristic>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Move, Take Aim</characteristic>
         <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Capture, Disengage, Overwatch</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Capture, Steady, Disengage, Overwatch</characteristic>
         <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73"/>
       </characteristics>
     </profile>
@@ -1562,7 +1638,7 @@ are in your army only one counter is ticked down at a time.</description>
         <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73"/>
       </characteristics>
     </profile>
-    <profile id="8aaf-072f-5000-d2b9" name="Field Gun Carriage Actions" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+    <profile id="8aaf-072f-5000-d2b9" name="Siege Carriage Actions" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
       <characteristics>
         <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Take Aim, Dash</characteristic>
         <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Fallback</characteristic>
@@ -1576,14 +1652,6 @@ are in your army only one counter is ticked down at a time.</description>
         <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback</characteristic>
         <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Sentry</characteristic>
         <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Capture, Build</characteristic>
-      </characteristics>
-    </profile>
-    <profile id="d3bd-9092-41d2-8882" name="Transport Vehicle Actions" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Move, Take Aim</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Capture, Steady, Disengage, Overwatch</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73"/>
       </characteristics>
     </profile>
     <profile id="1761-68e7-b0e6-e086" name="Carriage Actions" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
@@ -1622,7 +1690,7 @@ are in your army only one counter is ticked down at a time.</description>
         <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Grenade, Kinetic</characteristic>
       </characteristics>
     </profile>
-    <profile name="Field Gun Vehicle Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="ad55-69e8-9339-6df7">
+    <profile name="Siege Vehicle Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="ad55-69e8-9339-6df7">
       <characteristics>
         <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Move, Attack, Take Aim</characteristic>
         <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
@@ -1668,7 +1736,7 @@ are in your army only one counter is ticked down at a time.</description>
         <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73"/>
       </characteristics>
     </profile>
-    <profile name="Field Gun Crewed Weapon Troop Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="a630-8180-c3b3-9f81">
+    <profile name="Crewed Weapon Siege Troop Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="a630-8180-c3b3-9f81">
       <characteristics>
         <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Dig in, Take Aim, Overwatch</characteristic>
         <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback</characteristic>
@@ -1682,14 +1750,6 @@ are in your army only one counter is ticked down at a time.</description>
         <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback</characteristic>
         <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Move</characteristic>
         <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Capture</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Transport Flying Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="07b0-ee2d-89df-de07">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Move, Take Aim</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Overwatch</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73"/>
       </characteristics>
     </profile>
     <profile name="Engineer Vehicle Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="ba32-3e2e-765c-654b">
@@ -1723,6 +1783,14 @@ are in your army only one counter is ticked down at a time.</description>
         <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Move, Take Aim</characteristic>
         <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
         <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Capture, Steady, Disengage, Overwatch</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Rally</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Command Scout Vehicle Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="48fa-5429-0e47-55af">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Capture, Dash, Move, Take Aim</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Overwatch</characteristic>
         <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Rally</characteristic>
       </characteristics>
     </profile>
@@ -1792,6 +1860,10 @@ are in your army only one counter is ticked down at a time.</description>
           </entryLinks>
         </selectionEntryGroup>
       </selectionEntryGroups>
+      <entryLinks>
+        <entryLink import="true" name="Veteran" hidden="false" id="4c03-8695-48b6-ab33" type="selectionEntry" targetId="b068-de68-7a68-a938"/>
+        <entryLink import="true" name="Designate Command Unit" hidden="false" id="4ce5-261f-b158-a429" type="selectionEntry" targetId="4f50-ceb9-f07a-86c0"/>
+      </entryLinks>
     </selectionEntryGroup>
     <selectionEntryGroup name="Vehicle Upgrades" id="d75c-a162-bc8f-60f9" hidden="false">
       <selectionEntries>
@@ -1866,11 +1938,15 @@ are in your army only one counter is ticked down at a time.</description>
           </constraints>
         </entryLink>
         <entryLink import="true" name="Fuel Drums" hidden="false" id="6fea-7eca-7dc7-49b1" type="selectionEntry" targetId="721a-6dbd-31f6-b2b9"/>
+        <entryLink import="true" name="Veteran" hidden="false" id="7dbe-5e87-8976-05cc" type="selectionEntry" targetId="b068-de68-7a68-a938"/>
+        <entryLink import="true" name="Designate Command Unit" hidden="false" id="b380-448e-91f6-5339" type="selectionEntry" targetId="4f50-ceb9-f07a-86c0"/>
       </entryLinks>
     </selectionEntryGroup>
     <selectionEntryGroup name="Cavalry Upgrades" id="09bd-0e27-0bcc-e66a" hidden="false">
       <entryLinks>
         <entryLink import="true" name="Fuel Drums" hidden="false" id="144f-69cd-a545-2ec6" type="selectionEntry" targetId="721a-6dbd-31f6-b2b9"/>
+        <entryLink import="true" name="Veteran" hidden="false" id="9296-ef8f-4a87-f8ec" type="selectionEntry" targetId="b068-de68-7a68-a938"/>
+        <entryLink import="true" name="Designate Command Unit" hidden="false" id="6784-1d92-6bf9-4026" type="selectionEntry" targetId="4f50-ceb9-f07a-86c0"/>
       </entryLinks>
       <selectionEntries>
         <selectionEntry type="upgrade" import="true" name="Radio Pack" hidden="false" id="bcda-d2d7-cc05-272c">
@@ -1991,6 +2067,10 @@ are in your army only one counter is ticked down at a time.</description>
           </modifierGroups>
         </selectionEntry>
       </selectionEntries>
+      <entryLinks>
+        <entryLink import="true" name="Veteran" hidden="false" id="fe9e-d33d-c242-46e7" type="selectionEntry" targetId="b068-de68-7a68-a938"/>
+        <entryLink import="true" name="Designate Command Unit" hidden="false" id="b78b-f949-789e-5f66" type="selectionEntry" targetId="4f50-ceb9-f07a-86c0"/>
+      </entryLinks>
     </selectionEntryGroup>
   </sharedSelectionEntryGroups>
   <readme>Check out our stuff through http://linktr.ee/goldendragongames!</readme>

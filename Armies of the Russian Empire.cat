@@ -1800,7 +1800,7 @@
         <categoryLink targetId="51a0-4deb-b01b-931e" id="c6d3-9561-1c89-d14c" primary="false" name="RUS"/>
         <categoryLink targetId="de0d-e12c-a964-4e46" id="c6fd-c478-b4a1-e77f" primary="false" name="Vehicle"/>
         <categoryLink targetId="7616-a9f8-6205-af0e" id="782b-55a5-8177-3e9e" primary="false" name="Tracked"/>
-        <categoryLink targetId="6458-4093-473e-e12f" id="3749-da4e-544c-423c" primary="false" name="Field Gun"/>
+        <categoryLink targetId="6458-4093-473e-e12f" id="3749-da4e-544c-423c" primary="false" name="Siege"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="AT-28 Heavy Tractor Troop Carrier" hidden="false" id="cb4d-3e44-3ed1-a7c2" type="selectionEntry" targetId="4f7f-122f-e70f-df51">
@@ -1817,7 +1817,7 @@
         <categoryLink targetId="51a0-4deb-b01b-931e" id="1c43-89db-e132-0202" primary="false" name="RUS"/>
         <categoryLink targetId="de0d-e12c-a964-4e46" id="03f7-9146-fcbb-f480" primary="false" name="Vehicle"/>
         <categoryLink targetId="7616-a9f8-6205-af0e" id="8874-6d59-8344-f782" primary="false" name="Tracked"/>
-        <categoryLink targetId="6458-4093-473e-e12f" id="0ff6-5f74-bdb9-4b0c" primary="false" name="Field Gun"/>
+        <categoryLink targetId="6458-4093-473e-e12f" id="0ff6-5f74-bdb9-4b0c" primary="false" name="Siege"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="Guards Grenadiers Squad" hidden="false" id="1fdb-0fb8-9f1c-2037" type="selectionEntry" targetId="d444-2ca9-0241-647d">
@@ -2156,7 +2156,7 @@
         <categoryLink name="CORE Artillery" hidden="false" id="0b71-5473-abfd-a629" targetId="8679-d614-ae03-de2c" primary="true"/>
         <categoryLink name="Tracked" hidden="false" id="fa8c-b18f-c9e9-ff79" targetId="7616-a9f8-6205-af0e" primary="false"/>
         <categoryLink name="Vehicle" hidden="false" id="72a7-e12f-0824-a608" targetId="de0d-e12c-a964-4e46" primary="false"/>
-        <categoryLink targetId="6458-4093-473e-e12f" id="8ca7-95da-eaa7-7a17" primary="false" name="Field Gun"/>
+        <categoryLink targetId="6458-4093-473e-e12f" id="8ca7-95da-eaa7-7a17" primary="false" name="Siege"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set-primary" value="48f5-3131-be0b-5951" field="category">
@@ -2176,7 +2176,7 @@
       <categoryLinks>
         <categoryLink name="CORE Artillery" hidden="false" id="a1dd-64d3-4db0-68a1" targetId="8679-d614-ae03-de2c" primary="true"/>
         <categoryLink targetId="c2bc-81f4-b62b-dc46" id="4048-37fd-3dc4-4f0f" primary="false" name="Carriage"/>
-        <categoryLink targetId="6458-4093-473e-e12f" id="51aa-78a9-5588-2923" primary="false" name="Field Gun"/>
+        <categoryLink targetId="6458-4093-473e-e12f" id="51aa-78a9-5588-2923" primary="false" name="Siege"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="Lend-Lease 21cm Morser Carriage" hidden="false" id="f78c-f30e-1f39-5157" collective="false" targetId="a7c0-3180-f4c3-b748" type="selectionEntry">
@@ -2184,7 +2184,7 @@
         <categoryLink name="AUX Support" hidden="false" id="547f-e6b8-f492-e37e" targetId="48f5-3131-be0b-5951" primary="false"/>
         <categoryLink name="CORE Artillery" hidden="false" id="39f5-c904-0659-ac95" targetId="8679-d614-ae03-de2c" primary="true"/>
         <categoryLink name="Carriage" hidden="false" id="3600-ac4b-b8dd-44d3" targetId="c2bc-81f4-b62b-dc46" primary="false"/>
-        <categoryLink targetId="6458-4093-473e-e12f" id="48a1-82d0-8705-ebf2" primary="false" name="Field Gun"/>
+        <categoryLink targetId="6458-4093-473e-e12f" id="48a1-82d0-8705-ebf2" primary="false" name="Siege"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set-primary" value="48f5-3131-be0b-5951" field="category">
@@ -2544,6 +2544,18 @@
               </entryLinks>
             </entryLink>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="T-40 &quot;Ul. Mikhail&quot; Heavy Tank" hidden="false" id="a99c-423c-d435-a24d">
           <entryLinks>
@@ -2741,6 +2753,18 @@
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -2797,14 +2821,14 @@
             <profile name="AT-28 &quot;Katyusha&quot;" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="e12d-16dd-6594-d744">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x AT-28 &quot;Katyusha&quot;</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">RUS, (CORE) Artillery, Vehicle, Tracked</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">RUS, (CORE) Artillery, Vehicle, Tracked, Siege</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
             </profile>
           </profiles>
           <infoLinks>
-            <infoLink name="Field Gun Vehicle Actions" id="a0d8-a83d-723f-efaf" hidden="false" type="profile" targetId="ad55-69e8-9339-6df7"/>
+            <infoLink name="Siege Vehicle Actions" id="a0d8-a83d-723f-efaf" hidden="false" type="profile" targetId="ad55-69e8-9339-6df7"/>
             <infoLink name="Dial In" id="f0cf-ec2e-ff3a-0277" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
                 <modifier type="append" value="16" field="name"/>
@@ -2813,6 +2837,18 @@
             <infoLink name="Cumbersome" id="6990-0e6e-59c8-69be" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
             <infoLink name="Deployed Weapon" id="a633-9f2d-b4b7-8659" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
           </infoLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name=" U-19 &quot;Ul. Barbara&quot; Motorized Howitzer" hidden="false" id="dc95-a9ca-bdb6-41e6">
           <entryLinks>
@@ -2853,7 +2889,7 @@
             </selectionEntry>
           </selectionEntries>
           <infoLinks>
-            <infoLink name="Field Gun Vehicle Actions" id="9c94-905a-9cac-0df5" hidden="false" type="profile" targetId="ad55-69e8-9339-6df7"/>
+            <infoLink name="Siege Vehicle Actions" id="9c94-905a-9cac-0df5" hidden="false" type="profile" targetId="ad55-69e8-9339-6df7"/>
             <infoLink name="Dial In" id="b8d5-0c7a-c197-fbd3" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
                 <modifier type="append" value="18" field="name"/>
@@ -2877,12 +2913,24 @@
             <profile name=" U-19 &quot;Ul. Barbara&quot; Motorized Howitzer" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="76e0-3b25-b79e-22b4">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x  U-19 &quot;Ul. Barbara&quot; Motorized Howitzer</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">RUS, (CORE) Artillery, Carriage, Tracked, Field Gun</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">RUS, (CORE) Artillery, Carriage, Tracked, Siege</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
             </profile>
           </profiles>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Lend-Lease 28M Wallenstein Armored Halftrack Höllenwerfer Carrier" hidden="false" id="7dc8-6596-34a0-fcb8" collective="false">
           <profiles>
@@ -2914,14 +2962,14 @@
             <profile name="28M Wallenstein Armored Halftrack Höllenwerfer Carrier" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="4dad-ac3f-3783-0f0b">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x 28M Wallenstein Armored Halftrack Höllenwerfer Carrier</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">HRE, (CORE) Artillery, (AUX) Support, Vehicle, Tracked</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">HRE, (CORE) Artillery, (AUX) Support, Vehicle, Tracked, Siege</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
             </profile>
           </profiles>
           <infoLinks>
-            <infoLink name="Field Gun Vehicle Actions" id="f750-496f-6f1d-bed7" hidden="false" targetId="ad55-69e8-9339-6df7" type="profile"/>
+            <infoLink name="Siege Vehicle Actions" id="f750-496f-6f1d-bed7" hidden="false" targetId="ad55-69e8-9339-6df7" type="profile"/>
             <infoLink name="Shield Generator" id="cd23-5cc2-af64-3a9b" hidden="false" targetId="6db2-42c0-b23d-3b14" type="rule">
               <modifiers>
                 <modifier type="append" value="2" field="name"/>
@@ -2964,13 +3012,25 @@
               </constraints>
             </selectionEntry>
           </selectionEntries>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Lend-Lease 21cm Morser Battery" hidden="false" id="77fa-1dd3-09dd-fc0d" collective="false">
           <profiles>
             <profile name="21cm Morser Battery" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="7e78-ccc8-3a5c-8031">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">3x 21cm Morser Carriages</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">HRE, (CORE) Artillery, Carriage, Field Gun</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">HRE, (CORE) Artillery, Carriage, Siege</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">100mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">3</characteristic>
               </characteristics>
@@ -2979,7 +3039,7 @@
           <infoLinks>
             <infoLink name="Deployed Weapon" id="501c-20f6-a5cb-ed78" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Front Facing" id="6b32-f84b-8bff-6533" hidden="false" targetId="a57a-9c2f-704e-9847" type="rule"/>
-            <infoLink name="Field Gun Carriage Actions" id="9de4-8cca-5f42-7054" hidden="false" targetId="8aaf-072f-5000-d2b9" type="profile"/>
+            <infoLink name="Siege Carriage Actions" id="9de4-8cca-5f42-7054" hidden="false" targetId="8aaf-072f-5000-d2b9" type="profile"/>
             <infoLink name="Cumbersome" id="0791-b011-a14e-6ebc" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
             <infoLink name="Dial In" id="da94-052d-922b-a6e9" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
@@ -3042,13 +3102,25 @@
           <entryLinks>
             <entryLink import="true" name="Carriage Upgrades" hidden="false" id="7d96-ae14-e5a4-032f" type="selectionEntryGroup" targetId="d2d4-2fae-45fa-6796"/>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Lend-Lease 21cm Morser Carriage" hidden="false" id="a7c0-3180-f4c3-b748" collective="false">
           <profiles>
             <profile name="21cm Morser Battery" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="cdc2-ea04-72be-eb2e">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x 21cm Morser Carriage</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">HRE, (CORE) Artillery, (AUX) Support, Carriage, Field Gun</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">HRE, (CORE) Artillery, (AUX) Support, Carriage, Siege</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">100mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -3065,7 +3137,7 @@
           <infoLinks>
             <infoLink name="Deployed Weapon" id="2497-873d-bbdb-fda0" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Front Facing" id="4a1f-b3a3-4933-abad" hidden="false" targetId="a57a-9c2f-704e-9847" type="rule"/>
-            <infoLink name="Field Gun Carriage Actions" id="becf-dd92-d21b-fd49" hidden="false" targetId="8aaf-072f-5000-d2b9" type="profile"/>
+            <infoLink name="Siege Carriage Actions" id="becf-dd92-d21b-fd49" hidden="false" targetId="8aaf-072f-5000-d2b9" type="profile"/>
             <infoLink name="Cumbersome" id="6344-c25a-2e94-4c9a" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
             <infoLink name="Heavy Carriage" id="699d-0972-ff2b-a5c1" hidden="false" type="rule" targetId="4d43-378e-5e18-f124"/>
             <infoLink name="Dial In" id="eb47-e183-273c-caa6" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
@@ -3095,6 +3167,18 @@
             </entryLink>
             <entryLink import="true" name="Carriage Upgrades" hidden="false" id="ea52-73be-fac5-12ec" type="selectionEntryGroup" targetId="d2d4-2fae-45fa-6796"/>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -3538,7 +3622,7 @@
             </profile>
           </profiles>
           <infoLinks>
-            <infoLink name="Transport Vehicle Actions" id="b612-c1dc-571f-b6d8" hidden="false" targetId="d3bd-9092-41d2-8882" type="profile"/>
+            <infoLink name="Vehicle Actions" id="b612-c1dc-571f-b6d8" hidden="false" targetId="ed5a-9492-6407-a9f1" type="profile"/>
             <infoLink name="Shield Generator" id="c057-89a4-2aa5-2f06" hidden="false" targetId="6db2-42c0-b23d-3b14" type="rule">
               <modifiers>
                 <modifier type="append" value="3" field="name"/>
@@ -3829,7 +3913,7 @@
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
           <infoLinks>
-            <infoLink name="Scout Vehicle Actions" id="8b4c-ba35-cec2-1a2e" hidden="false" type="profile" targetId="e02c-5a58-9b36-5c37"/>
+            <infoLink name="Command Scout Vehicle Actions" id="8b4c-ba35-cec2-1a2e" hidden="false" type="profile" targetId="48fa-5429-0e47-55af"/>
             <infoLink name="Intelligence" id="172f-c543-8fe1-afc4" hidden="false" type="rule" targetId="dc7a-f7c9-a54a-9cbc"/>
             <infoLink name="(CORE) Flex" id="05ea-ebc4-0290-f0a4" hidden="false" type="rule" targetId="05cc-45cd-4600-22d8"/>
             <infoLink name="Low Profile" id="5ecb-ba10-7fb8-a46d" hidden="false" type="rule" targetId="06ae-c996-2397-250a"/>
@@ -3882,7 +3966,7 @@
             <profile name="BA-36 Armored Scout Car" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="1a49-8e1c-bbaa-5869">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x BA-36 Armored Command Car</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">RUS, (CORE) Recon, (AUX) Mechanized, (AUX) Infantry, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">RUS, (CORE) Recon, (AUX) Mechanized, (AUX) Infantry, Vehicle, Command, Scout</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -4251,6 +4335,13 @@
                     <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
                     <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
                   </costs>
+                  <modifiers>
+                    <modifier type="decrement" value="1" field="c9a0-7951-f56b-a7fe">
+                      <conditions>
+                        <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                      </conditions>
+                    </modifier>
+                  </modifiers>
                 </selectionEntry>
                 <selectionEntry type="model" import="true" name="Ryadovoy with Machine Gun" hidden="false" id="a533-5ba7-8291-abf0" collective="true">
                   <constraints>
@@ -4337,6 +4428,13 @@
                   </costs>
                 </selectionEntry>
               </selectionEntries>
+              <modifiers>
+                <modifier type="decrement" value="1" field="810e-e9a0-3541-bc9d">
+                  <conditions>
+                    <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
             </selectionEntryGroup>
           </selectionEntryGroups>
           <costs>
@@ -4358,6 +4456,18 @@
               </entryLinks>
             </entryLink>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="upgrade" import="true" name="Guards Grenadiers Squad" hidden="false" id="d444-2ca9-0241-647d">
           <selectionEntryGroups>
@@ -4405,6 +4515,13 @@
                     <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
                     <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
                   </costs>
+                  <modifiers>
+                    <modifier type="decrement" value="1" field="6671-d0aa-4eeb-9f1a">
+                      <conditions>
+                        <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                      </conditions>
+                    </modifier>
+                  </modifiers>
                 </selectionEntry>
                 <selectionEntry type="upgrade" import="true" name="Grenader Yefreitor" hidden="false" id="32e3-6e7c-f0a4-344c" sortIndex="1">
                   <constraints>
@@ -4748,6 +4865,13 @@
                 <constraint type="min" value="10" field="selections" scope="parent" shared="true" id="8f5d-52f8-21bf-8064-max-min" includeChildSelections="false"/>
                 <constraint type="max" value="10" field="selections" scope="parent" shared="true" id="8f5d-52f8-21bf-8064-max-max" includeChildSelections="false"/>
               </constraints>
+              <modifiers>
+                <modifier type="decrement" value="1" field="8f5d-52f8-21bf-8064-max-min">
+                  <conditions>
+                    <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
             </selectionEntryGroup>
           </selectionEntryGroups>
           <entryLinks>
@@ -4782,6 +4906,18 @@
               <description>For every two total Category levels of the Blizzard this Unit is within, increase each Models HP by 1 for the purposes of Objective Control.</description>
             </rule>
           </rules>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -4845,6 +4981,13 @@
                       </constraints>
                     </entryLink>
                   </entryLinks>
+                  <modifiers>
+                    <modifier type="decrement" value="1" field="c5dc-e692-0546-54be-min">
+                      <conditions>
+                        <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                      </conditions>
+                    </modifier>
+                  </modifiers>
                 </selectionEntry>
                 <selectionEntry type="model" import="true" name="Cossack Starshina" hidden="false" id="c1b1-b46b-9979-d7ca" collective="false">
                   <constraints>
@@ -4893,6 +5036,13 @@
                 <constraint type="min" value="3" field="selections" scope="parent" shared="true" id="0094-b815-3327-be2d-min"/>
                 <constraint type="max" value="5" field="selections" scope="parent" shared="true" id="0094-b815-3327-be2d-max"/>
               </constraints>
+              <modifiers>
+                <modifier type="decrement" value="1" field="0094-b815-3327-be2d-min">
+                  <conditions>
+                    <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
             </selectionEntryGroup>
           </selectionEntryGroups>
           <costs>
@@ -4911,6 +5061,18 @@
           <entryLinks>
             <entryLink import="true" name="Cavalry Upgrades" hidden="false" id="1a1f-2a28-ad14-3c42" type="selectionEntryGroup" targetId="09bd-0e27-0bcc-e66a"/>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Oprichniki Manhunters" hidden="false" id="794c-0496-7ab6-c0bb">
           <infoLinks>
@@ -5027,6 +5189,18 @@
           <entryLinks>
             <entryLink import="true" name="Troops Upgrades" hidden="false" id="bbf1-7670-0929-d891" type="selectionEntryGroup" targetId="c42e-5415-a1c5-e2d8"/>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="BS-44 &quot;Tachanka&quot; Armored Walker" hidden="false" id="1eb7-e9b5-b50a-1027">
           <entryLinks>
@@ -5226,6 +5400,18 @@
               </characteristics>
             </profile>
           </profiles>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="BA-36 Armored Scout Car" hidden="false" id="6979-d55d-d736-ec64">
           <entryLinks>
@@ -5352,6 +5538,18 @@
               </characteristics>
             </profile>
           </profiles>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="BS-41 &quot;Ul. Ilya&quot; Light Recon Walker Squad" hidden="false" id="3834-2fd9-3070-11ae">
           <entryLinks>
@@ -5496,6 +5694,18 @@
               </characteristics>
             </profile>
           </profiles>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -5640,7 +5850,7 @@
             <profile name="Streltsy Tank Hunter Squad" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="c975-98ca-b052-4c85">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Desyatnik, 2x Stelets</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">RUS, (CORE) Support, (AUX) Infantry, (AUX) Mechanized, Troop</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">RUS, (CORE) Support, (AUX) Infantry, (AUX) Mechanized, Troop, Battlesuit</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">35x60mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">3</characteristic>
               </characteristics>
@@ -5648,7 +5858,6 @@
           </profiles>
           <infoLinks>
             <infoLink name="Crewed Weapon Troop Actions" id="a0f6-428a-80d6-99d2" hidden="false" type="profile" targetId="7959-03e6-fdc4-3adf"/>
-            <infoLink name="Elite Infantry" id="7030-d8cf-e733-2d3a" hidden="false" type="rule" targetId="12fb-381c-5514-6d51"/>
             <infoLink name="Overwatch" id="849c-d632-7330-1201" hidden="false" type="rule" targetId="4693-38cf-194e-db7d"/>
             <infoLink name="Prototype" id="5e12-f7a2-2cd0-2ab2" hidden="false" type="rule" targetId="b4c0-7c13-2254-8ad1"/>
           </infoLinks>
@@ -5673,6 +5882,18 @@
               <description>This Unit may reroll failed Armor Checks made during Melee Attacks. If it does, gain a Suppression Token.</description>
             </rule>
           </rules>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="SU-38 &quot;Ul. Georg&quot; Tank Destroyer" hidden="false" id="ebac-c101-0223-cfce">
           <entryLinks>
@@ -5788,6 +6009,18 @@
               <description>When this Unit performs an Attack Action against a Unit with more than 13 HP or Armor, you may reroll all instances of 1s and 2s.</description>
             </rule>
           </rules>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Assault Engineer-Sapper Squad" hidden="false" id="7486-125d-202f-371b">
           <selectionEntryGroups>
@@ -6114,6 +6347,18 @@
               </characteristics>
             </profile>
           </profiles>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="OT-39 &quot;Ul. Olga&quot; Engineering Vehicle" hidden="false" id="b9e7-6b2e-11be-58a6">
           <profiles>
@@ -6221,6 +6466,18 @@
               <description>Attacks made by this Unit against Units in Cover reroll 1s and 2s for Armor Checks.</description>
             </rule>
           </rules>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="AT-28 Cloud Engine" hidden="false" id="f103-0efa-bdc9-15c3">
           <profiles>
@@ -6266,6 +6523,18 @@
               </entryLinks>
             </entryLink>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="upgrade" import="true" name="Towed Cloud Engine" hidden="false" id="372f-16e0-7235-5a6f">
           <profiles>
@@ -6556,6 +6825,18 @@
               </infoLinks>
             </selectionEntry>
           </selectionEntries>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="upgrade" import="true" name="BTR- 39 &quot;Ul. Evgeniy&quot; Armored Personnel Carrier" hidden="false" id="486b-b5e7-6a92-2192">
           <costs>
@@ -6711,6 +6992,18 @@
               </entryLinks>
             </entryLink>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="upgrade" import="true" name="BTR- 39 Armored Recovery Vehicle" hidden="false" id="03dd-ca8b-8772-6d60">
           <costs>
@@ -6807,6 +7100,18 @@
               </entryLinks>
             </entryLink>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="upgrade" import="true" name="Corporate Mercenary Squad" hidden="false" id="cbac-3335-fa3a-5d0b">
           <selectionEntryGroups>
@@ -7229,6 +7534,13 @@
                 <constraint type="max" value="10" field="selections" scope="parent" shared="true" id="9613-c97d-fb48-cd16" includeChildSelections="false"/>
                 <constraint type="min" value="5" field="selections" scope="parent" shared="true" id="0d22-2567-62fe-cf8f" includeChildSelections="false"/>
               </constraints>
+              <modifiers>
+                <modifier type="decrement" value="1" field="0d22-2567-62fe-cf8f">
+                  <conditions>
+                    <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
             </selectionEntryGroup>
           </selectionEntryGroups>
           <costs>
@@ -7287,6 +7599,18 @@
             <infoLink name="Prototype" id="22c6-4526-3cc4-1c2b" hidden="false" type="rule" targetId="b4c0-7c13-2254-8ad1"/>
             <infoLink name="On Assignment" id="88a3-d733-15ca-c7f5" hidden="false" type="rule" targetId="e2b8-2d66-35a1-c0c3"/>
           </infoLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Lend-Lease 20M Ambulance" hidden="false" id="539d-f23d-cf0b-60e1" collective="false">
           <profiles>
@@ -7354,6 +7678,13 @@
               </entryLinks>
             </entryLink>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Lend-Lease 28M Wallenstein Armored Halftrack Gun Carrier" hidden="false" id="6349-08ff-84b2-b81f" collective="false">
           <profiles>
@@ -7441,6 +7772,18 @@
               </constraints>
             </selectionEntry>
           </selectionEntries>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -7557,8 +7900,9 @@
               </modifiers>
             </infoLink>
             <infoLink name="Hitch" id="eaa8-5e87-bfbd-cf7d" hidden="false" type="rule" targetId="320a-d3d0-cf35-7d83"/>
-            <infoLink name="Transport Vehicle Actions" id="5835-2d24-9d3a-9bcf" hidden="false" type="profile" targetId="d3bd-9092-41d2-8882"/>
+            <infoLink name="Vehicle Actions" id="5835-2d24-9d3a-9bcf" hidden="false" type="profile" targetId="ed5a-9492-6407-a9f1"/>
             <infoLink name="Dangerous Bailout" id="e39b-a715-7d3f-e2d8" hidden="false" type="rule" targetId="544-9133-e670-6e0c"/>
+            <infoLink name="Not My Job" id="e38b-d6fb-4aae-3474" hidden="false" type="rule" targetId="824b-bf81-ea20-17d4"/>
           </infoLinks>
           <selectionEntryGroups>
             <selectionEntryGroup name="Transport Type" id="d216-c115-50ac-0739" hidden="false" defaultSelectionEntryId="6935-ea6d-a651-1125">
@@ -7587,6 +7931,13 @@
               </constraints>
             </selectionEntryGroup>
           </selectionEntryGroups>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Lend-Lease 28M Wallenstein Armored Halftrack" hidden="false" id="9328-6097-5d74-2e3b" collective="false">
           <profiles>
@@ -7630,7 +7981,7 @@
                 <modifier type="append" value="1" field="name"/>
               </modifiers>
             </infoLink>
-            <infoLink name="Transport Vehicle Actions" id="dcff-fb27-2769-111f" hidden="false" targetId="d3bd-9092-41d2-8882" type="profile"/>
+            <infoLink name="Vehicle Actions" id="dcff-fb27-2769-111f" hidden="false" targetId="ed5a-9492-6407-a9f1" type="profile"/>
             <infoLink name="Logistics" id="1353-9b5d-edbc-5e82" hidden="false" targetId="c1ce-d022-923f-3147" type="rule"/>
             <infoLink name="Bailout" id="c234-1af2-8d8f-4fb7" hidden="false" type="rule" targetId="4f87-d052-cf5f-ceec"/>
             <infoLink name="Hitch" id="5559-4170-695d-32f7" hidden="false" type="rule" targetId="320a-d3d0-cf35-7d83"/>
@@ -7695,6 +8046,18 @@
               </entryLinks>
             </entryLink>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Lend-Lease 20M Supply Truck" hidden="false" id="ea84-dc9c-5bb1-2755" collective="false">
           <profiles>
@@ -7738,10 +8101,11 @@
                 <modifier type="append" value="1" field="name"/>
               </modifiers>
             </infoLink>
-            <infoLink name="Transport Vehicle Actions" id="f5f6-0dfc-318c-67b5" hidden="false" targetId="d3bd-9092-41d2-8882" type="profile"/>
+            <infoLink name="Vehicle Actions" id="f5f6-0dfc-318c-67b5" hidden="false" targetId="ed5a-9492-6407-a9f1" type="profile"/>
             <infoLink name="Dangerous Bailout" id="b422-64d9-8a9e-3ba4" hidden="false" type="rule" targetId="544-9133-e670-6e0c"/>
             <infoLink name="Supply Gathering" id="32a1-d6c3-3f09-aa72" hidden="false" targetId="5b95-9cb8-8f48-e3ed" type="rule"/>
             <infoLink name="Hitch" id="eb12-3ae0-d080-adaf" hidden="false" type="rule" targetId="320a-d3d0-cf35-7d83"/>
+            <infoLink name="Not My Job" id="3d56-20f4-cd56-f0ac" hidden="false" type="rule" targetId="824b-bf81-ea20-17d4"/>
           </infoLinks>
           <costs>
             <cost name="Munitions" typeId="Points" value="38"/>
@@ -7785,6 +8149,13 @@
               </constraints>
             </selectionEntryGroup>
           </selectionEntryGroups>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -8400,6 +8771,16 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
                 <condition type="atLeast" value="1" field="selections" scope="d125-7cd7-8e6a-ad1f" childId="e973-e89d-6022-7f82" shared="true"/>
               </conditions>
             </modifier>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
           </modifiers>
           <infoLinks>
             <infoLink name="Prototype" id="3914-5b8c-dc5d-a1ba" hidden="false" type="rule" targetId="b4c0-7c13-2254-8ad1"/>
@@ -8443,4 +8824,12 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
       </costs>
     </forceEntry>
   </forceEntries>
+  <rules>
+    <rule name="Acclimated" id="0b7f-a7e1-4825-868d" hidden="false">
+      <description>Units with the RUS keyword are affected by two fewer Category Levels of the Blizzard Condition.</description>
+    </rule>
+    <rule name="General Winter" id="3604-5784-f6dc-34e0" hidden="false">
+      <description>At the beginning of the game, before any units are placed on the battlefield, the Blizzard condition is applied to the entire battlefield, starting at Category 1. The Blizzard may not gain more than one Category Level per Round. At the end of each Round, if the Blizzard Category has not been increased or maintained, it loses one Category. </description>
+    </rule>
+  </rules>
 </catalogue>

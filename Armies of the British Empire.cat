@@ -16,7 +16,7 @@
           <infoLinks>
             <infoLink name="Command Actions" id="7e78-42bd-d51e-c813" hidden="false" type="profile" targetId="237b-8d1e-014e-539d"/>
             <infoLink name="(CORE) Flex" id="4912-68c4-16fc-099e" hidden="false" type="rule" targetId="05cc-45cd-4600-22d8"/>
-            <infoLink name="Mounted Officer" id="11e4-cfd1-5f99-37f1" hidden="false" type="rule" targetId="421e-d2ba-263f-83f2"/>
+            <infoLink name="Mounted Attache" id="11e4-cfd1-5f99-37f1" hidden="false" type="rule" targetId="421e-d2ba-263f-83f2"/>
             <infoLink name="Veteran Crew" id="d0bf-a5a3-85f9-cb14" hidden="false" type="rule" targetId="fe62-95d4-4af0-7a99"/>
           </infoLinks>
           <profiles>
@@ -309,7 +309,7 @@
             </entryLink>
           </entryLinks>
           <infoLinks>
-            <infoLink name="Command Vehicle Actions" id="988b-eb57-4631-e722" hidden="false" type="profile" targetId="8bc2-5843-ca96-b11b"/>
+            <infoLink name="Command Scout Vehicle Actions" id="988b-eb57-4631-e722" hidden="false" type="profile" targetId="48fa-5429-0e47-55af"/>
             <infoLink name="(CORE) Flex" id="8267-981b-7211-ef64" hidden="false" type="rule" targetId="05cc-45cd-4600-22d8"/>
             <infoLink name="Command Car" id="819a-f86d-9832-ab7b" hidden="false" type="rule" targetId="1cbf-8529-3a35-86c6"/>
             <infoLink name="Low Profile" id="f384-370e-5b30-94d0" hidden="false" type="rule" targetId="06ae-c996-2397-250a"/>
@@ -319,7 +319,7 @@
             <profile name="Mk. II &apos;&apos;Bedivere&apos;&apos; Armored Command Car" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="c3b7-6b5b-4ee3-20ea">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Bedford Command Truck</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Flex, Command, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Flex, Command, Vehicle, Scout</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -578,7 +578,7 @@
           <selectionEntryGroups>
             <selectionEntryGroup name="Section Members" id="1102-2cf4-2e64-1d83" hidden="false" defaultSelectionEntryId="1db3-dcea-18bb-084d">
               <selectionEntries>
-                <selectionEntry type="model" import="true" name="Tommybot Section Leader" hidden="false" id="70ec-92e3-bbb0-0553">
+                <selectionEntry type="model" import="true" name="Tommybot Section Leader" hidden="false" id="70ec-92e3-bbb0-0553" sortIndex="1">
                   <profiles>
                     <profile name="Tommybot Section Leader" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="7fc5-d1d1-c88f-9831">
                       <characteristics>
@@ -663,7 +663,7 @@
                     <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="9d26-f594-3c0e-9bbe" includeChildSelections="false"/>
                   </constraints>
                 </selectionEntry>
-                <selectionEntry type="model" import="true" name="Tommybot" hidden="false" id="1db3-dcea-18bb-084d">
+                <selectionEntry type="model" import="true" name="Tommybot" hidden="false" id="1db3-dcea-18bb-084d" sortIndex="2">
                   <profiles>
                     <profile name="Tommybot" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="a027-f5d9-3a00-53f0">
                       <characteristics>
@@ -712,19 +712,33 @@
                     <constraint type="max" value="9" field="selections" scope="parent" shared="true" id="f998-918b-63a2-fba6" includeChildSelections="false"/>
                     <constraint type="min" value="7" field="selections" scope="parent" shared="true" id="cbd3-84db-f085-4b07" includeChildSelections="false"/>
                   </constraints>
+                  <modifiers>
+                    <modifier type="decrement" value="1" field="cbd3-84db-f085-4b07">
+                      <conditions>
+                        <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                      </conditions>
+                    </modifier>
+                  </modifiers>
                 </selectionEntry>
               </selectionEntries>
               <constraints>
                 <constraint type="min" value="10" field="selections" scope="parent" shared="true" id="1499-1ac0-7c02-9388-min" includeChildSelections="false"/>
                 <constraint type="max" value="10" field="selections" scope="parent" shared="true" id="1499-1ac0-7c02-9388-max" includeChildSelections="false"/>
               </constraints>
+              <modifiers>
+                <modifier type="decrement" value="1" field="1499-1ac0-7c02-9388-min">
+                  <conditions>
+                    <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
             </selectionEntryGroup>
           </selectionEntryGroups>
           <profiles>
             <profile name="Automaton Infantry Section" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="a3fd-55ff-d437-7391">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Tommybots Section Leader, 7-9x Tommybots, 0-2x Tommybot Gunners</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Infantry, (AUX) Mechanized, Automaton, Troop</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Infantry, (AUX) Mechanized, Troop, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">25mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">10</characteristic>
               </characteristics>
@@ -762,6 +776,18 @@
           <infoLinks>
             <infoLink name="Troop Actions" id="c00e-5faf-0644-bb4d" hidden="false" type="profile" targetId="0936-84e8-76d0-501a"/>
           </infoLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Colonial Rifle Section" hidden="false" id="92e9-bd70-810b-e25a">
           <rules>
@@ -772,7 +798,7 @@
           <selectionEntryGroups>
             <selectionEntryGroup name="Section Members" id="b5a5-fc01-c2c5-58ac" hidden="false" defaultSelectionEntryId="ee6c-2af0-997d-12ca">
               <selectionEntries>
-                <selectionEntry type="upgrade" import="true" name="Private" hidden="false" id="ee6c-2af0-997d-12ca">
+                <selectionEntry type="upgrade" import="true" name="Private" hidden="false" id="ee6c-2af0-997d-12ca" sortIndex="2">
                   <constraints>
                     <constraint type="max" value="9" field="selections" scope="parent" shared="true" id="83f1-9a23-9d5d-640e" includeChildSelections="false"/>
                     <constraint type="min" value="7" field="selections" scope="parent" shared="true" id="21d5-751c-f470-4e7f" includeChildSelections="false"/>
@@ -801,6 +827,13 @@
                     <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
                     <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
                   </costs>
+                  <modifiers>
+                    <modifier type="decrement" value="1" field="21d5-751c-f470-4e7f">
+                      <conditions>
+                        <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                      </conditions>
+                    </modifier>
+                  </modifiers>
                 </selectionEntry>
                 <selectionEntry type="upgrade" import="true" name="Specialist with LMG" hidden="false" id="e9b0-915e-9a33-b843">
                   <constraints>
@@ -831,7 +864,7 @@
                     </entryLink>
                   </entryLinks>
                 </selectionEntry>
-                <selectionEntry type="upgrade" import="true" name="Corporal" hidden="false" id="da69-f6a2-bedc-dd78">
+                <selectionEntry type="upgrade" import="true" name="Corporal" hidden="false" id="da69-f6a2-bedc-dd78" sortIndex="1">
                   <constraints>
                     <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="19a5-e0fa-7a04-0388-min" includeChildSelections="false"/>
                     <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="19a5-e0fa-7a04-0388-max" includeChildSelections="false"/>
@@ -988,6 +1021,13 @@
                 <constraint type="min" value="10" field="selections" scope="parent" shared="true" id="3404-14ca-905b-1f62-min" includeChildSelections="false"/>
                 <constraint type="max" value="10" field="selections" scope="parent" shared="true" id="3404-14ca-905b-1f62-max" includeChildSelections="false"/>
               </constraints>
+              <modifiers>
+                <modifier type="decrement" value="1" field="3404-14ca-905b-1f62-min">
+                  <conditions>
+                    <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
             </selectionEntryGroup>
           </selectionEntryGroups>
           <entryLinks>
@@ -1016,12 +1056,24 @@
           <infoLinks>
             <infoLink name="Troop Actions" id="ecdd-6cc9-28d8-7497" hidden="false" type="profile" targetId="0936-84e8-76d0-501a"/>
           </infoLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Grenadiers Guard Section" hidden="false" id="8260-80aa-8f89-ff48">
           <selectionEntryGroups>
             <selectionEntryGroup name="Section Members" id="cbad-40db-4f80-582a" hidden="false" defaultSelectionEntryId="5ca0-f674-7fd3-17ee">
               <selectionEntries>
-                <selectionEntry type="upgrade" import="true" name="Guardsman" hidden="false" id="5ca0-f674-7fd3-17ee">
+                <selectionEntry type="upgrade" import="true" name="Guardsman" hidden="false" id="5ca0-f674-7fd3-17ee" sortIndex="2">
                   <constraints>
                     <constraint type="max" value="9" field="selections" scope="parent" shared="true" id="28de-2f46-ae30-f5da" includeChildSelections="false"/>
                     <constraint type="min" value="5" field="selections" scope="parent" shared="true" id="f75f-b36c-612a-d53c" includeChildSelections="false"/>
@@ -1070,6 +1122,13 @@
                       </constraints>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
+                  <modifiers>
+                    <modifier type="decrement" value="1" field="f75f-b36c-612a-d53c">
+                      <conditions>
+                        <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                      </conditions>
+                    </modifier>
+                  </modifiers>
                 </selectionEntry>
                 <selectionEntry type="upgrade" import="true" name="Guard Specialist with LMG" hidden="false" id="3505-51dc-b169-0c32">
                   <constraints>
@@ -1106,7 +1165,7 @@
                     </entryLink>
                   </entryLinks>
                 </selectionEntry>
-                <selectionEntry type="upgrade" import="true" name="Guard Sergeant" hidden="false" id="fb77-1dae-986b-af4f">
+                <selectionEntry type="upgrade" import="true" name="Guard Sergeant" hidden="false" id="fb77-1dae-986b-af4f" sortIndex="1">
                   <constraints>
                     <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="c41e-55f7-3358-d44c-min" includeChildSelections="false"/>
                     <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c41e-55f7-3358-d44c-max" includeChildSelections="false"/>
@@ -1340,6 +1399,13 @@
                 <constraint type="min" value="10" field="selections" scope="parent" shared="true" id="ee0f-878d-8218-1129-min" includeChildSelections="false"/>
                 <constraint type="max" value="10" field="selections" scope="parent" shared="true" id="ee0f-878d-8218-1129-max" includeChildSelections="false"/>
               </constraints>
+              <modifiers>
+                <modifier type="decrement" value="1" field="ee0f-878d-8218-1129-min">
+                  <conditions>
+                    <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
             </selectionEntryGroup>
           </selectionEntryGroups>
           <entryLinks>
@@ -1373,6 +1439,18 @@
           <infoLinks>
             <infoLink name="Troop Actions" id="cc9a-90ad-bac4-5983" hidden="false" type="profile" targetId="0936-84e8-76d0-501a"/>
           </infoLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -1407,7 +1485,7 @@
             <profile name="Mk. IV &apos;&apos;Percival&apos;&apos; Cruiser Tank" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="9adc-7a4b-a394-1600">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Mk. IV &apos;&apos;Percival&apos;&apos; Cruiser Tank</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Armor, (AUX) Recon, (AUX) Mechanized, Tracked, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Armor, (AUX) Recon, (AUX) Mechanized, Vehicle, Tracked</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -1584,6 +1662,18 @@
               <description>When spending G.R.A.I.L dice on actions this Unit performs, you may treat the results as if they are one point higher or lower.</description>
             </rule>
           </rules>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Mk. I &quot;Lancelot&quot; Main Battle Tank" hidden="false" id="003b-f786-dc82-821a">
           <infoLinks>
@@ -1614,7 +1704,7 @@
             <profile name="Mk. I &quot;Lancelot&quot; Main Battle Tank" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="241d-482b-771f-ef70">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac"/>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14"/>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Armor, Vehicle, Tracked</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624"/>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -1657,6 +1747,18 @@
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Mk. VII &apos;&apos;Gawain&apos;&apos; Infantry Tank" hidden="false" id="6125-f338-2b93-9226">
           <infoLinks>
@@ -1687,7 +1789,7 @@
             <profile name="Mk. VII &apos;&apos;Gawain&apos;&apos; Infantry Tank" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="2c29-1f9e-d9d4-7119">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Mk. VII &apos;&apos;Gawain&apos;&apos; Infantry Tank</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Armor, (AUX) Infantry, (AUX) Mechanized, Tracked, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Armor, (AUX) Infantry, (AUX) Mechanized, Vehicle, Tracked</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -1846,6 +1948,18 @@
               <description>Once per Round, you may choose for an Attack targeting a friendly Unit within 6&quot; of this Unit to target this Unit instead.</description>
             </rule>
           </rules>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Mk. X &quot;Arthur&quot; Super Heavy Assault Tank" hidden="false" id="dd56-48b1-ccb7-298d">
           <infoLinks>
@@ -1876,7 +1990,7 @@
             <profile name="Mk. X &quot;Arthur&quot; Super Heavy Assault Tank" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="0f18-39fc-7d1c-a9e7">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac"/>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14"/>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Armor, Vehicle, Tracked, Superheavy</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -1899,6 +2013,18 @@
           <rules>
             <rule name="Once and Future" id="775a-751c-46fb-efbf" hidden="false"/>
           </rules>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -1927,7 +2053,7 @@
             <profile name="Mk. XI &quot;Draig&quot; Universal Carrier " typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="8a3e-5ccf-81f4-2658">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Mk. XI &quot;Draig&quot; Universal Carrier</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Mechanized, (AUX) Infantry, Tracked, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Mechanized, (AUX) Infantry, Vehicle, Tracked</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -1985,12 +2111,24 @@
               </constraints>
             </selectionEntryGroup>
           </selectionEntryGroups>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="SAS Orbital Dragoon Section" hidden="false" id="964c-ac3f-4809-a123">
           <selectionEntryGroups>
             <selectionEntryGroup name="Section Members" id="690d-35ec-b64b-ab6b" hidden="false" defaultSelectionEntryId="3c02-a380-6724-4066">
               <selectionEntries>
-                <selectionEntry type="model" import="true" name="Dragoon" hidden="false" id="3c02-a380-6724-4066">
+                <selectionEntry type="model" import="true" name="Dragoon" hidden="false" id="3c02-a380-6724-4066" sortIndex="2">
                   <constraints>
                     <constraint type="max" value="9" field="selections" scope="parent" shared="true" id="8404-0aa2-9196-a79c" includeChildSelections="false"/>
                     <constraint type="min" value="4" field="selections" scope="parent" shared="true" id="f19d-95bb-4410-7372" includeChildSelections="false"/>
@@ -2025,8 +2163,15 @@
                     <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
                     <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
                   </costs>
+                  <modifiers>
+                    <modifier type="decrement" value="1" field="f19d-95bb-4410-7372">
+                      <conditions>
+                        <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                      </conditions>
+                    </modifier>
+                  </modifiers>
                 </selectionEntry>
-                <selectionEntry type="model" import="true" name="Dragoon Sergeant" hidden="false" id="c1c5-3b5e-b080-c017">
+                <selectionEntry type="model" import="true" name="Dragoon Sergeant" hidden="false" id="c1c5-3b5e-b080-c017" sortIndex="1">
                   <constraints>
                     <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="5434-d1fa-39bf-d002" includeChildSelections="false"/>
                     <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="cbce-f615-09f8-4b0c" includeChildSelections="false"/>
@@ -2178,6 +2323,13 @@
                 <constraint type="min" value="5" field="selections" scope="parent" shared="true" id="53b3-360f-bc61-3af1" includeChildSelections="false"/>
                 <constraint type="max" value="10" field="selections" scope="parent" shared="true" id="f8c4-9c90-ec3d-2753" includeChildSelections="false"/>
               </constraints>
+              <modifiers>
+                <modifier type="decrement" value="1" field="53b3-360f-bc61-3af1">
+                  <conditions>
+                    <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
             </selectionEntryGroup>
           </selectionEntryGroups>
           <entryLinks>
@@ -2212,6 +2364,18 @@
               <description>When this Unit disembarks from a Transport, it may immediately perform a Free Move Action. If it ends this move within 3&quot; of an Objective, it may capture that objective, regardless of it is contested or not.</description>
             </rule>
           </rules>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Mk. I &quot;Palamedes&quot; Wheeled APC" hidden="false" id="021d-6375-82fa-a88d">
           <infoLinks>
@@ -2237,7 +2401,7 @@
             <profile name="Mk. I &quot;Palamedes&quot; Wheeled APC" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="a5ab-b165-249c-19c8">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Mk. I &quot;Palamedes&quot; Wheeled APC</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Mechanized, Transport, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Mechanized, Vehicle, Transport</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -2304,6 +2468,18 @@
               </constraints>
             </selectionEntry>
           </selectionEntries>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Mk. V &apos;&apos;Gareth&apos;&apos; Drop Tank" hidden="false" id="9cd2-4d7e-b58d-77fa">
           <infoLinks>
@@ -2323,7 +2499,7 @@
             <profile name="Mk. V &apos;&apos;Gareth&apos;&apos; Drop Tank" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="775d-9d57-32c1-b047">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Mk. V &apos;&apos;Gareth&apos;&apos; Drop Tank</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Mechanized, (AUX) Armor, Tracked, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Mechanized, (AUX) Armor, Vehicle, Tracked</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -2402,6 +2578,18 @@
               </entryLinks>
             </selectionEntry>
           </selectionEntries>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="&quot;Little John&quot; Automaton Armoured Support Section" hidden="false" id="6039-1c0c-e69d-d0e9">
           <infoLinks>
@@ -2417,7 +2605,7 @@
             <profile name="&quot;Little John&quot; Automaton Armoured Support Section" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="c7d2-9545-ee7b-d321">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x  &quot;Little John&quot; Armoured Support Automaton Leader, 1-3x &quot;Little John&quot; Armoured Support Automaton</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Mechanized, (AUX) Infantry, Automaton, Battlesuit, Troop</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Mechanized, (AUX) Infantry, Troop, Battlesuit, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">40mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">2-4</characteristic>
               </characteristics>
@@ -2568,6 +2756,18 @@
           <entryLinks>
             <entryLink import="true" name="Automaton Upgrades" hidden="false" id="6df1-76db-7008-9b36" type="selectionEntryGroup" targetId="f82e-a04f-2c6c-b71c"/>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -2591,7 +2791,7 @@
             <profile name="Mk. VIII &quot;Bors&quot; Heavy Tank Destroyer" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="498b-59c2-dcae-665f">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Mk. VIII &quot;Bors&quot; Heavy Tank Destroyer</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, (AUX) Armor, Tracked, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, (AUX) Armor, Vehicle, Tracked</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -2623,6 +2823,18 @@
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Automaton Heavy Machine Gun Section" hidden="false" id="b133-398a-1712-f888">
           <selectionEntryGroups>
@@ -2681,7 +2893,7 @@
             <profile name="Automaton Heavy Machine Gun Section" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="a41c-fef0-dcd7-b72f">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">2x Automaton Machine Gun Teams</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, (AUX) Infantry, Automaton, Weapon Team, Troop</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, (AUX) Infantry, Troop, Crewed Weapon, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">50mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">2</characteristic>
               </characteristics>
@@ -2702,6 +2914,18 @@
 * This Unit may not gain extra actions from Orders.</description>
             </rule>
           </rules>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="WOMBAT Recoilless Rifle Section" hidden="false" id="aab1-d6e8-d8c8-e7dc">
           <selectionEntryGroups>
@@ -2743,7 +2967,7 @@
             <profile name="WOMBAT Recoilless Rifle Section" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="eed2-28e3-d4f8-9d55">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">2x Recoilless Rifle Teams</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, (AUX) Infantry, Weapon Team, Troop</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, (AUX) Infantry, Carriage, Crewed Weapon</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">50mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">2</characteristic>
               </characteristics>
@@ -2755,6 +2979,18 @@
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="2 Pdr. AT Gun Carriage" hidden="false" id="a7d1-3e4a-4418-ed46">
           <infoLinks>
@@ -2766,7 +3002,7 @@
             <profile name="2 Pdr. AT Gun Carriage" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="e26e-3384-2ae5-e924">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x 2 Pdr. AT Gun Carriage</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, (AUX) Infantry, Automaton, Carriage</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, (AUX) Infantry, Carriage, Crewed Weapon, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">60mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -2796,12 +3032,24 @@
             <entryLink import="true" name="Carriage Upgrades" hidden="false" id="8c74-09eb-4ea7-b7f0" type="selectionEntryGroup" targetId="d2d4-2fae-45fa-6796"/>
             <entryLink import="true" name="Automaton Upgrades" hidden="false" id="77d2-6a46-a0c1-22ac" type="selectionEntryGroup" targetId="f82e-a04f-2c6c-b71c"/>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Royal Engineers Section" hidden="false" id="de85-76d7-fe4a-1b32">
           <selectionEntryGroups>
             <selectionEntryGroup name="Section Members" id="375c-a57f-08f9-f418" hidden="false" defaultSelectionEntryId="c30c-326f-ac45-79e8">
               <selectionEntries>
-                <selectionEntry type="upgrade" import="true" name="Engineer" hidden="false" id="c30c-326f-ac45-79e8">
+                <selectionEntry type="upgrade" import="true" name="Engineer" hidden="false" id="c30c-326f-ac45-79e8" sortIndex="2">
                   <constraints>
                     <constraint type="max" value="9" field="selections" scope="parent" shared="true" id="2bd5-b833-c2ed-56e8" includeChildSelections="false"/>
                     <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="c4ab-b0f9-adee-4af1" includeChildSelections="false"/>
@@ -2850,8 +3098,15 @@
                       </constraints>
                     </entryLink>
                   </entryLinks>
+                  <modifiers>
+                    <modifier type="decrement" value="1" field="c4ab-b0f9-adee-4af1">
+                      <conditions>
+                        <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                      </conditions>
+                    </modifier>
+                  </modifiers>
                 </selectionEntry>
-                <selectionEntry type="upgrade" import="true" name="Engineer Sergeant" hidden="false" id="8d4c-1dfd-9c5d-a096">
+                <selectionEntry type="upgrade" import="true" name="Engineer Sergeant" hidden="false" id="8d4c-1dfd-9c5d-a096" sortIndex="1">
                   <constraints>
                     <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="0c84-788d-55a3-60e5-min" includeChildSelections="false"/>
                     <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="0c84-788d-55a3-60e5-max" includeChildSelections="false"/>
@@ -2987,6 +3242,13 @@
                 <constraint type="min" value="5" field="selections" scope="parent" shared="true" id="9d2c-3e20-6379-1d64-min" includeChildSelections="false"/>
                 <constraint type="max" value="10" field="selections" scope="parent" shared="true" id="9d2c-3e20-6379-1d64-max" includeChildSelections="false"/>
               </constraints>
+              <modifiers>
+                <modifier type="decrement" value="1" field="9d2c-3e20-6379-1d64-min">
+                  <conditions>
+                    <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
             </selectionEntryGroup>
           </selectionEntryGroups>
           <entryLinks>
@@ -3005,7 +3267,7 @@
             <profile name="Royal Engineers Section" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="b4e8-6fc8-20a9-ac09">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Engineer Sergeant, 2-9x Engineers, 0-2x Engineer Welder, 0-2x Engineer Specialist</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, (AUX) Infantry, Engineer, Troop</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, (AUX) Infantry, Troop, Engineer</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">32mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">5-10</characteristic>
               </characteristics>
@@ -3022,6 +3284,18 @@
               <description>As a Standard Action, this Unit may Repair a Nearby Automaton Unit. If it does, roll a D10, restore that much HP to the Unit. This may be used to return Destroyed Models to the battlefield, only if it is their maximum HP or higher.</description>
             </rule>
           </rules>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="17 Pdr. AT Gun Carriage" hidden="false" id="8cae-e36c-039d-7c57">
           <infoLinks>
@@ -3033,7 +3307,7 @@
             <profile name="17 Pdr. AT Gun Carriage" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="52b6-627b-5dff-fd46">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x 17 Pdr. AT Gun Carriage</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, Automaton, Carriage</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, Carriage, Crewed Weapon, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">100mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -3063,6 +3337,18 @@
             <entryLink import="true" name="Carriage Upgrades" hidden="false" id="e6e6-f9ad-15c5-d2f3" type="selectionEntryGroup" targetId="d2d4-2fae-45fa-6796"/>
             <entryLink import="true" name="Automaton Upgrades" hidden="false" id="7fa5-36dc-9457-5c7b" type="selectionEntryGroup" targetId="f82e-a04f-2c6c-b71c"/>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="GREMLIN Autonomous Sabotage Unit" hidden="false" id="2790-8f27-e3a0-b452">
           <rules>
@@ -3082,7 +3368,7 @@
             <profile name="GREMLIN" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="0419-e38e-cb38-6373">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x GREMLIN Autonomous Sabotage Unit</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (AUX) Support, Automaton, Troop</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (AUX) Support, Troop, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">32mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -3145,7 +3431,7 @@
             <profile name="Mk.II &quot;Vortigern&quot; Area Control Tripod" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="2d12-aad3-b8c7-6aac">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Mk.II &quot;Vortigern&quot; Area Control Tripod</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, Automaton, Walker, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, Automaton, Vehicle, Walker</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">100mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -3331,6 +3617,18 @@
               </constraints>
             </selectionEntryGroup>
           </selectionEntryGroups>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="16.2 KJ Arc Cannon Gun Carriage" hidden="false" id="ea27-a644-b0f9-caa1">
           <infoLinks>
@@ -3342,7 +3640,7 @@
             <profile name="16.2 KJ Arc Cannon Gun Carriage" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="256e-dbfc-c469-fa19">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x 16.2 KJ Arc Cannon Gun Carriage</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, Automaton, Carriage</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, Carriage, Crewed Weapon, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">100mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -3371,13 +3669,25 @@
             </entryLink>
             <entryLink import="true" name="Carriage Upgrades" hidden="false" id="cf75-5ddc-6344-6e14" type="selectionEntryGroup" targetId="d2d4-2fae-45fa-6796"/>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="upgrade" import="true" name="Mk. X &quot;Catigern&quot; Infantry Coordination Tripods" hidden="false" id="b05b-2fec-a325-3ce5">
           <profiles>
             <profile name="Mk. X &quot;Catigern&quot; Infantry Coordination Tripod" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="5305-713d-674b-04f4">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">2-4x Mk. X &quot;Catigern&quot; Infantry Coordination Tripod</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (AUX) Support, (AUX) Infantry, Automaton, Battlesuit, Troop</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (AUX) Support, (AUX) Infantry, Troop, Battlesuit, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">32mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">2-4</characteristic>
               </characteristics>
@@ -3457,6 +3767,18 @@
               </infoLinks>
             </selectionEntry>
           </selectionEntries>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="2 Pdr. AT Gun Battery" hidden="false" id="4a6a-64e1-8018-054e">
           <infoLinks>
@@ -3468,7 +3790,7 @@
             <profile name="2 Pdr. AT Gun Battery" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="ba8f-d5a1-cbc5-eb02">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">3x 2 Pdr. AT Gun Carriage</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, Automaton, Battery</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, Carriage, Crewed Weapon, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">60mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">3</characteristic>
               </characteristics>
@@ -3515,6 +3837,18 @@
               </constraints>
             </selectionEntry>
           </selectionEntries>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="17 Pdr. AT Gun Battery" hidden="false" id="6956-f550-eea6-b4e4">
           <infoLinks>
@@ -3526,7 +3860,7 @@
             <profile name="17 Pdr. AT Gun Battery" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="2b4d-fd8d-0e25-5bfd">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">3x 17 Pdr. AT Gun Battery</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, Automaton, Battery</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Support, Carriage, Crewed Weapon, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">100mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">3</characteristic>
               </characteristics>
@@ -3573,6 +3907,18 @@
               </constraints>
             </selectionEntry>
           </selectionEntries>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -3580,7 +3926,7 @@
       <selectionEntries>
         <selectionEntry type="unit" import="true" name="25 Pdr. Field Artillery Carriage" hidden="false" id="9b88-66d9-60fe-ad9f">
           <infoLinks>
-            <infoLink name="Field Gun Carriage Actions" id="dd74-125c-2427-75fc" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
+            <infoLink name="Siege Carriage Actions" id="dd74-125c-2427-75fc" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
             <infoLink name="Cumbersome" id="f2c6-0246-7c99-3639" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
             <infoLink name="Deployed Weapon" id="376b-dd17-64bf-7f85" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="ebbe-4a7a-1382-5485" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
@@ -3594,7 +3940,7 @@
             <profile name="25 Pdr. Field Artillery Carriage" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="a166-5f7c-14ca-60a7">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x 25 Pdr. Field Artillery Carriage</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Artillery, Carriage</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Artillery, Carriage, Siege</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">100mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -3629,10 +3975,22 @@
             </entryLink>
             <entryLink import="true" name="Carriage Upgrades" hidden="false" id="0329-c8a5-8100-84eb" type="selectionEntryGroup" targetId="d2d4-2fae-45fa-6796"/>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="25 Pdr. Field Artillery Battery" hidden="false" id="9794-ce40-0a7b-d23b">
           <infoLinks>
-            <infoLink name="Field Gun Carriage Actions" id="eddf-0fb2-fe9b-276d" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
+            <infoLink name="Siege Carriage Actions" id="eddf-0fb2-fe9b-276d" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
             <infoLink name="Cumbersome" id="a3ff-a7c9-3917-d02b" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
             <infoLink name="Deployed Weapon" id="c357-a21b-25f0-2b6d" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="3529-979a-4811-c950" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
@@ -3646,7 +4004,7 @@
             <profile name="25 Pdr. Field Artillery Battery" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="bded-eb11-8c98-3df1">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">3x 25 Pdr. Field Artillery Battery</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Artillery, Battery</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Artillery, Carriage, Siege</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">100mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">3</characteristic>
               </characteristics>
@@ -3699,10 +4057,22 @@
           <entryLinks>
             <entryLink import="true" name="Carriage Upgrades" hidden="false" id="0bb9-9ac7-efbc-4723" type="selectionEntryGroup" targetId="d2d4-2fae-45fa-6796"/>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Land Mattress Carriage" hidden="false" id="59e9-130b-ac86-72ea">
           <infoLinks>
-            <infoLink name="Field Gun Carriage Actions" id="d440-697c-444b-f7e7" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
+            <infoLink name="Siege Carriage Actions" id="d440-697c-444b-f7e7" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
             <infoLink name="Cumbersome" id="478e-9d52-feae-e047" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
             <infoLink name="Deployed Weapon" id="0bd7-e237-700f-5928" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="db96-39cf-6794-adcf" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
@@ -3716,7 +4086,7 @@
             <profile name="Land Mattress Carriage" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="8090-3d7f-e8a1-f681">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Land Mattress Carriage</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Artillery, Carriage</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Artillery, Carriage, Siege</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">100mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">3</characteristic>
               </characteristics>
@@ -3751,10 +4121,22 @@
               </constraints>
             </entryLink>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Land Mattress Battery" hidden="false" id="8f90-0fa2-a61e-d2d9">
           <infoLinks>
-            <infoLink name="Field Gun Carriage Actions" id="a814-53f7-1332-f95d" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
+            <infoLink name="Siege Carriage Actions" id="a814-53f7-1332-f95d" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
             <infoLink name="Cumbersome" id="8f14-a093-d7bf-c11b" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
             <infoLink name="Deployed Weapon" id="319b-f226-a53f-bfd3" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="6ecd-3e85-c063-f4ee" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
@@ -3768,7 +4150,7 @@
             <profile name="Land Mattress Battery" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="5b8a-f12e-387d-e5fd">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">3x Land Mattress Carriage</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Artillery, Battery</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Artillery, Carriage, Siege</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">100mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -3821,6 +4203,18 @@
           <entryLinks>
             <entryLink import="true" name="Carriage Upgrades" hidden="false" id="3dc5-83cb-dd56-baea" type="selectionEntryGroup" targetId="d2d4-2fae-45fa-6796"/>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Automaton Mortar Section" hidden="false" id="c8c1-7d5b-a256-41df">
           <selectionEntryGroups>
@@ -3871,7 +4265,7 @@
             </entryLink>
           </entryLinks>
           <infoLinks>
-            <infoLink name="Field Gun Crewed Weapon Troop Actions" id="d08e-1899-d850-714f" hidden="false" type="profile" targetId="a630-8180-c3b3-9f81"/>
+            <infoLink name="Siege Crewed Weapon Troop Actions" id="d08e-1899-d850-714f" hidden="false" type="profile" targetId="a630-8180-c3b3-9f81"/>
             <infoLink name="Autonomous Artillery" id="41ee-d40c-7e25-0867" hidden="false" type="rule" targetId="b50f-0633-7635-7e05"/>
             <infoLink name="Cumbersome" id="1ea6-d7eb-385b-3648" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
             <infoLink name="Dial In" id="25b7-0140-5600-83d5" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
@@ -3884,7 +4278,7 @@
             <profile name="Automaton Mortar Section" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="9d74-dc31-3565-3037">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">2x Automaton Mortar Team</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Artillery, (AUX) Infantry, (AUX) Support, Automaton, Weapon Team, Troop</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Artillery, (AUX) Infantry, (AUX) Support, Troop, Crewed Weapon, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">50mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">2</characteristic>
               </characteristics>
@@ -3896,6 +4290,18 @@
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -4014,9 +4420,9 @@
             <profile name="Mk. XI &quot;Kay&quot; Universal Carrier Group" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="d5d1-b3d2-fab2-86b1">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">2x Mk. XI &quot;Kay&quot; Universal Carriers</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, Transport, Tracked, Vehicles</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, Transport, Vehicle, Tracked</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
-                <characteristic typeId="79fc-3188-cd1e-2b49" name="Models in Unit"/>
+                <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">2</characteristic>
               </characteristics>
             </profile>
           </profiles>
@@ -4026,6 +4432,18 @@
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Mk. VII &quot;Merlin&quot; Orbital Insertion Capsule" hidden="false" id="08dd-61a4-aa0e-0e85">
           <rules>
@@ -4043,6 +4461,7 @@
                 <modifier type="append" value="1" field="name"/>
               </modifiers>
             </infoLink>
+            <infoLink name="Not My Job" id="5555-d396-cf1e-d172" hidden="false" type="rule" targetId="824b-bf81-ea20-17d4"/>
           </infoLinks>
           <profiles>
             <profile name="Mk. VII &quot;Merlin&quot; Orbital Insertion Capsule" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="d56e-2121-5902-cb80">
@@ -4056,9 +4475,9 @@
             <profile name="Mk. VII &quot;Merlin&quot; Orbital Insertion Capsule" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="59ee-e6c4-9678-e11b">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Mk. VII &quot;Merlin&quot; Orbital Insertion Capsule</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, Transport</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, Transport, Vehicle</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
-                <characteristic typeId="79fc-3188-cd1e-2b49" name="Models in Unit"/>
+                <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
             </profile>
           </profiles>
@@ -4100,7 +4519,7 @@
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Bedford QLT Truck" hidden="false" id="d6d6-259a-1e81-4a20">
           <infoLinks>
-            <infoLink name="Transport Vehicle Actions" id="fc05-5eb8-9b49-c5a1" hidden="false" targetId="d3bd-9092-41d2-8882" type="profile"/>
+            <infoLink name="Vehicle Actions" id="fc05-5eb8-9b49-c5a1" hidden="false" targetId="ed5a-9492-6407-a9f1" type="profile"/>
             <infoLink name="Dangerous Bailout" id="460b-bb06-3a5b-0361" hidden="false" type="rule" targetId="544-9133-e670-6e0c"/>
             <infoLink name="Hitch" id="00a7-9c04-6a20-d273" hidden="false" type="rule" targetId="320a-d3d0-cf35-7d83"/>
             <infoLink name="Supply Gathering" id="3025-d099-a7ff-4b55" hidden="false" targetId="5b95-9cb8-8f48-e3ed" type="rule"/>
@@ -4109,6 +4528,7 @@
                 <modifier type="append" value="1" field="name"/>
               </modifiers>
             </infoLink>
+            <infoLink name="Not My Job" id="006e-81ef-95e4-4051" hidden="false" type="rule" targetId="824b-bf81-ea20-17d4"/>
           </infoLinks>
           <entryLinks>
             <entryLink import="true" name="Vehicle Upgrades" hidden="false" id="bdc1-481a-c32d-514a" type="selectionEntryGroup" targetId="d75c-a162-bc8f-60f9">
@@ -4171,7 +4591,7 @@
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Bedford Truck</characteristic>
                 <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, Transport, Vehicle</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
-                <characteristic typeId="79fc-3188-cd1e-2b49" name="Models in Unit"/>
+                <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
             </profile>
           </profiles>
@@ -4181,6 +4601,18 @@
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -4286,7 +4718,7 @@
           <selectionEntryGroups>
             <selectionEntryGroup name="Section Members" id="d8b3-885d-3c1c-9a3f" hidden="false" defaultSelectionEntryId="068f-3805-b7f4-9dfd">
               <selectionEntries>
-                <selectionEntry type="model" import="true" name="Commando" hidden="false" id="068f-3805-b7f4-9dfd" defaultAmount="1">
+                <selectionEntry type="model" import="true" name="Commando" hidden="false" id="068f-3805-b7f4-9dfd" defaultAmount="1" sortIndex="2">
                   <constraints>
                     <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="e709-7e38-15a4-12e1" includeChildSelections="false"/>
                   </constraints>
@@ -4404,7 +4836,7 @@
                     </profile>
                   </profiles>
                 </selectionEntry>
-                <selectionEntry type="model" import="true" name="Commando Sergeant" hidden="false" id="b56d-fed3-d58e-8383">
+                <selectionEntry type="model" import="true" name="Commando Sergeant" hidden="false" id="b56d-fed3-d58e-8383" sortIndex="1">
                   <constraints>
                     <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="4f42-10f3-2a1f-20e1" includeChildSelections="false"/>
                     <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="76ea-ecce-8cba-79d7" includeChildSelections="false"/>
@@ -4614,6 +5046,13 @@
                 <constraint type="min" value="4" field="selections" scope="parent" shared="true" id="458c-f8e9-2b5f-2c24" includeChildSelections="false"/>
                 <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="b051-1429-f4d0-5e3a" includeChildSelections="false"/>
               </constraints>
+              <modifiers>
+                <modifier type="decrement" value="1" field="458c-f8e9-2b5f-2c24">
+                  <conditions>
+                    <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
             </selectionEntryGroup>
           </selectionEntryGroups>
           <rules>
@@ -4644,6 +5083,18 @@
               </entryLinks>
             </entryLink>
           </entryLinks>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Mk. III &apos;&apos;Vortimer&apos;&apos; Reconnaissance Tripod" hidden="false" id="cdf6-d1dd-3a96-ef43">
           <infoLinks>
@@ -4664,7 +5115,7 @@
             <profile name="Mk. III &apos;&apos;Vortimer&apos;&apos; Reconnaissance Tripod" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="589a-1b35-9a54-f362">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Mk. III &apos;&apos;Vortimer&apos;&apos; Reconnaissance Tripod</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Recon, Automaton, Walker, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Recon, Vehicle, Walker, Automaton</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">80mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -4762,6 +5213,18 @@
               </constraints>
             </selectionEntry>
           </selectionEntries>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="SAS Long-Range Patrol Trucks" hidden="false" id="9f3b-2aa1-5b1b-261c">
           <infoLinks>
@@ -4862,7 +5325,7 @@
             <profile name="SAS Long-Range Patrol Trucks" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="fba4-0d4f-97c9-d04d">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">2x SAS Long-Range Patrol Trucks</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Recon, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Recon, Vehicle, Scout</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">2</characteristic>
               </characteristics>
@@ -4874,6 +5337,18 @@
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="Mk. II &apos;&apos;Bedivere&apos;&apos; Armored Car" hidden="false" id="2691-ce51-4cd1-1461">
           <infoLinks>
@@ -4894,7 +5369,7 @@
             <profile name="Mk. II &apos;&apos;Bedivere&apos;&apos; Armored Car" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="de67-e022-c947-2f57">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Mk. II &apos;&apos;Bedivere&apos;&apos; Armored Car</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Recon, (AUX) Armor, (AUX) Mechanized, Vehicle</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Recon, (AUX) Armor, (AUX) Mechanized, Vehicle, Scout</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
@@ -4964,6 +5439,18 @@
               <description>When this Unit activates, you may spend a point of Intel to gain a G.R.A.I.L die.</description>
             </rule>
           </rules>
+          <modifiers>
+            <modifier type="prepend" value="Veteran" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="b068-de68-7a68-a938" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+            <modifier type="prepend" value="Command" field="name">
+              <conditions>
+                <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true" includeChildSelections="false"/>
+              </conditions>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -5015,7 +5502,8 @@
       <categoryLinks>
         <categoryLink targetId="8679-d614-ae03-de2c" id="15f3-5f98-2e10-cc56" primary="true" name="CORE Artillery"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="ec11-a04b-8e6f-e043" primary="false" name="BRE"/>
-        <categoryLink targetId="2450-f84d-0bff-43d8" id="d7ec-0511-b4db-ed7b" primary="false" name="Battery"/>
+        <categoryLink targetId="c2bc-81f4-b62b-dc46" id="d6b9-d17e-1b2f-55c0" primary="false" name="Carriage"/>
+        <categoryLink targetId="6458-4093-473e-e12f" id="cf3b-b4fb-c5bb-cc06" primary="false" name="Siege"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="25 Pdr. Field Artillery Carriage" hidden="false" id="b302-c2b2-bbae-e565" type="selectionEntry" targetId="9b88-66d9-60fe-ad9f">
@@ -5023,6 +5511,7 @@
         <categoryLink targetId="8679-d614-ae03-de2c" id="8e8d-9e99-2373-001e" primary="true" name="CORE Artillery"/>
         <categoryLink targetId="c2bc-81f4-b62b-dc46" id="6d0f-f250-7a61-1456" primary="false" name="Carriage"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="09c0-8de5-6631-6ba3" primary="false" name="BRE"/>
+        <categoryLink targetId="6458-4093-473e-e12f" id="a4ff-26c5-94da-e54b" primary="false" name="Siege"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="Automaton Mortar Section" hidden="false" id="8227-798a-c9d1-d506" type="selectionEntry" targetId="c8c1-7d5b-a256-41df">
@@ -5032,6 +5521,8 @@
         <categoryLink targetId="6dc4-41a4-7144-d10c" id="ab87-0a7a-a6ba-f7f8" primary="false" name="Troop"/>
         <categoryLink targetId="239b-db47-17c9-4f36" id="50c4-f53b-a5ca-2413" primary="false" name="Automaton"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="a047-8c54-3a78-736e" primary="false" name="BRE"/>
+        <categoryLink targetId="6458-4093-473e-e12f" id="ae62-5970-f1ef-86ff" primary="false" name="Siege"/>
+        <categoryLink targetId="0210-dcc7-546b-3981" id="3a31-4551-1fd2-c193" primary="false" name="Crewed Weapon"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set-primary" value="a74d-0d07-e5d9-0032" field="category">
@@ -5049,8 +5540,9 @@
     <entryLink import="true" name="Land Mattress Battery" hidden="false" id="0cb0-14d6-d19b-28e6" type="selectionEntry" targetId="8f90-0fa2-a61e-d2d9">
       <categoryLinks>
         <categoryLink targetId="8679-d614-ae03-de2c" id="5c57-3d55-7f45-fe53" primary="true" name="CORE Artillery"/>
-        <categoryLink targetId="2450-f84d-0bff-43d8" id="cc30-a022-a75a-16be" primary="false" name="Battery"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="ac1c-484b-3e97-3bc0" primary="false" name="BRE"/>
+        <categoryLink targetId="6458-4093-473e-e12f" id="fdd0-6f7f-117a-c56d" primary="false" name="Siege"/>
+        <categoryLink targetId="c2bc-81f4-b62b-dc46" id="2949-c24f-b9d7-d7a6" primary="false" name="Carriage"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="Land Mattress Carriage" hidden="false" id="6cc0-2328-0341-a3c0" type="selectionEntry" targetId="59e9-130b-ac86-72ea">
@@ -5058,12 +5550,14 @@
         <categoryLink targetId="b100-ce4e-c964-af8d" id="54f3-8723-c059-7926" primary="false" name="BRE"/>
         <categoryLink targetId="c2bc-81f4-b62b-dc46" id="5a0f-4d5f-32be-f4d6" primary="false" name="Carriage"/>
         <categoryLink targetId="8679-d614-ae03-de2c" id="0612-f327-44bb-adca" primary="true" name="CORE Artillery"/>
+        <categoryLink targetId="6458-4093-473e-e12f" id="4786-f8ea-7594-da2c" primary="false" name="Siege"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="Technical Corporals" hidden="true" id="84f3-6961-1644-af1a" type="selectionEntry" targetId="50d4-8c54-465c-030f">
       <categoryLinks>
         <categoryLink targetId="70eb-c264-a9cb-1bfe" id="ae4d-6cc4-dfb9-1673" primary="true" name="Command"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="11ba-8c43-87f0-ae5b" primary="false" name="BRE"/>
+        <categoryLink targetId="6cee-690d-b6de-aa15" id="3fe8-f7e2-c9a3-c583" primary="false" name="Attache"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set" value="false" field="hidden">
@@ -5077,6 +5571,7 @@
       <categoryLinks>
         <categoryLink targetId="70eb-c264-a9cb-1bfe" id="5f91-fa4f-8a09-6837" primary="true" name="Command"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="4ef1-88c6-e1f1-11e1" primary="false" name="BRE"/>
+        <categoryLink targetId="6cee-690d-b6de-aa15" id="9cc9-0726-8101-d372" primary="false" name="Attache"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set" value="false" field="hidden">
@@ -5087,7 +5582,6 @@
                   <conditions>
                     <condition type="atLeast" value="1" field="selections" scope="force" childId="de0d-e12c-a964-4e46" shared="true"/>
                     <condition type="atLeast" value="1" field="selections" scope="force" childId="c2bc-81f4-b62b-dc46" shared="true"/>
-                    <condition type="atLeast" value="1" field="selections" scope="force" childId="2450-f84d-0bff-43d8" shared="true"/>
                   </conditions>
                 </conditionGroup>
                 <conditionGroup type="or">
@@ -5109,6 +5603,7 @@
       <categoryLinks>
         <categoryLink targetId="70eb-c264-a9cb-1bfe" id="b8e5-7121-231a-15b6" primary="true" name="Command"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="f74e-5e76-6f04-7411" primary="false" name="BRE"/>
+        <categoryLink targetId="6cee-690d-b6de-aa15" id="c952-3930-09c5-5683" primary="false" name="Attache"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set" value="false" field="hidden">
@@ -5122,6 +5617,7 @@
       <categoryLinks>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="badd-e433-7a4f-615d" primary="false" name="BRE"/>
         <categoryLink targetId="70eb-c264-a9cb-1bfe" id="b28b-7ff7-f73b-a7f0" primary="true" name="Command"/>
+        <categoryLink targetId="6cee-690d-b6de-aa15" id="51c6-9d8d-9fee-e88e" primary="false" name="Attache"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set" value="false" field="hidden">
@@ -5134,6 +5630,7 @@
     <entryLink import="true" name="SAS Commando Officer" hidden="true" id="e8ba-411f-fed3-1ac9" type="selectionEntry" targetId="dcb5-1c75-520f-b783">
       <categoryLinks>
         <categoryLink targetId="70eb-c264-a9cb-1bfe" id="488b-0cc0-bfbf-a9c6" primary="true" name="Command"/>
+        <categoryLink targetId="6cee-690d-b6de-aa15" id="84bb-215d-0c47-74f5" primary="false" name="Attache"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set" value="false" field="hidden">
@@ -5199,7 +5696,7 @@
       <categoryLinks>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="31f4-7f65-8730-0a82" primary="false" name="BRE"/>
         <categoryLink targetId="de0d-e12c-a964-4e46" id="0696-8bd6-0a66-e813" primary="false" name="Vehicle"/>
-        <categoryLink targetId="d4be-5aad-8560-5720" id="b202-5d1c-4226-ab67" primary="false" name="Transports"/>
+        <categoryLink targetId="d4be-5aad-8560-5720" id="b202-5d1c-4226-ab67" primary="false" name="Transport"/>
         <categoryLink targetId="7ce6-55a5-44aa-7258" id="72f3-0914-4710-fa2c" primary="true" name="CORE Mechanized"/>
       </categoryLinks>
     </entryLink>
@@ -5230,6 +5727,7 @@
         <categoryLink targetId="7110-7fe8-80e2-5e81" id="7d50-3af1-dd7b-6a6a" primary="true" name="CORE Support"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="db9e-8086-6888-1f9a" primary="false" name="BRE"/>
         <categoryLink targetId="239b-db47-17c9-4f36" id="3fd8-1558-47b6-3c13" primary="false" name="Automaton"/>
+        <categoryLink targetId="0210-dcc7-546b-3981" id="ac33-5594-cfdb-3c88" primary="false" name="Crewed Weapon"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set-primary" value="a74d-0d07-e5d9-0032" field="category">
@@ -5245,6 +5743,7 @@
         <categoryLink targetId="c2bc-81f4-b62b-dc46" id="a778-248e-e263-087e" primary="false" name="Carriage"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="3ac4-66cc-3d81-de9e" primary="false" name="BRE"/>
         <categoryLink targetId="239b-db47-17c9-4f36" id="2bd2-2381-8ead-a7ca" primary="false" name="Automaton"/>
+        <categoryLink targetId="0210-dcc7-546b-3981" id="e91f-9284-f757-e190" primary="false" name="Crewed Weapon"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="Automaton Heavy Machine Gun Section" hidden="false" id="1865-8a11-a8b6-3fbf" type="selectionEntry" targetId="b133-398a-1712-f888">
@@ -5253,6 +5752,7 @@
         <categoryLink targetId="6dc4-41a4-7144-d10c" id="ae88-3226-81cc-3855" primary="false" name="Troop"/>
         <categoryLink targetId="239b-db47-17c9-4f36" id="37b8-839d-c57d-575e" primary="false" name="Automaton"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="3ec0-dece-4a93-adff" primary="false" name="BRE"/>
+        <categoryLink targetId="0210-dcc7-546b-3981" id="3497-4fd3-e06d-3170" primary="false" name="Crewed Weapon"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set-primary" value="a74d-0d07-e5d9-0032" field="category">
@@ -5288,7 +5788,7 @@
       <categoryLinks>
         <categoryLink targetId="de0d-e12c-a964-4e46" id="b00a-07bd-608e-8108" primary="false" name="Vehicle"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="ca2a-5d63-6488-97a2" primary="false" name="BRE"/>
-        <categoryLink targetId="d4be-5aad-8560-5720" id="6951-1cc7-647e-a107" primary="true" name="Transports"/>
+        <categoryLink targetId="d4be-5aad-8560-5720" id="6951-1cc7-647e-a107" primary="true" name="Transport"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="Mk. II &apos;&apos;Bedivere&apos;&apos; Armored Command Car" hidden="false" id="d705-4134-69e0-33a4" type="selectionEntry" targetId="f2c0-6432-6cca-d3b1">
@@ -5303,7 +5803,7 @@
         <categoryLink targetId="b100-ce4e-c964-af8d" id="f76b-5cb9-dfe5-bfd5" primary="false" name="BRE"/>
         <categoryLink targetId="b250-bcf3-850c-e556" id="2209-e479-f126-c10c" primary="false" name="Flying"/>
         <categoryLink targetId="de0d-e12c-a964-4e46" id="8912-a5b6-4a79-4d28" primary="false" name="Vehicle"/>
-        <categoryLink targetId="d4be-5aad-8560-5720" id="83d2-4706-06a1-cf1b" primary="true" name="Transports"/>
+        <categoryLink targetId="d4be-5aad-8560-5720" id="83d2-4706-06a1-cf1b" primary="true" name="Transport"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="Mk. XI &quot;Kay&quot; Universal Carrier Group" hidden="false" id="f6ad-05c9-fbd8-74e4" type="selectionEntry" targetId="b94d-3879-fffd-a080">
@@ -5311,7 +5811,7 @@
         <categoryLink targetId="b100-ce4e-c964-af8d" id="8ae2-ff5a-416a-78a7" primary="false" name="BRE"/>
         <categoryLink targetId="de0d-e12c-a964-4e46" id="1362-51b9-9b06-5b9f" primary="false" name="Vehicle"/>
         <categoryLink targetId="7616-a9f8-6205-af0e" id="e3ee-8598-314b-d47e" primary="false" name="Tracked"/>
-        <categoryLink targetId="d4be-5aad-8560-5720" id="0cb9-7907-ab37-17f4" primary="true" name="Transports"/>
+        <categoryLink targetId="d4be-5aad-8560-5720" id="0cb9-7907-ab37-17f4" primary="true" name="Transport"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="Mk. II &apos;&apos;Bedivere&apos;&apos; Armored Car" hidden="false" id="9903-91da-edb2-c37c" type="selectionEntry" targetId="2691-ce51-4cd1-1461">
@@ -5319,6 +5819,7 @@
         <categoryLink targetId="54db-5889-a382-77cb" id="2b8b-e809-3b39-7913" primary="true" name="CORE Recon"/>
         <categoryLink targetId="de0d-e12c-a964-4e46" id="7443-1d6b-a1e4-6f22" primary="false" name="Vehicle"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="68fa-30c0-c9a1-06fa" primary="false" name="BRE"/>
+        <categoryLink targetId="2aa2-d811-87ac-0844" id="2244-05f1-2562-4f1f" primary="false" name="Scout"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set-primary" value="8136-fed2-db8d-c7a0" field="category">
@@ -5353,12 +5854,14 @@
         <categoryLink targetId="54db-5889-a382-77cb" id="2192-03d2-0f60-e746" primary="true" name="CORE Recon"/>
         <categoryLink targetId="de0d-e12c-a964-4e46" id="1abd-97a4-250d-0410" primary="false" name="Vehicle"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="8c9b-b59c-3e4f-0f28" primary="false" name="BRE"/>
+        <categoryLink targetId="2aa2-d811-87ac-0844" id="dfef-7f55-b612-1ef5" primary="false" name="Scout"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="Colonial Rifles Officer" hidden="true" id="830c-9d9a-6a8d-1fcb" type="selectionEntry" targetId="a678-2ac1-c384-24b5">
       <categoryLinks>
         <categoryLink targetId="70eb-c264-a9cb-1bfe" id="0ee0-71d1-4ba9-332c" primary="true" name="Command"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="a63c-4d35-199d-10bd" primary="false" name="BRE"/>
+        <categoryLink targetId="6cee-690d-b6de-aa15" id="a8e3-1446-5f55-8638" primary="false" name="Attache"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set" value="false" field="hidden">
@@ -5372,6 +5875,7 @@
       <categoryLinks>
         <categoryLink targetId="70eb-c264-a9cb-1bfe" id="c4e2-5eb3-fb21-3ed4" primary="true" name="Command"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="cf4b-227d-896d-2bf8" primary="false" name="BRE"/>
+        <categoryLink targetId="6cee-690d-b6de-aa15" id="b0c7-4ddc-4517-c526" primary="false" name="Attache"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set" value="false" field="hidden">
@@ -5402,6 +5906,7 @@
         <categoryLink targetId="b100-ce4e-c964-af8d" id="acc0-534b-9dbe-c13e" primary="false" name="BRE"/>
         <categoryLink targetId="c2bc-81f4-b62b-dc46" id="003d-9d11-fa4d-6ac3" primary="false" name="Carriage"/>
         <categoryLink targetId="239b-db47-17c9-4f36" id="6ee6-7d2a-01a4-c9b4" primary="false" name="Automaton"/>
+        <categoryLink targetId="0210-dcc7-546b-3981" id="3043-e061-d662-f219" primary="false" name="Crewed Weapon"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="&quot;Little John&quot; Automaton Armoured Support Section" hidden="false" id="e585-0ab0-8e11-a1b7" type="selectionEntry" targetId="6039-1c0c-e69d-d0e9">
@@ -5436,17 +5941,19 @@
     <entryLink import="true" name="2 Pdr. AT Gun Battery" hidden="false" id="71ad-b570-6a06-e1fd" type="selectionEntry" targetId="4a6a-64e1-8018-054e">
       <categoryLinks>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="515e-ce30-8605-75a4" primary="false" name="BRE"/>
-        <categoryLink targetId="2450-f84d-0bff-43d8" id="a9ee-0986-f1dd-f618" primary="false" name="Battery"/>
         <categoryLink targetId="7110-7fe8-80e2-5e81" id="c525-5461-8c8e-6159" primary="true" name="CORE Support"/>
         <categoryLink targetId="239b-db47-17c9-4f36" id="1275-f4b0-6681-70f6" primary="false" name="Automaton"/>
+        <categoryLink targetId="0210-dcc7-546b-3981" id="2789-6f19-2347-fb15" primary="false" name="Crewed Weapon"/>
+        <categoryLink targetId="c2bc-81f4-b62b-dc46" id="260c-d936-9f91-c55c" primary="false" name="Carriage"/>
       </categoryLinks>
     </entryLink>
     <entryLink import="true" name="17 Pdr. AT Gun Battery" hidden="false" id="4385-9658-1100-3197" type="selectionEntry" targetId="6956-f550-eea6-b4e4">
       <categoryLinks>
         <categoryLink targetId="7110-7fe8-80e2-5e81" id="652e-89ef-8b94-e587" primary="true" name="CORE Support"/>
-        <categoryLink targetId="2450-f84d-0bff-43d8" id="19e0-0e03-2701-a83d" primary="false" name="Battery"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="7b27-f06e-5b9a-2077" primary="false" name="BRE"/>
         <categoryLink targetId="239b-db47-17c9-4f36" id="a2b4-3a14-f31b-e586" primary="false" name="Automaton"/>
+        <categoryLink targetId="c2bc-81f4-b62b-dc46" id="cdc4-fff3-63d9-7251" primary="false" name="Carriage"/>
+        <categoryLink targetId="0210-dcc7-546b-3981" id="2055-af77-622b-3a98" primary="false" name="Crewed Weapon"/>
       </categoryLinks>
     </entryLink>
   </entryLinks>
@@ -6045,7 +6552,7 @@
           <selectionEntries>
             <selectionEntry type="upgrade" import="true" name="C1 - Lieutenant" hidden="false" id="105e-c2d7-1fc4-180b" collective="false">
               <infoLinks>
-                <infoLink name="Command" id="4914-f22e-a860-554b" hidden="false" targetId="2f38-62b3-ba2d-80c4" type="rule">
+                <infoLink name="Officer" id="4914-f22e-a860-554b" hidden="false" targetId="2f38-62b3-ba2d-80c4" type="rule">
                   <modifiers>
                     <modifier type="append" value="1" field="name"/>
                   </modifiers>
@@ -6060,7 +6567,7 @@
             </selectionEntry>
             <selectionEntry type="upgrade" import="true" name="C2 - Captain" hidden="false" id="f342-6dd2-1f00-cbd1" collective="false">
               <infoLinks>
-                <infoLink name="Command" id="b04f-7496-2c88-101b" hidden="false" targetId="2f38-62b3-ba2d-80c4" type="rule">
+                <infoLink name="Officer" id="b04f-7496-2c88-101b" hidden="false" targetId="2f38-62b3-ba2d-80c4" type="rule">
                   <modifiers>
                     <modifier type="append" value="2" field="name"/>
                   </modifiers>
@@ -6075,7 +6582,7 @@
             </selectionEntry>
             <selectionEntry type="upgrade" import="true" name="C3 - Major" hidden="false" id="1cf4-9c87-c1ce-d870" collective="false">
               <infoLinks>
-                <infoLink name="Command" id="1397-9017-2f09-12be" hidden="false" targetId="2f38-62b3-ba2d-80c4" type="rule">
+                <infoLink name="Officer" id="1397-9017-2f09-12be" hidden="false" targetId="2f38-62b3-ba2d-80c4" type="rule">
                   <modifiers>
                     <modifier type="append" value="3" field="name"/>
                   </modifiers>
@@ -6090,7 +6597,7 @@
             </selectionEntry>
             <selectionEntry type="upgrade" import="true" name="C4 - Colonel" hidden="false" id="df28-59b9-c5ad-0c7f" collective="false">
               <infoLinks>
-                <infoLink name="Command" id="a74c-7323-d966-325d" hidden="false" targetId="2f38-62b3-ba2d-80c4" type="rule">
+                <infoLink name="Officer" id="a74c-7323-d966-325d" hidden="false" targetId="2f38-62b3-ba2d-80c4" type="rule">
                   <modifiers>
                     <modifier type="append" value="4" field="name"/>
                   </modifiers>
@@ -6797,4 +7304,23 @@
 * This Unit may not gain extra actions from Orders.</description>
     </rule>
   </sharedRules>
+  <rules>
+    <rule name="G.R.A.I.L" id="7f42-fdfd-986e-fb59" hidden="false">
+      <description>During the first Command Phase, roll 5 dice, and then set them aside in a pool. These are your G.R.A.I.L dice.
+
+
+At any point during the game after you have rolled dice, a G.R.A.I.L die may be used to replace the result of one roll. (This is considered to be an unmodified roll.)
+
+
+You may not spend more than one G.R.A.I.L dice per roll or check. 
+
+
+
+
+You may not have more than 5 G.R.A.I.L dice at a time. If you would gain more than 5, replace one of the dice in your existing pool.
+
+
+Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L die. </description>
+    </rule>
+  </rules>
 </catalogue>
