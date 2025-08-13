@@ -2357,6 +2357,41 @@
         <categoryLink targetId="d34f-eedb-f296-27aa" id="a7e9-09ac-d88b-7aeb" primary="false" name="IJA"/>
       </categoryLinks>
     </entryLink>
+    <entryLink import="true" name="IJA 11th Army “Ro-gun” 3rd Division" hidden="false" id="8069-5e1a-5bf4-3855" type="selectionEntry" targetId="7284-b2af-8bcd-1900">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="6e1f-dda7-5485-db6b" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="IJN Special Naval Landing Force “Jōriku Sentai Dai-Ichiban”" hidden="false" id="4672-81af-aaba-bb1f" type="selectionEntry" targetId="df55-35b0-0c3d-b7f6">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="7c96-469c-b6c1-a1ce" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="IJM Joint Indochina Task Force “Indoshina Gōdō Guntai”" hidden="false" id="ab93-28d5-94c4-993d" type="selectionEntry" targetId="ced5-80f6-f1f8-dd60">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="5921-56bf-66bd-d4fa" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="IJN Rikusentai 3rd Division “Kure-Sanban”" hidden="false" id="db3c-b3fd-6cfa-8b65" type="selectionEntry" targetId="0115-478c-0f6d-7c50">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="de24-1c3d-73ef-f21b" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="IJA 1st Tank Division “Taku”" hidden="false" id="ba66-bb10-6e82-8aba" type="selectionEntry" targetId="5906-bda1-3922-141e">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="59e3-23e0-761b-94e9" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="Imperial Guard 5th Division “Konoe Shidan”" hidden="false" id="32ef-e290-b0be-ab0c" type="selectionEntry" targetId="af48-8935-19ff-49ba">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="4788-1a1c-a0fc-3048" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="Ebisu Special Boarding Unit “Tokkeitai”" hidden="false" id="6b38-fa39-80c1-61ba" type="selectionEntry" targetId="daf1-2c6e-69f5-1302">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="5b90-aec8-0b6a-a821" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
   </entryLinks>
   <sharedSelectionEntryGroups>
     <selectionEntryGroup name="Armor" id="df92-d73d-c573-93e9" hidden="false">
@@ -3066,7 +3101,7 @@
             </profile>
           </profiles>
           <infoLinks>
-            <infoLink name="Siege Crewed Weapon Troop Actions" id="5d17-38eb-803f-78aa" hidden="false" targetId="a630-8180-c3b3-9f81" type="profile"/>
+            <infoLink name="Crewed Weapon Siege Troop Actions" id="5d17-38eb-803f-78aa" hidden="false" targetId="a630-8180-c3b3-9f81" type="profile"/>
             <infoLink name="Cumbersome" id="c588-4773-68cd-8be9" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
             <infoLink name="Dial In" id="770d-5299-c087-acea" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
@@ -8474,19 +8509,128 @@
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
+    <selectionEntryGroup name="Army Specializations" id="b6b6-cead-9011-c778" hidden="false">
+      <selectionEntries>
+        <selectionEntry type="upgrade" import="true" name="IJA 11th Army “Ro-gun” 3rd Division" hidden="false" id="7284-b2af-8bcd-1900">
+          <rules>
+            <rule name="Bushi Katagi" id="7567-ab78-c28b-3b43" hidden="false">
+              <description>Vehicle units in your army gain the Intelligence Special Rule.
+
+
+Units in your army with the Engaged condition get +2 to the A.P. characteristic of all of their weapons targeting Units they are Engaged with.</description>
+            </rule>
+            <rule name="Kōyō Gunkan" id="b22c-0093-094b-38a4" hidden="false">
+              <description>Units in your army receive +1 Evasion and +1 Armor when selected as the target of an attack at greater than half range. 
+*This does not count as Cover</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="IJN Special Naval Landing Force “Jōriku Sentai Dai-Ichiban”" hidden="false" id="df55-35b0-0c3d-b7f6">
+          <rules>
+            <rule name="Ichiya-jō" id="9707-1b85-2807-bc59" hidden="false">
+              <description>All Troop Units gain the Build Action as a Standard Action.
+
+
+All Non-Troop Units gain the “Logistics” keyword.</description>
+            </rule>
+            <rule name="Tenshu" id="0c93-b45d-70f4-65e6" hidden="false">
+              <description>In the Command Phase of the first Battle Round, you may deploy up to 3 Supply Points worth of Terrain anywhere on the battlefield at least 6” away from your opponent’s Deployment Zone.
+*note that you do have to spend the Supply Points to create these Fortifications as normal.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="IJM Joint Indochina Task Force “Indoshina Gōdō Guntai”" hidden="false" id="ced5-80f6-f1f8-dd60">
+          <rules>
+            <rule name="Yakibata" id="b49a-aba2-097c-79a2" hidden="false">
+              <description>All abilities that reference IJA or IJN units instead say IJM.</description>
+            </rule>
+            <rule name="Resourceful" id="1fd9-97db-d325-11ab" hidden="false">
+              <description>You may spend Intel and Supply points interchangeably.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="IJN Rikusentai 3rd Division “Kure-Sanban”" hidden="false" id="0115-478c-0f6d-7c50">
+          <rules>
+            <rule name="Ambush Fighters" id="4258-8de2-01b6-6335" hidden="false">
+              <description>When a Troops Unit or Walker Unit in this Army ends a Move or Dash Action within 3” of a Table Edge, they may be removed from Play and placed En Route. In the Setup Phase of a Subsequent Round, Units placed En Route in this fashion may be deployed within 3” of any Table Edge, 8” away from any Enemy Units.</description>
+            </rule>
+            <rule name="Each Blade of Grass" id="ef29-79e1-2509-6adc" hidden="false">
+              <description>Units in this Army may ignore one piece of Obscuring Terrain when making Ranged Attack Actions.
+
+
+Attacks made against Units in this Army by Minefields must re-roll successful Hits.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="IJA 1st Tank Division “Taku”" hidden="false" id="5906-bda1-3922-141e">
+          <rules>
+            <rule name="Hagane no Zen&apos;ei" id="37fe-8034-9cf7-bcf3" hidden="false">
+              <description>Tracked Vehicle Units in your army count as having 2x their remaining health for the purposes of holding objectives. 
+
+
+Tracked Vehicle units in this army may re-roll Hit Rolls of 1 when within 3” of an Objective Marker under their control.</description>
+            </rule>
+            <rule name="Coordinated Assault" id="b022-8660-a5cb-4ed7" hidden="false">
+              <description>Once per round, when a Tracked Vehicle Unit in this Army makes an Attack Action, you may select another Tracked Vehicle Unit within 8’’of the attacking Unit. This Unit may make a free Attack Action against the same target with one weapon profile even if it has already activated. This Free Attack Action may only be made if the selected weapon is within range and line of sight. Both Attacking Units gain an Aim token.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="Imperial Guard 5th Division “Konoe Shidan”" hidden="false" id="af48-8935-19ff-49ba">
+          <rules>
+            <rule name="Tenno Heika Banzai!" id="3c6d-b6c8-8c7d-60e4" hidden="false">
+              <description>Troop Units in this army gain the “Shock Assault”reaction.</description>
+            </rule>
+            <rule name="Shock Assault" id="322d-0c67-0d1b-8b5e" hidden="false">
+              <description>When this unit is targeted by an attack by a Unit it is not Engaged with, this unit may move 1d5+1” towards the nearest enemy unit.</description>
+            </rule>
+            <rule name="Exhaust All Resources" id="4d61-2b1c-f694-74db" hidden="false">
+              <description>After taking a Reaction instead of rolling a dice to recover an action as part of the Trained Reflexes National Ideal, Units in your army may instead spend a supply point to recover that Action instead.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="Ebisu Special Boarding Unit “Tokkeitai”" hidden="false" id="daf1-2c6e-69f5-1302">
+          <rules>
+            <rule name="Experimental Plasma" id="94b8-4cb3-b405-6d82" hidden="false">
+              <description>At the beginning of the Round, select an attunement for your Plasma weapons. Plasma Weapons in your Army keep this bonus until the end of the round. You may not select a bonus more than once each game. 
+
+
+After making an Attack with a Plasma Weapon, roll a d10 for each Plasma Weapon fired. On a 9+, the experimental Plasma overheats and is temporarily disabled, and that weapon may not be used the next time that Unit activates.</description>
+            </rule>
+            <rule name="Attunement" id="306e-352f-cb02-4d8d" hidden="false">
+              <description>Dispersed Plasma: Plasma weapons gain High Explosive
+Magnified Plasma: Plasma weapons gain Flames
+Breaching Plasma: Plasma weapons can apply Slag tokens up to twice for each weapon type in the attack pool rather than once. 
+Liquid Plasma: Plasma weapons gain Close In</description>
+            </rule>
+            <rule name="Concentrated Fire" id="8ae2-1035-f323-f702" hidden="false">
+              <description>When selecting a Unit for an Attack Action, for each Slag token on the targeted Unit, pick one bonus to gain for that Attack Action from the following list: 
+Plasma weapons reroll failed Hits once per Attack Action
+Plasma weapons reroll failed Armor Penetration once per Attack Action
+Attacks made by Plasma Weapons get +1 to their Damage
+Attacks made by Plasma Weapons +1 to the Hits Profile</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+      </selectionEntries>
+    </selectionEntryGroup>
   </sharedSelectionEntryGroups>
   <categoryEntries>
     <categoryEntry name="EOJ" id="f273-43c7-03e5-764e" hidden="false"/>
     <categoryEntry name="IJA" id="d34f-eedb-f296-27aa" hidden="false"/>
     <categoryEntry name="IJN" id="7b62-662e-b4a3-f92f" hidden="false"/>
+    <categoryEntry name="CORE Retainer" id="5300-59e6-6db3-c957" hidden="false"/>
+    <categoryEntry name="Urinke Detachment Configuration" id="1c45-7994-0d13-1fdd" hidden="false"/>
   </categoryEntries>
   <readme>Check out our stuff through http://linktr.ee/goldendragongames!</readme>
   <rules>
     <rule name="Kimigayo" id="2048-f057-4388-76a7" hidden="false">
-      <description>When a Unit with the EOJ Keyword performs the Dash Action, they may use their entire movement speed rather than half. </description>
+      <description>When a Unit with the EOJ Keyword performs the Dash Action, they may use their entire movement speed rather than half.</description>
     </rule>
     <rule name="Trained Reflexes" id="5842-2d29-8809-2708" hidden="false">
       <description>When a Unit with the EOJ Keyword performs a Reaction, they may perform a Reflex Check. To do so, roll a die for each Action they would lose when performing the Reaction. On a 7+, they do not lose that Action.</description>
     </rule>
   </rules>
+  <forceEntries>
+    <forceEntry name="Urinke Imperial Command Detachment" id="b546-2955-e4ad-2f31" hidden="false"/>
+  </forceEntries>
 </catalogue>

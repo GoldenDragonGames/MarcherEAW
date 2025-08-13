@@ -92,7 +92,12 @@
     <categoryEntry name="SPC Mechanized" id="cf6f-f672-129a-1bfb" hidden="false"/>
     <categoryEntry name="SPC Recon" id="893b-458b-4e03-6e5e" hidden="false"/>
     <categoryEntry name="SPC Support" id="869c-51f1-d04f-a8ce" hidden="false"/>
-    <categoryEntry name="Army Specialization" id="b200-6914-09f3-4db0" hidden="false"/>
+    <categoryEntry name="Army Specialization" id="b200-6914-09f3-4db0" hidden="false">
+      <constraints>
+        <constraint type="min" value="1" field="selections" scope="roster" shared="true" id="f891-e40d-0047-4f6a" includeChildSelections="true" includeChildForces="true"/>
+        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="aa13-e06e-4af8-a6fb"/>
+      </constraints>
+    </categoryEntry>
   </categoryEntries>
   <forceEntries>
     <forceEntry name="Armor Platoon" id="fae0-4a12-4ae4-5f9b" hidden="false">
@@ -133,6 +138,12 @@
           </constraints>
         </categoryLink>
       </categoryLinks>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
     </forceEntry>
     <forceEntry name="Artillery Platoon" id="d61b-5a5c-9008-3c0b" hidden="false">
       <categoryLinks>
@@ -191,6 +202,12 @@
           </modifiers>
         </categoryLink>
       </categoryLinks>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
     </forceEntry>
     <forceEntry name="Infantry Platoon" id="2250-4111-e2c2-bb10" hidden="false">
       <categoryLinks>
@@ -249,6 +266,12 @@
           </modifiers>
         </categoryLink>
       </categoryLinks>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
     </forceEntry>
     <forceEntry name="Mechanized Platoon" id="29bb-b3e2-3fbb-9ad5" hidden="false">
       <categoryLinks>
@@ -308,6 +331,12 @@
           </modifiers>
         </categoryLink>
       </categoryLinks>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
     </forceEntry>
     <forceEntry name="Recon Platoon" id="df9c-5241-555f-2018" hidden="false">
       <categoryLinks>
@@ -367,6 +396,12 @@
           </modifiers>
         </categoryLink>
       </categoryLinks>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="2"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
     </forceEntry>
     <forceEntry name="Support Platoon" id="c571-bda4-1e0f-ed1f" hidden="false">
       <categoryLinks>
@@ -418,6 +453,12 @@
           </modifiers>
         </categoryLink>
       </categoryLinks>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="2"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
     </forceEntry>
     <forceEntry name="Combined Arms Platoon" id="e78b-876f-a197-77ad" hidden="false">
       <categoryLinks>
@@ -481,8 +522,12 @@
     </forceEntry>
     <forceEntry name="Army Specialization" id="2e26-17bf-8119-1fdc" hidden="false">
       <categoryLinks>
-        <categoryLink name="Army Specialization" hidden="false" id="5c42-63b0-1c59-f99f" targetId="b200-6914-09f3-4db0" type="categoryEntry"/>
+        <categoryLink name="Army Specialization" hidden="false" id="5c42-63b0-1c59-f99f" targetId="b200-6914-09f3-4db0"/>
       </categoryLinks>
+      <constraints>
+        <constraint type="min" value="1" field="forces" scope="roster" shared="true" id="5bc2-286b-7695-7cea"/>
+        <constraint type="max" value="1" field="forces" scope="roster" shared="true" id="a438-fbe7-9f1f-da9f"/>
+      </constraints>
     </forceEntry>
   </forceEntries>
   <entryLinks>
@@ -645,9 +690,10 @@
         </selectionEntry>
       </selectionEntries>
       <costs>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
         <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
       </costs>
     </selectionEntry>
     <selectionEntry id="1238-8c88-8030-8d02" name="Infantry Platoon Abilities" hidden="false" collective="false" import="true" type="upgrade">
@@ -686,9 +732,10 @@
         </selectionEntry>
       </selectionEntries>
       <costs>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
         <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
       </costs>
     </selectionEntry>
     <selectionEntry id="6d9a-4874-8e9b-1268" name="Artillery Platoon Abilities" hidden="false" collective="false" import="true" type="upgrade">
@@ -722,9 +769,10 @@
         </selectionEntry>
       </selectionEntries>
       <costs>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
         <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
       </costs>
     </selectionEntry>
     <selectionEntry id="f751-4a6b-6442-3376" name="Mechanized Platoon Abilities" hidden="false" collective="false" import="true" type="upgrade">
@@ -758,9 +806,8 @@
         </selectionEntry>
       </selectionEntries>
       <costs>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
         <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
       </costs>
     </selectionEntry>
     <selectionEntry id="c1ca-082a-de8f-6bb5" name="Recon Platoon Abilities" hidden="false" collective="false" import="true" type="upgrade">
@@ -799,9 +846,9 @@
         </selectionEntry>
       </selectionEntries>
       <costs>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="2"/>
         <cost name="Munitions" typeId="Points" value="0"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
       </costs>
     </selectionEntry>
     <selectionEntry id="3181-08f3-ad0b-84db" name="Support Platoon Abilities" hidden="false" collective="false" import="true" type="upgrade">
@@ -840,9 +887,9 @@
         </selectionEntry>
       </selectionEntries>
       <costs>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="2"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
       </costs>
     </selectionEntry>
     <selectionEntry type="upgrade" import="true" name="Nominate Field Commander" hidden="false" id="a8f2-8cd0-efc0-4a1b">
@@ -1072,11 +1119,6 @@
         <constraint type="max" value="1" field="selections" scope="force" shared="true" id="3810-2361-0d9c-33e1" includeChildSelections="true"/>
       </constraints>
       <modifiers>
-        <modifier type="set" value="0" field="988f-c00e-3f08-ca51">
-          <conditions>
-            <condition type="atLeast" value="1" field="selections" scope="parent" childId="b3fb-3e65-7a94-ddb7" shared="true"/>
-          </conditions>
-        </modifier>
         <modifier type="set" value="false" field="hidden">
           <conditions>
             <condition type="atLeast" value="1" field="selections" scope="force" childId="70eb-c264-a9cb-1bfe" shared="true" includeChildSelections="true"/>

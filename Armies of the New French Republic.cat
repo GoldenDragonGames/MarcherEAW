@@ -661,6 +661,46 @@
         </modifierGroup>
       </modifierGroups>
     </entryLink>
+    <entryLink import="true" name="Grande Armée 1re Division d&apos;Infanterie “Grognards”" hidden="false" id="13bc-6301-709e-2604" type="selectionEntry" targetId="e834-74f8-a835-7d46">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="a91a-6f73-a99f-57ce" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="3e Régiment Étranger d&apos;Infanterie “Lionhearts”" hidden="false" id="76a9-286a-523d-c231" type="selectionEntry" targetId="b372-a86b-8f3a-2adb">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="0066-7f07-caba-a7ac" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="6e Régiment du Génie “Molemen”" hidden="false" id="bd9c-f755-a951-063f" type="selectionEntry" targetId="01f3-40ad-dadc-6b48">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="fdd7-be59-8fad-5f7a" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="4e Division Cuirassée &quot;Chevaliers&quot;" hidden="false" id="66dc-ff80-e625-dfe0" type="selectionEntry" targetId="d8a4-2c4f-d3d4-9db4">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="1826-1fac-84b2-48e6" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="NAB 2e Division Marocaine" hidden="false" id="ed4a-14c6-a5d8-d289" type="selectionEntry" targetId="beb7-8924-1eaa-59d1">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="b439-14b3-a68c-7dea" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="7e Division de Chasseurs Canadiens “Coureur des Bois”" hidden="false" id="cbc4-a42a-f621-4de3" type="selectionEntry" targetId="f142-1c3c-2324-7bd8">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="08cd-6459-fa9c-2583" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="5e Régiment de Tirailleurs Tonkinois" hidden="false" id="5fa3-fd53-8ba4-f107" type="selectionEntry" targetId="efe9-81c5-2847-d55c">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" hidden="false" id="bf0a-4a45-1964-da4f" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="Partisan Cell Abilities" hidden="false" id="220c-a1cf-d70e-d803" type="selectionEntry" targetId="8697-1990-f4f8-1809">
+      <categoryLinks>
+        <categoryLink targetId="8720-8576-acb1-c08e" id="b0b0-b0cb-c883-a71b" primary="true" name="Partisan Cell Configuration"/>
+      </categoryLinks>
+    </entryLink>
   </entryLinks>
   <sharedSelectionEntries>
     <selectionEntry id="da28-df59-a553-5d18" name="Modele 1921 Energy Pistol" hidden="false" collective="true" import="true" type="upgrade">
@@ -1196,7 +1236,7 @@
     </selectionEntry>
     <selectionEntry type="upgrade" import="true" name="Canon à Orbite Basse" hidden="false" id="85d9-12b7-ff44-e1f9" collective="false">
       <infoLinks>
-        <infoLink name="Canon Orbital Bas" id="fe0b-e146-c471-a6d6" hidden="false" targetId="7a92-9d48-02c9-cc4c" type="profile"/>
+        <infoLink name="Canon à Orbite Basse (Indirect)" id="fe0b-e146-c471-a6d6" hidden="false" targetId="7a92-9d48-02c9-cc4c" type="profile"/>
         <infoLink name="Ordnance" id="bdfc-69a1-4b4d-a70e" hidden="false" type="rule" targetId="11d9-c53a-4538-6b97">
           <modifiers>
             <modifier type="append" value="3" field="name"/>
@@ -1560,6 +1600,52 @@
       </infoLinks>
       <costs>
         <cost name="Munitions" typeId="Points" value="8"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
+    </selectionEntry>
+    <selectionEntry type="upgrade" import="true" name="Partisan Cell Abilities" hidden="false" id="8697-1990-f4f8-1809" collective="false">
+      <categoryLinks>
+        <categoryLink name="Infantry Platoon Configuration" hidden="false" id="8b3f-bd77-7027-c8ce" targetId="85c7-9688-a121-1bdc" primary="true"/>
+        <categoryLink name="Infantry Platoon Configuration" hidden="false" id="5f40-3c1e-4105-2601" targetId="85c7-9688-a121-1bdc" primary="false"/>
+      </categoryLinks>
+      <selectionEntries>
+        <selectionEntry type="upgrade" import="true" name="Aux Arms!" hidden="false" id="1341-d228-af97-cc1f" collective="false">
+          <constraints>
+            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="9515-bfd5-76b3-9a55" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="989f-2ec9-5e79-abbb" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+          </constraints>
+          <costs>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+          </costs>
+          <rules>
+            <rule name="Aux Arms!" id="f802-371e-6ad4-3d3e" hidden="false">
+              <description>All CORE Partisan Units in this Platoon may immediately make a Free Move Action at the start of the Action Phase. These movements may not end in Engagement, and Engaged Units may not Move in this way.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="Saboteurs!" hidden="false" id="927a-f7b6-7884-d37e" collective="false">
+          <constraints>
+            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="266f-3818-2a9b-1576" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="fc39-4f69-4ea5-cb8a" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+          </constraints>
+          <costs>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+          </costs>
+          <rules>
+            <rule name="Saboteurs!" id="d16a-fefb-e148-2afc" hidden="false">
+              <description>All CORE Partisan Units equipped with Grenades may, instead of throwing one Grenade per Attack Action, throw a number of grenades equal to half of the models in the Unit, rounding up.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+      </selectionEntries>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="0"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
@@ -3023,7 +3109,7 @@
             </selectionEntry>
             <selectionEntry type="upgrade" import="true" name="Orbital Cannon Array" hidden="false" id="75d4-462c-fa68-03b6">
               <entryLinks>
-                <entryLink import="true" name="Canon Orbital Bas" hidden="false" id="26b4-6a05-b3a5-769d" collective="false" targetId="85d9-12b7-ff44-e1f9" type="selectionEntry">
+                <entryLink import="true" name="Canon à Orbite Basse" hidden="false" id="26b4-6a05-b3a5-769d" collective="false" targetId="85d9-12b7-ff44-e1f9" type="selectionEntry">
                   <constraints>
                     <constraint type="min" value="3" field="selections" scope="parent" shared="true" id="8b83-77d1-665d-2ecf-min" includeChildSelections="false"/>
                     <constraint type="max" value="3" field="selections" scope="parent" shared="true" id="8b83-77d1-665d-2ecf-max" includeChildSelections="false"/>
@@ -3496,7 +3582,7 @@
             <infoLink name="Cumbersome" id="42b8-cd19-6fcb-3b82" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
           </infoLinks>
           <entryLinks>
-            <entryLink import="true" name="Canon Orbital Bas" hidden="false" id="ed3f-6578-a98c-40ca" collective="false" targetId="85d9-12b7-ff44-e1f9" type="selectionEntry">
+            <entryLink import="true" name="Canon à Orbite Basse" hidden="false" id="ed3f-6578-a98c-40ca" collective="false" targetId="85d9-12b7-ff44-e1f9" type="selectionEntry">
               <constraints>
                 <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="7250-fc47-bb4f-52bc-min" includeChildSelections="false"/>
                 <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="7250-fc47-bb4f-52bc-max" includeChildSelections="false"/>
@@ -3627,7 +3713,7 @@
             </profile>
           </profiles>
           <infoLinks>
-            <infoLink name="Siege Crewed Weapon Troop Actions" id="a3e6-723b-9565-d243" hidden="false" type="profile" targetId="a630-8180-c3b3-9f81"/>
+            <infoLink name="Crewed Weapon Siege Troop Actions" id="a3e6-723b-9565-d243" hidden="false" type="profile" targetId="a630-8180-c3b3-9f81"/>
             <infoLink name="Cumbersome" id="3487-6e92-ef7a-b3c0" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
             <infoLink name="Deployed Weapon" id="32e1-dd88-e814-d790" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="83ed-2409-e70e-69c4" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
@@ -8568,16 +8654,135 @@ In Plain Sight- Replace the token with Agent Fabien&apos;s model, and deploy all
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
+    <selectionEntryGroup name="Army Specializations" id="322d-14bc-a3ac-9bba" hidden="false">
+      <selectionEntries>
+        <selectionEntry type="upgrade" import="true" name="Grande Armée 1re Division d&apos;Infanterie “Grognards”" hidden="false" id="e834-74f8-a835-7d46">
+          <rules>
+            <rule name="Élan Vital" id="7733-0c63-0f99-4983" hidden="false">
+              <description>During the Scoring phase if every Unit you control on the battlefield has fulfilled at least one of the following conditions, gain a point of Élan:
+
+
+The unit is within 6” of another friendly Unit.
+The unit performed an Attack Action this round.
+This unit is within 3” of an objective.</description>
+            </rule>
+            <rule name="Vital Force" id="f34d-2259-1352-4b15" hidden="false">
+              <description>For each point of Élan gain the following benefits:
+At 1 point of Élan gain the following benefit:
+All Units gain an Aim Token in the Command Phase.
+
+
+At 2 points gain the following benefit:
+When a unit becomes affected by a Flare Gun it also gains an Aim Token.
+
+
+At 3 points gain the following benefit:
+Any amount of aim tokens may be spent to increase the armor penetration on their weapon profiles. (May spend any combination to raise Armor, and any number to raise to hit.)</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="3e Régiment Étranger d&apos;Infanterie “Lionhearts”" hidden="false" id="b372-a86b-8f3a-2adb">
+          <rules>
+            <rule name="Legio Patria Nostra" id="a303-e8b6-ab01-c569" hidden="false">
+              <description>During the Command Phase, select a National Idea from any other faction. Your army gains that rule, and that faction’s Keyword, until the next Command Phase. You may not select the same National Idea twice in one match.</description>
+            </rule>
+            <rule name="Lionhearts" id="c557-4f6d-4ce2-b253" hidden="false">
+              <description>Troops Units may increase the Hits profile of their melee Weapons by 1 if their Unit is at or below half of its starting strength.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="6e Régiment du Génie “Molemen”" hidden="false" id="01f3-40ad-dadc-6b48">
+          <rules>
+            <rule name="À me suivre, tu passes" id="8816-b24f-2a38-de46" hidden="false">
+              <description>For each Troops Unit in your army with the Burrowing special rule, select one Troops Unit that does not have the Burrowing keyword. That unit may be placed En Route during the first Setup Phase, and must be deployed within 3&quot; of a Burrowing unit when that unit is deployed in a subsequent Setup Phase.
+
+
+When a Vehicle Unit with the Burrowing special rule is deployed, all enemy units within 8&quot; of it gain a suppression token.</description>
+            </rule>
+            <rule name="Surprise Attack" id="ffec-1b38-9483-83fe" hidden="false">
+              <description>Units in your army with the Burrowing special rule gain the “Prepare for Ambush” Special Requisition.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="4e Division Cuirassée &quot;Chevaliers&quot;" hidden="false" id="d8a4-2c4f-d3d4-9db4">
+          <rules>
+            <rule name="Hunting Pack" id="023a-a339-ed86-08aa" hidden="false">
+              <description>Tracked Vehicles in this Army may make the Fallback Reaction for the cost of 1 Action instead of 2.
+
+
+Each time a Vehicle Unit in this Army targets a Unit, add a Hunting Pack Token to the targeted Unit. Each time a Unit with a Hunting Pack Token is the target of an Attack Action, Units in this Army may remove a Hunting Pack Token from the target to gain an Aim Token. They may do this a number of times equal to Hunting Pack Tokens on that Unit.</description>
+            </rule>
+            <rule name="Chevaliers" id="a9ef-79ef-3d33-dfd0" hidden="false">
+              <description>When a Tracked Vehicle Unit Activates, it may remove 1 Suppression Token from any Friendly Units within 8”.
+
+
+Tracked Vehicles are treated as having the Charge! Special Rule and always Attack first when they are Engaged with an Enemy Unit.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="NAB 2e Division Marocaine" hidden="false" id="beb7-8924-1eaa-59d1">
+          <rules>
+            <rule name="Lay of the Land" id="7558-6fe5-4ddb-0ee7" hidden="false">
+              <description>Units in this army ignore the effects of Rough Terrain.
+
+
+Units in this army with the Tracked keyword may pass through terrain and choose not to remove it.</description>
+            </rule>
+            <rule name="Ambush" id="bd86-3079-d6a1-be58" hidden="false">
+              <description>Up to 2 Troops Units in this army may be placed in Ambush. Units in Ambush are not placed on the table, but are counted as activations on the battlefield. During your turn, you may choose to Activate a Unit in Ambush. If you do, deploy that Unit onto the battlefield within or touching a piece of Medium or Heavy Terrain. That Unit may take all actions as normal. You may deploy a Unit in this way in engagement with an Enemy Unit.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="7e Division de Chasseurs Canadiens “Coureur des Bois”" hidden="false" id="f142-1c3c-2324-7bd8">
+          <rules>
+            <rule name="Defenders of the North" id="2cfc-9e1a-2309-b6eb" hidden="false">
+              <description>Monowheels, Danton de Chasseurs, and Lafayette Tank Destroyers gain an Aim Token after making an Attack Action
+
+
+Troops units gain an Aim Token after performing the Capture Action
+
+
+Units gain an Aim Token after performing the Overwatch Action</description>
+            </rule>
+            <rule name="Unleash Canadian Industry" id="4345-d22a-a35e-2a51" hidden="false">
+              <description>Vehicle Units in your army gain the Supply Gathering Action. If a Vehicle already has the Supply Gathering Action, it loses it and gains the Logistics Special Rule instead.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="5e Régiment de Tirailleurs Tonkinois" hidden="false" id="efe9-81c5-2847-d55c">
+          <rules>
+            <rule name="Bane of the Bonapartist" id="5ee5-9722-b436-950e" hidden="false">
+              <description>If an enemy Unit were to gain a Suppression token, they gain a Concussive token instead.</description>
+            </rule>
+            <rule name="Guerilla Warfare" id="757c-8f45-014c-2c74" hidden="false">
+              <description>Troop Units in your army gain +1 to the AP on their weapons when targeting a Unit with the Vehicle Keyword. 
+
+
+When a Unit in your army that is receiving Cover targets an enemy unit that is not receiving the benefits of cover with an attack action, the attacking Unit gains an aim token. 
+
+
+When a Troops Unit in your army uses a reaction to make itself ineligible as a target, apply a Concussive token to the Attacking Unit.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+      </selectionEntries>
+    </selectionEntryGroup>
   </sharedSelectionEntryGroups>
   <categoryEntries>
     <categoryEntry name="NFR" id="2018-9722-0c01-f30e" hidden="false"/>
     <categoryEntry name="CORE Partisan" id="ab0f-f79b-bc5d-a312" hidden="false"/>
+    <categoryEntry name="Partisan Cell Configuration" id="8720-8576-acb1-c08e" hidden="false"/>
   </categoryEntries>
   <readme>Check out our stuff through http://linktr.ee/goldendragongames!</readme>
   <forceEntries>
     <forceEntry name="Partisan Cell" id="32f9-f13e-ea22-42ec" hidden="false">
       <categoryLinks>
-        <categoryLink name="Command" hidden="false" id="8d9b-9c2f-3f13-d3f8" targetId="70eb-c264-a9cb-1bfe"/>
+        <categoryLink name="Partisan Cell Configuration" hidden="false" id="b945-3ff7-5bd7-c270" targetId="8720-8576-acb1-c08e" type="categoryEntry"/>
+        <categoryLink name="Command" hidden="false" id="8d9b-9c2f-3f13-d3f8" targetId="70eb-c264-a9cb-1bfe">
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="e0e6-2094-8d5b-cd57"/>
+          </constraints>
+        </categoryLink>
         <categoryLink name="Hero" hidden="false" id="44a1-fa85-2d94-4d6f" targetId="33a5-8b7e-49bb-c30d"/>
         <categoryLink name="CORE Partisan" hidden="false" id="c886-1fda-c27c-1039" targetId="ab0f-f79b-bc5d-a312">
           <constraints>
@@ -8586,6 +8791,12 @@ In Plain Sight- Replace the token with Agent Fabien&apos;s model, and deploy all
           </constraints>
         </categoryLink>
       </categoryLinks>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="2"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
     </forceEntry>
   </forceEntries>
   <rules>
