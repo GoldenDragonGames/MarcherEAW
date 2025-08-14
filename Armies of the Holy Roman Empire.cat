@@ -894,6 +894,21 @@
         </modifier>
       </modifiers>
     </entryLink>
+    <entryLink import="true" name="Flagbearer with Habsburg Banner" hidden="false" id="fb72-4205-72d2-bdc3" type="selectionEntry" targetId="0379-eb4e-3050-1234">
+      <categoryLinks>
+        <categoryLink targetId="496e-47e7-7a85-4016" id="c8aa-efe5-c1e8-dc2a" primary="false" name="HRE"/>
+        <categoryLink targetId="6cee-690d-b6de-aa15" id="df7f-f33b-e6e5-5b92" primary="false" name="Attache"/>
+        <categoryLink targetId="eae9-4e17-22cb-4491" id="c151-c14e-4dd7-4000" primary="true" name="SPC Infantry"/>
+        <categoryLink targetId="cf6f-f672-129a-1bfb" id="0f2d-c334-bfe9-b9cf" primary="false" name="SPC Mechanized"/>
+      </categoryLinks>
+      <modifiers>
+        <modifier type="set-primary" value="cf6f-f672-129a-1bfb" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="29bb-b3e2-3fbb-9ad5" shared="true"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </entryLink>
   </entryLinks>
   <sharedSelectionEntries>
     <selectionEntry id="f6c7-8ea6-b7ab-64be" name="Officer Seniority" hidden="false" collective="false" import="true" type="upgrade">
@@ -1111,7 +1126,7 @@
         </infoLink>
       </infoLinks>
       <costs>
-        <cost name="Munitions" typeId="Points" value="90"/>
+        <cost name="Munitions" typeId="Points" value="72"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
@@ -1148,7 +1163,7 @@
         </infoLink>
       </infoLinks>
       <costs>
-        <cost name="Munitions" typeId="Points" value="99"/>
+        <cost name="Munitions" typeId="Points" value="120"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
@@ -1164,7 +1179,7 @@
         </infoLink>
       </infoLinks>
       <costs>
-        <cost name="Munitions" typeId="Points" value="55"/>
+        <cost name="Munitions" typeId="Points" value="32"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
@@ -1244,11 +1259,11 @@
     <selectionEntry type="upgrade" import="true" name="Epak. 34 Energy Cannon" hidden="false" id="4be2-4855-7d77-5acf" collective="true">
       <infoLinks>
         <infoLink name="Epak. 34 Energy Cannon" id="9389-ae77-717b-a28e" hidden="false" targetId="cb99-fecf-b46f-fabc" type="profile"/>
-        <infoLink name="Critical Shot" id="74fb-49d9-8b87-85a8" hidden="false" type="rule" targetId="a53f-6c4f-8514-7703"/>
+        <infoLink name="Reliable" id="74fb-49d9-8b87-85a8" hidden="false" type="rule" targetId="6859-e990-52c3-68cb"/>
         <infoLink name="Difficult to Use" id="e6e1-d2a5-0b70-e68d" hidden="false" type="rule" targetId="22ca-4520-b3df-c16d"/>
       </infoLinks>
       <costs>
-        <cost name="Munitions" typeId="Points" value="29"/>
+        <cost name="Munitions" typeId="Points" value="37"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
@@ -1257,11 +1272,11 @@
     <selectionEntry type="upgrade" import="true" name="Epak. 38 High-Capacity Energy Cannon" hidden="false" id="c5b3-d7c0-1330-f887" collective="false">
       <infoLinks>
         <infoLink name="Epak. 38 High-Capacity Energy Cannon" id="9520-81ec-ea20-2ec7" hidden="false" targetId="7b8c-8a92-92bd-ea48" type="profile"/>
-        <infoLink name="Critical Shot" id="36ab-c3ed-1af8-5a3f" hidden="false" type="rule" targetId="a53f-6c4f-8514-7703"/>
+        <infoLink name="Reliable" id="36ab-c3ed-1af8-5a3f" hidden="false" type="rule" targetId="6859-e990-52c3-68cb"/>
         <infoLink name="Difficult to Use" id="7552-886b-e83e-1184" hidden="false" type="rule" targetId="22ca-4520-b3df-c16d"/>
       </infoLinks>
       <costs>
-        <cost name="Munitions" typeId="Points" value="80"/>
+        <cost name="Munitions" typeId="Points" value="103"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
@@ -1287,19 +1302,6 @@
       </infoLinks>
       <costs>
         <cost name="Munitions" typeId="Points" value="12"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Habsburg Banner" hidden="false" id="200d-caee-8797-6cda">
-      <rules>
-        <rule name="Gott erhalte, Gott beschütze!" id="13eb-a79d-a183-7cf0" hidden="false">
-          <description>Objectives within 3&quot; of the Habsburg standard can not be captured by enemy units.</description>
-        </rule>
-      </rules>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="25"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
@@ -1711,10 +1713,10 @@
     <selectionEntry type="upgrade" import="true" name="Epak. 29 Light Energy Gun" hidden="false" id="f68c-2258-e3ec-0109">
       <infoLinks>
         <infoLink name="Epak. 29 Light Energy Gun" id="8a91-ad66-7d10-a727" hidden="false" type="profile" targetId="9858-3318-6d7b-4720"/>
-        <infoLink name="Critical Shot" id="e413-0c64-c9e5-b98a" hidden="false" type="rule" targetId="a53f-6c4f-8514-7703"/>
+        <infoLink name="Reliable" id="e413-0c64-c9e5-b98a" hidden="false" type="rule" targetId="6859-e990-52c3-68cb"/>
       </infoLinks>
       <costs>
-        <cost name="Munitions" typeId="Points" value="12"/>
+        <cost name="Munitions" typeId="Points" value="16"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
@@ -1723,10 +1725,10 @@
     <selectionEntry type="upgrade" import="true" name="Epak. 31 Medium Energy Gun" hidden="false" id="3b2d-51c5-6b3f-4a1d">
       <infoLinks>
         <infoLink name="Epak. 31 Medium Energy Gun" id="4276-d3ac-ce58-6401" hidden="false" type="profile" targetId="a320-8271-b160-87ba"/>
-        <infoLink name="Critical Shot" id="fde0-5144-e2d4-3f57" hidden="false" type="rule" targetId="a53f-6c4f-8514-7703"/>
+        <infoLink name="Reliable" id="fde0-5144-e2d4-3f57" hidden="false" type="rule" targetId="6859-e990-52c3-68cb"/>
       </infoLinks>
       <costs>
-        <cost name="Munitions" typeId="Points" value="15"/>
+        <cost name="Munitions" typeId="Points" value="20"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
@@ -1893,7 +1895,7 @@
         <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">1</characteristic>
         <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">9</characteristic>
         <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">2D5+8</characteristic>
-        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Critical Shot, Difficult to Use</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Reliable, Difficult to Use</characteristic>
         <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Cannon, Energy</characteristic>
       </characteristics>
     </profile>
@@ -1901,7 +1903,7 @@
       <characteristics>
         <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">40&quot;</characteristic>
         <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">4</characteristic>
-        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">4</characteristic>
+        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">8</characteristic>
         <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">1D10+1</characteristic>
         <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Ordnance 3, Bombard 2</characteristic>
         <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Cannon, Explosive</characteristic>
@@ -1953,7 +1955,7 @@
         <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">2</characteristic>
         <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">10</characteristic>
         <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">3D5+8</characteristic>
-        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Critical Shot, Difficult to Use</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Reliable, Difficult to Use</characteristic>
         <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Cannon, Energy</characteristic>
       </characteristics>
     </profile>
@@ -2011,7 +2013,7 @@
       <characteristics>
         <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">30&quot;</characteristic>
         <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">5</characteristic>
-        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">5</characteristic>
+        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">10</characteristic>
         <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">1D10+1</characteristic>
         <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Ordnance 3, Bombard 3</characteristic>
         <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Cannon, Kinetic</characteristic>
@@ -2303,7 +2305,7 @@
         <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">1</characteristic>
         <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">7</characteristic>
         <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">1D5+3</characteristic>
-        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Critical Shot</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Reliable</characteristic>
         <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Cannon, Energy</characteristic>
       </characteristics>
     </profile>
@@ -2313,7 +2315,7 @@
         <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">1</characteristic>
         <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">7</characteristic>
         <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">2D5+3</characteristic>
-        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Critical Shot</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Reliable</characteristic>
         <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Cannon, Energy</characteristic>
       </characteristics>
     </profile>
@@ -3033,7 +3035,7 @@
                   <entryLinks>
                     <entryLink import="true" name="7.5cm Battle Cannon" hidden="false" id="1d5e-623f-8459-a2a6" collective="false" targetId="ff96-0f26-7c16-6d43" type="selectionEntry"/>
                     <entryLink import="true" name="8.8cm High-Velocity Cannon" hidden="false" id="d6f2-6681-e75b-3103" collective="false" targetId="9471-ce7f-e82d-5c6f" type="selectionEntry"/>
-                    <entryLink import="true" name="Papk. 34 Light Plasma Cannon" hidden="false" id="2af2-701a-3733-35b2" collective="false" targetId="0f3d-425a-8831-e986" type="selectionEntry"/>
+                    <entryLink import="true" name="Papk. 37 Medium Plasma Cannon" hidden="false" id="2af2-701a-3733-35b2" collective="false" targetId="d7c8-2189-6bad-9d22" type="selectionEntry"/>
                     <entryLink import="true" name="Epak. 38 High-Capacity Energy Cannon" hidden="false" id="17b0-6343-1333-f04f" collective="false" targetId="c5b3-d7c0-1330-f887" type="selectionEntry"/>
                   </entryLinks>
                 </selectionEntryGroup>
@@ -6319,7 +6321,7 @@
                     <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="70d9-2047-5a69-5603" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
                   </constraints>
                   <entryLinks>
-                    <entryLink import="true" name="7.5cm High-Velocity Cannon" hidden="false" id="e370-6c66-3fa3-8e3e" collective="false" targetId="943f-5cd1-afda-1572" type="selectionEntry">
+                    <entryLink import="true" name="7.5cm Battle Cannon" hidden="false" id="e370-6c66-3fa3-8e3e" collective="false" targetId="ff96-0f26-7c16-6d43" type="selectionEntry">
                       <constraints>
                         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="d1ab-b899-d6bb-cd01" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
                       </constraints>
@@ -6327,6 +6329,11 @@
                     <entryLink import="true" name="Epak. 34 Energy Cannon" hidden="false" id="5dd5-de56-8cca-beb8" collective="false" targetId="4be2-4855-7d77-5acf" type="selectionEntry">
                       <constraints>
                         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="e38a-c36a-1a91-032c" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+                      </constraints>
+                    </entryLink>
+                    <entryLink import="true" name="7.5cm High-Velocity Cannon" hidden="false" id="2f4c-814b-8e49-dbae" collective="false" targetId="943f-5cd1-afda-1572" type="selectionEntry">
+                      <constraints>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="5c7b-85ea-4921-613a" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
                       </constraints>
                     </entryLink>
                   </entryLinks>
@@ -6395,7 +6402,7 @@
                         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="3c5d-966c-7820-96c1" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
                       </constraints>
                       <entryLinks>
-                        <entryLink import="true" name="7.5cm High-Velocity Cannon" hidden="false" id="6a9c-812c-5365-e7f6" collective="false" targetId="943f-5cd1-afda-1572" type="selectionEntry">
+                        <entryLink import="true" name="7.5cm Battle Cannon" hidden="false" id="6a9c-812c-5365-e7f6" collective="false" targetId="ff96-0f26-7c16-6d43" type="selectionEntry">
                           <constraints>
                             <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="22da-661d-cc9c-9639" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
                           </constraints>
@@ -6403,6 +6410,11 @@
                         <entryLink import="true" name="Epak. 34 Energy Cannon" hidden="false" id="c540-0729-d364-dbd7" collective="false" targetId="4be2-4855-7d77-5acf" type="selectionEntry">
                           <constraints>
                             <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c204-582c-b229-42ed" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="7.5cm High-Velocity Cannon" hidden="false" id="4d93-138d-a09b-2491" collective="false" targetId="943f-5cd1-afda-1572" type="selectionEntry">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a322-c7ec-a5ae-42c5" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
                           </constraints>
                         </entryLink>
                       </entryLinks>
@@ -8646,9 +8658,14 @@
                         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="d1a9-5dfb-444b-fd0d" includeChildSelections="false"/>
                       </constraints>
                     </entryLink>
-                    <entryLink import="true" name="7.5cm Battle Cannon" hidden="false" id="353d-3afc-6de6-21e5" collective="false" targetId="ff96-0f26-7c16-6d43" type="selectionEntry">
+                    <entryLink import="true" name="7.5cm High-Velocity Cannon" hidden="false" id="353d-3afc-6de6-21e5" collective="false" targetId="943f-5cd1-afda-1572" type="selectionEntry">
                       <constraints>
                         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b623-3596-f2f7-e9d7" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                    <entryLink import="true" name="7.5cm Battle Cannon" hidden="false" id="32c4-fc36-97db-3948" collective="false" targetId="ff96-0f26-7c16-6d43" type="selectionEntry">
+                      <constraints>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="1983-6706-9800-4692" includeChildSelections="false"/>
                       </constraints>
                     </entryLink>
                   </entryLinks>
@@ -9013,6 +9030,73 @@ Honvéd, Landwehr, and Veteran Landwehr in this Army may ignore up to 1 Suppress
           <infoLinks>
             <infoLink name="Distributed Elements" id="afa4-28be-ee3a-3384" hidden="false" type="rule" targetId="3a38-3263-bf73-12e0"/>
           </infoLinks>
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="force" shared="true" id="ab0b-1d85-3302-f105" includeChildSelections="true" includeChildForces="true"/>
+          </constraints>
+        </selectionEntry>
+        <selectionEntry type="model" import="true" name="Flagbearer with Habsburg Banner" hidden="false" id="0379-eb4e-3050-1234">
+          <entryLinks>
+            <entryLink import="true" name="CKF Saber" hidden="false" id="eac8-b0c9-aed7-f68b" collective="false" targetId="116c-4e0a-aadc-0b83" type="selectionEntry">
+              <constraints>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="9677-ac93-0d0d-76ab" includeChildSelections="false"/>
+                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="fb57-b376-d255-ed93" includeChildSelections="false"/>
+              </constraints>
+            </entryLink>
+            <entryLink import="true" name="Entrenching Tool" hidden="false" id="4fdf-315c-7248-aa9d" collective="false" targetId="109e-cea5-0e25-727b" type="selectionEntry">
+              <constraints>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="65ef-199b-b5dd-33c0" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="e58e-7a97-82b1-a3df" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+              </constraints>
+            </entryLink>
+          </entryLinks>
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="force" shared="true" id="8999-95aa-3f9c-0cd6" percentValue="false" includeChildSelections="true" includeChildForces="false"/>
+          </constraints>
+          <profiles>
+            <profile name="Flagbearer" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="55d2-1828-af44-737c">
+              <characteristics>
+                <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">6&quot;</characteristic>
+                <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">6</characteristic>
+                <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">6</characteristic>
+                <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">2</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Flagbearer with Habsburg Banner" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition" hidden="false" id="bc6a-88a4-e900-121f">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">HRE, (SPC) Infantry, (SPC) Mechanized, Attache (Troop)</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">25mm</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">1</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="10"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <selectionEntries>
+            <selectionEntry type="upgrade" import="true" name="Habsburg Banner" hidden="false" id="0d49-1fb9-9649-58d9">
+              <rules>
+                <rule name="Gott erhalte Otto den Kaiser" id="53bf-c952-c34e-dcf6" hidden="false">
+                  <description>When Friendly Units within 12&quot; of this one Activate their Shield Generators, improve their Bulwark by 1.</description>
+                </rule>
+              </rules>
+              <costs>
+                <cost name="Munitions" typeId="Points" value="25"/>
+                <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+              </costs>
+              <constraints>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="65a2-2678-a309-5731" includeChildSelections="false"/>
+                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b299-b9d4-f4ac-aa7b" includeChildSelections="false"/>
+              </constraints>
+              <infoLinks>
+                <infoLink name="Rally &apos;round the Flag" id="2e4d-11c7-32c9-8abe" hidden="false" type="rule" targetId="75c3-fdd5-ba8e-0baa"/>
+              </infoLinks>
+            </selectionEntry>
+          </selectionEntries>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>

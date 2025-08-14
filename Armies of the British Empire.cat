@@ -174,78 +174,6 @@
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
           </costs>
         </selectionEntry>
-        <selectionEntry type="model" import="true" name="Technical Corporals" hidden="false" id="50d4-8c54-465c-030f">
-          <selectionEntryGroups>
-            <selectionEntryGroup name="Group" id="b21e-49b2-009f-c7d5" hidden="false">
-              <selectionEntries>
-                <selectionEntry type="upgrade" import="true" name="Technical Corporal" hidden="false" id="a11a-5abb-b458-c3e0">
-                  <entryLinks>
-                    <entryLink import="true" name="Webley Revolver" hidden="false" id="9210-b230-c61b-5e66" type="selectionEntry" targetId="a8e9-9eda-d35d-6216">
-                      <constraints>
-                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="613f-c1c5-4a1d-904b-min" includeChildSelections="false"/>
-                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="613f-c1c5-4a1d-904b-max" includeChildSelections="false"/>
-                      </constraints>
-                    </entryLink>
-                  </entryLinks>
-                  <profiles>
-                    <profile name="Technical Corporal" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="de24-a496-8dfb-a7ce">
-                      <characteristics>
-                        <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">6&quot;</characteristic>
-                        <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">5</characteristic>
-                        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">6</characteristic>
-                        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">3</characteristic>
-                      </characteristics>
-                    </profile>
-                  </profiles>
-                  <constraints>
-                    <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="fade-30d5-ef13-42e1" includeChildSelections="false"/>
-                    <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="773f-dc9f-a8a3-0a29" includeChildSelections="false"/>
-                  </constraints>
-                  <costs>
-                    <cost name="Munitions" typeId="Points" value="20"/>
-                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-                  </costs>
-                  <rules>
-                    <rule name="Command Cassettes" id="6bad-1655-8462-e5ab" hidden="false">
-                      <description>When this Unit activates, you may choose two of the listed conditions of Autonomous Programming to ignore for the remainder of this Unit&apos;s activation.</description>
-                    </rule>
-                  </rules>
-                  <infoLinks>
-                    <infoLink name="Command Squad" id="429a-ac48-c38f-e68c" hidden="false" type="rule" targetId="7a39-d162-eaaa-f019">
-                      <modifiers>
-                        <modifier type="append" value="(Automaton, Troop)" field="name"/>
-                      </modifiers>
-                    </infoLink>
-                    <infoLink name="Designated Leader" id="57d2-247e-c41d-866b" hidden="false" targetId="8e52-a616-aab9-73b8" type="rule"/>
-                  </infoLinks>
-                </selectionEntry>
-              </selectionEntries>
-              <constraints>
-                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="5a67-98f5-0032-ddd0" includeChildSelections="false"/>
-                <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="bd20-f20f-fbb8-1fdc" includeChildSelections="false"/>
-              </constraints>
-            </selectionEntryGroup>
-          </selectionEntryGroups>
-          <infoLinks>
-            <infoLink name="Distributed Command" id="a816-756e-4743-c479" hidden="false" type="rule" targetId="71be-d9b3-dff9-cc7e"/>
-            <infoLink name="Designated Leader" id="e0be-a99b-77e8-9b21" hidden="false" type="rule" targetId="8e52-a616-aab9-73b8"/>
-          </infoLinks>
-          <entryLinks>
-            <entryLink import="true" name="Officer Upgrades" hidden="false" id="7a02-660a-1074-a7a5" type="selectionEntryGroup" targetId="99bd-8cad-4c1e-679e"/>
-          </entryLinks>
-          <profiles>
-            <profile name="Technical Corporal" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="6b67-bdf2-0174-7049">
-              <characteristics>
-                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1-4x Technical Corporals</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Infantry, (CORE) Support, (CORE) Artillery, Command, Troop</characteristic>
-                <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">25mm</characteristic>
-                <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1-4</characteristic>
-              </characteristics>
-            </profile>
-          </profiles>
-        </selectionEntry>
         <selectionEntry type="model" import="true" name="Royal Engineer Officer" hidden="false" id="242b-4fa8-441e-48b0">
           <entryLinks>
             <entryLink import="true" name="Officer Seniority" hidden="false" id="43f8-050a-0b20-f067" type="selectionEntry" targetId="14cd-8f08-192a-de92">
@@ -1255,40 +1183,6 @@
                     </entryLink>
                   </entryLinks>
                 </selectionEntry>
-                <selectionEntry type="upgrade" import="true" name="Guard Flagbearer" hidden="false" id="c013-bc81-596d-0040">
-                  <constraints>
-                    <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="5370-4ea3-2a44-bf92" includeChildSelections="false"/>
-                  </constraints>
-                  <rules>
-                    <rule name="Union Jack" id="b1a8-dd5a-1234-832b" hidden="false">
-                      <description>Units with the Autonomous Keyword may choose to move towards this Model. Units with the Autonomous Keyword may choose to Attack Enemy Units within 12&quot; of this Unit that they are within Range of.</description>
-                    </rule>
-                  </rules>
-                  <costs>
-                    <cost name="Munitions" typeId="Points" value="13"/>
-                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-                  </costs>
-                  <profiles>
-                    <profile name="Guard Flagbearer" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="00a8-7bd8-1a93-9b95">
-                      <characteristics>
-                        <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">6&quot;</characteristic>
-                        <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">6</characteristic>
-                        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">6</characteristic>
-                        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">3</characteristic>
-                      </characteristics>
-                    </profile>
-                  </profiles>
-                  <entryLinks>
-                    <entryLink import="true" name="CKF Claymore" hidden="false" id="bc32-4437-32ef-1a46" type="selectionEntry" targetId="f190-a844-9fae-4566">
-                      <constraints>
-                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="34a8-1150-ce9d-b166-min" includeChildSelections="false"/>
-                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="34a8-1150-ce9d-b166-max" includeChildSelections="false"/>
-                      </constraints>
-                    </entryLink>
-                  </entryLinks>
-                </selectionEntry>
                 <selectionEntry type="upgrade" import="true" name="Guard Specialist with AT Rifle" hidden="false" id="29bc-0431-ea58-0e03">
                   <constraints>
                     <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="dd39-c2e2-e1ce-7e06" includeChildSelections="false"/>
@@ -1418,7 +1312,7 @@
           <profiles>
             <profile name="Grenadiers Guard Section" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="1b42-d680-908b-c5e4">
               <characteristics>
-                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Grenadiers Guard Sergeant, 5-9x Guardsmen, 0-2x Guard Specialist, 0-1x Guard Flagbearer, 0-1x Guard Musician</characteristic>
+                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Grenadiers Guard Sergeant, 5-9x Guardsmen, 0-2x Guard Specialist, 0-1x Guard Musician</characteristic>
                 <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (CORE) Infantry, (AUX) Mechanized, Troop</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">25mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">10</characteristic>
@@ -2737,22 +2631,6 @@
               </selectionEntries>
             </selectionEntryGroup>
           </selectionEntryGroups>
-          <selectionEntries>
-            <selectionEntry type="upgrade" import="true" name="Distributed Elements" hidden="false" id="9707-29b9-9ed9-aa5b">
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="49fa-9976-f410-ed2e" includeChildSelections="false"/>
-              </constraints>
-              <costs>
-                <cost name="Munitions" typeId="Points" value="0"/>
-                <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-                <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-                <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="-1"/>
-              </costs>
-              <infoLinks>
-                <infoLink name="Distributed Elements" id="e07d-099e-5543-b9c5" hidden="false" type="rule" targetId="3a38-3263-bf73-12e0"/>
-              </infoLinks>
-            </selectionEntry>
-          </selectionEntries>
           <entryLinks>
             <entryLink import="true" name="Automaton Upgrades" hidden="false" id="6df1-76db-7008-9b36" type="selectionEntryGroup" targetId="f82e-a04f-2c6c-b71c"/>
           </entryLinks>
@@ -4443,7 +4321,7 @@
         <selectionEntry type="unit" import="true" name="Mk. VII &quot;Merlin&quot; Orbital Insertion Capsule" hidden="false" id="08dd-61a4-aa0e-0e85">
           <rules>
             <rule name="Orbital Drop" id="973f-ed54-b4da-2909" hidden="false">
-              <description>During the Setup Phase, place a Drop Token on the battlefield to represent where this Unit intends to land. You may choose to activate this Unit as normal. When you do, roll a die to determine if the drop is on target. On a roll of 9 or 10, the drop is on target, deploy this Unit directly on the Drop Token. On any other roll, attempt to deploy this unit 1D5 inches away from the token in the direction of the arrow corresponding to your roll, then check the Rough Landing Special Rule. After resolving those possible effects, place this Unit as close to the indicated position as is legal. After this Unit is Deployed, all Units Embarked within it immediately Disembark, afterwards this Unit is no longer considered to be a Unit, and becomes a Medium Fortification.</description>
+              <description>During the Setup Phase, place a Drop Token on the battlefield to represent where this Unit intends to land. You may choose to activate this Unit as normal. When you do, this Token Drifts, then check the Rough Landing Special Rule. After resolving those possible effects, place this Unit as close to the Token as is legal. After this Unit is Deployed, all Units Embarked within it immediately Disembark, afterwards this Unit is no longer considered to be a Unit, and becomes a Medium Fortification.</description>
             </rule>
             <rule name="Rough Landing" id="868a-827d-2bb3-48f3" hidden="false">
               <description>When this Unit is deployed, if it is in contact with a fortification or another Unit, both it and the Units that it is in contact with suffer an Attack from the Rough Landing Weapon Profile. Then apply a Concussed Token to each Unit attacked in this way, and any Units embarked in this Unit.</description>
@@ -5771,6 +5649,228 @@ Attacks made against friendly Units in your Army count as having one level of Ob
           <infoLinks>
             <infoLink name="Distributed Elements" id="bbbb-d2f3-e714-783c" hidden="false" type="rule" targetId="3a38-3263-bf73-12e0"/>
           </infoLinks>
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="force" shared="true" id="8823-08c2-0c33-37db" includeChildSelections="true" includeChildForces="true"/>
+          </constraints>
+        </selectionEntry>
+        <selectionEntry type="model" import="true" name="Flagbearer with Union Jack" hidden="false" id="b85e-e1e5-d2a7-0cc4">
+          <entryLinks>
+            <entryLink import="true" name="CKF Claymore" hidden="false" id="bc32-4437-32ef-1a46" type="selectionEntry" targetId="f190-a844-9fae-4566">
+              <constraints>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="34a8-1150-ce9d-b166-min" includeChildSelections="false"/>
+                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="34a8-1150-ce9d-b166-max" includeChildSelections="false"/>
+              </constraints>
+            </entryLink>
+          </entryLinks>
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="force" shared="true" id="0598-0a3b-57c9-5379" percentValue="false" includeChildSelections="true" includeChildForces="false"/>
+          </constraints>
+          <profiles>
+            <profile name="Flagbearer" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="d3e8-8771-712c-7d38">
+              <characteristics>
+                <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">6&quot;</characteristic>
+                <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">6</characteristic>
+                <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">6</characteristic>
+                <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">3</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Flagbearer with Union Jack" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition" hidden="false" id="8964-d5ac-3a59-626e">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">BRE, (SPC) Infantry, (SPC) Mechanized, Attache</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">25mm</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">1</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="13"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <selectionEntries>
+            <selectionEntry type="upgrade" import="true" name="Union Jack" hidden="false" id="b975-6293-09a6-d731">
+              <constraints>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="9102-8c79-1d24-af91-min" includeChildSelections="false"/>
+                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="9102-8c79-1d24-af91-max" includeChildSelections="false"/>
+              </constraints>
+              <rules>
+                <rule name="Union Jack" id="b1a8-dd5a-1234-832b" hidden="false">
+                  <description>Units with the Autonomous Keyword may choose to move towards this Model. Units with the Autonomous Keyword may choose to Attack Enemy Units within 12&quot; of this Unit that they are within Range of.</description>
+                </rule>
+              </rules>
+              <infoLinks>
+                <infoLink name="Rally &apos;round the Flag" id="8421-23e7-6efa-dc73" hidden="false" type="rule" targetId="75c3-fdd5-ba8e-0baa"/>
+              </infoLinks>
+              <costs>
+                <cost name="Munitions" typeId="Points" value="25"/>
+                <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+              </costs>
+            </selectionEntry>
+          </selectionEntries>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="&quot;Little John&quot; Automaton Element" hidden="false" id="91de-9b72-1333-0518">
+          <infoLinks>
+            <infoLink name="Distributed Elements" id="d1f0-ec1d-5c89-8ff1" hidden="false" type="rule" targetId="3a38-3263-bf73-12e0"/>
+          </infoLinks>
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="force" shared="true" id="aadd-4a93-b073-0bf2" percentValue="false" includeChildSelections="true" includeChildForces="false"/>
+          </constraints>
+          <profiles>
+            <profile name="&quot;Little John&quot; Automaton Element" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition" hidden="false" id="c414-ca2f-4cd2-4890">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">BRE, (SPC) Infantry, (SPC) Mechanized, (SPC) Support, Attache, Battlesuit</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">40mm</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">4</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <selectionEntryGroups>
+            <selectionEntryGroup name="Elements" id="cb76-c1d6-62d8-f54b" hidden="false">
+              <selectionEntries>
+                <selectionEntry type="upgrade" import="true" name="&quot;Little John&quot; Armoured Support Automaton" hidden="false" id="d517-8602-d047-b554">
+                  <profiles>
+                    <profile name="&quot;Little John&quot; Armoured Support Automaton" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="1057-3c03-37e9-8450">
+                      <characteristics>
+                        <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">6&quot;</characteristic>
+                        <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">5</characteristic>
+                        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">8</characteristic>
+                        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">5</characteristic>
+                      </characteristics>
+                    </profile>
+                  </profiles>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="20"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <rules>
+                    <rule name="To the Ramparts" id="a66f-ed3e-b40c-b779" hidden="false">
+                      <description>This Unit may gain the benefit of Cover. If this Unit has not moved more than 3&quot; this turn, it gains a Level of Cover until the next time it moves.</description>
+                    </rule>
+                  </rules>
+                  <selectionEntryGroups>
+                    <selectionEntryGroup name="Weapon Options" id="8db2-4bda-0ec1-8f9c" hidden="false" defaultSelectionEntryId="470b-a17a-d90d-7aa7">
+                      <entryLinks>
+                        <entryLink import="true" name="QF 2-Pounder Cannon" hidden="false" id="1a3a-2d03-da8c-4691" type="selectionEntry" targetId="a032-28b9-782f-09fd">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="edb9-b52a-52bd-7bc4" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="Vickers HMG" hidden="false" id="470b-a17a-d90d-7aa7" type="selectionEntry" targetId="79d1-dcd1-e90d-0dea">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c47e-4339-0a40-b793" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="6 KJ Arc Cannon" hidden="false" id="ccb0-fa23-6dff-e2f4" type="selectionEntry" targetId="8d6f-2a48-8b36-cdc7">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="0669-04ec-3a0a-dbca" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                      </entryLinks>
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="a7ee-c0c6-495f-95c5" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a35c-434c-b099-c993" includeChildSelections="false"/>
+                      </constraints>
+                    </selectionEntryGroup>
+                  </selectionEntryGroups>
+                  <constraints>
+                    <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="3f03-bf69-0ad4-56c3" includeChildSelections="false"/>
+                    <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="6a6e-af83-d2ab-3baa" includeChildSelections="false"/>
+                  </constraints>
+                  <entryLinks>
+                    <entryLink import="true" name="Tower Shield" hidden="false" id="403e-5785-a4e6-34ff" type="selectionEntry" targetId="7997-33c6-3293-7cfe">
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="4a59-5021-ebc6-c216" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="7b0b-f58c-a5aa-a058" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                  </entryLinks>
+                </selectionEntry>
+              </selectionEntries>
+              <constraints>
+                <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="20ab-4c9e-1cae-52a2" includeChildSelections="false"/>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="ceec-b308-9cc0-01d6" includeChildSelections="false"/>
+              </constraints>
+            </selectionEntryGroup>
+          </selectionEntryGroups>
+        </selectionEntry>
+        <selectionEntry type="model" import="true" name="Technical Corporal Element" hidden="false" id="50d4-8c54-465c-030f">
+          <selectionEntryGroups>
+            <selectionEntryGroup name="Elements" id="b21e-49b2-009f-c7d5" hidden="false">
+              <selectionEntries>
+                <selectionEntry type="upgrade" import="true" name="Technical Corporal" hidden="false" id="a11a-5abb-b458-c3e0">
+                  <entryLinks>
+                    <entryLink import="true" name="Webley Revolver" hidden="false" id="9210-b230-c61b-5e66" type="selectionEntry" targetId="a8e9-9eda-d35d-6216">
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="613f-c1c5-4a1d-904b-min" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="613f-c1c5-4a1d-904b-max" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                  </entryLinks>
+                  <profiles>
+                    <profile name="Technical Corporal" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="de24-a496-8dfb-a7ce">
+                      <characteristics>
+                        <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">6&quot;</characteristic>
+                        <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">5</characteristic>
+                        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">6</characteristic>
+                        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">3</characteristic>
+                      </characteristics>
+                    </profile>
+                  </profiles>
+                  <constraints>
+                    <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="fade-30d5-ef13-42e1" includeChildSelections="false"/>
+                    <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="773f-dc9f-a8a3-0a29" includeChildSelections="false"/>
+                  </constraints>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="20"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <rules>
+                    <rule name="Command Cassettes" id="6bad-1655-8462-e5ab" hidden="false">
+                      <description>When this Unit activates, you may choose two of the listed conditions of Autonomous Programming to ignore for the remainder of this Unit&apos;s activation.</description>
+                    </rule>
+                  </rules>
+                  <infoLinks>
+                    <infoLink name="Command Squad" id="429a-ac48-c38f-e68c" hidden="false" type="rule" targetId="7a39-d162-eaaa-f019">
+                      <modifiers>
+                        <modifier type="append" value="(Automaton)" field="name"/>
+                      </modifiers>
+                    </infoLink>
+                    <infoLink name="Designated Leader" id="57d2-247e-c41d-866b" hidden="false" targetId="8e52-a616-aab9-73b8" type="rule"/>
+                  </infoLinks>
+                </selectionEntry>
+              </selectionEntries>
+              <constraints>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="5a67-98f5-0032-ddd0" includeChildSelections="false"/>
+                <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="bd20-f20f-fbb8-1fdc" includeChildSelections="false"/>
+              </constraints>
+            </selectionEntryGroup>
+          </selectionEntryGroups>
+          <infoLinks>
+            <infoLink name="Distributed Elements" id="ed85-81bb-c372-f427" hidden="false" type="rule" targetId="3a38-3263-bf73-12e0"/>
+          </infoLinks>
+          <entryLinks>
+            <entryLink import="true" name="Specialist Command" hidden="false" id="2a8b-f8ab-c2fa-18ea" type="selectionEntry" targetId="e517-0471-12d3-3343"/>
+          </entryLinks>
+          <profiles>
+            <profile name="Technical Corporal" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="6b67-bdf2-0174-7049">
+              <characteristics>
+                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1-4x Technical Corporals</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">BRE, (SPC) Infantry, (SPC) Support, (SPC) Artillery, Attache (Troop), Attache (Carriage)</characteristic>
+                <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">25mm</characteristic>
+                <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1-4</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="force" shared="true" id="e29f-7f12-6922-1536" percentValue="false" includeChildSelections="true" includeChildForces="false"/>
+          </constraints>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -5869,11 +5969,13 @@ Attacks made against friendly Units in your Army count as having one level of Ob
         <categoryLink targetId="6458-4093-473e-e12f" id="4786-f8ea-7594-da2c" primary="false" name="Siege"/>
       </categoryLinks>
     </entryLink>
-    <entryLink import="true" name="Technical Corporals" hidden="true" id="84f3-6961-1644-af1a" type="selectionEntry" targetId="50d4-8c54-465c-030f">
+    <entryLink import="true" name="Technical Corporal Element" hidden="true" id="84f3-6961-1644-af1a" type="selectionEntry" targetId="50d4-8c54-465c-030f">
       <categoryLinks>
-        <categoryLink targetId="70eb-c264-a9cb-1bfe" id="ae4d-6cc4-dfb9-1673" primary="true" name="Command"/>
         <categoryLink targetId="b100-ce4e-c964-af8d" id="11ba-8c43-87f0-ae5b" primary="false" name="BRE"/>
         <categoryLink targetId="6cee-690d-b6de-aa15" id="3fe8-f7e2-c9a3-c583" primary="false" name="Attache"/>
+        <categoryLink targetId="eae9-4e17-22cb-4491" id="7bf6-1ff3-b033-5f90" primary="true" name="SPC Infantry"/>
+        <categoryLink targetId="869c-51f1-d04f-a8ce" id="d432-b075-b1be-8b0a" primary="false" name="SPC Support"/>
+        <categoryLink targetId="adc7-9c83-fa3a-e7da" id="d667-ea59-a6be-43ca" primary="false" name="SPC Artillery"/>
       </categoryLinks>
       <modifiers>
         <modifier type="set" value="false" field="hidden">
@@ -6441,6 +6543,40 @@ Attacks made against friendly Units in your Army count as having one level of Ob
         </modifier>
       </modifiers>
     </entryLink>
+    <entryLink import="true" name="Flagbearer with Union Jack" hidden="false" id="8bce-d27b-bdd1-486b" type="selectionEntry" targetId="b85e-e1e5-d2a7-0cc4">
+      <categoryLinks>
+        <categoryLink targetId="eae9-4e17-22cb-4491" id="318d-aa51-9f72-a87d" primary="true" name="SPC Infantry"/>
+        <categoryLink targetId="cf6f-f672-129a-1bfb" id="bbb3-2682-e853-ff63" primary="false" name="SPC Mechanized"/>
+      </categoryLinks>
+      <modifiers>
+        <modifier type="set-primary" value="cf6f-f672-129a-1bfb" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="29bb-b3e2-3fbb-9ad5" shared="true"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </entryLink>
+    <entryLink import="true" name="&quot;Little John&quot; Automaton Element" hidden="false" id="769e-7629-17b0-f1fe" type="selectionEntry" targetId="91de-9b72-1333-0518">
+      <categoryLinks>
+        <categoryLink targetId="eae9-4e17-22cb-4491" id="e508-d15c-c9ff-288d" primary="true" name="SPC Infantry"/>
+        <categoryLink targetId="cf6f-f672-129a-1bfb" id="8200-85b6-4a6d-e947" primary="false" name="SPC Mechanized"/>
+        <categoryLink targetId="869c-51f1-d04f-a8ce" id="c4b1-4221-9f28-9c96" primary="false" name="SPC Support"/>
+        <categoryLink targetId="b100-ce4e-c964-af8d" id="777a-f074-2418-9a42" primary="false" name="BRE"/>
+        <categoryLink targetId="6cee-690d-b6de-aa15" id="0d8e-db1c-0b8f-6b7c" primary="false" name="Attache"/>
+      </categoryLinks>
+      <modifiers>
+        <modifier type="set-primary" value="cf6f-f672-129a-1bfb" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="29bb-b3e2-3fbb-9ad5" shared="true"/>
+          </conditions>
+        </modifier>
+        <modifier type="set-primary" value="869c-51f1-d04f-a8ce" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="c571-bda4-1e0f-ed1f" shared="true"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </entryLink>
   </entryLinks>
   <categoryEntries>
     <categoryEntry name="BRE" id="b100-ce4e-c964-af8d" hidden="false"/>
@@ -6623,7 +6759,7 @@ Attacks made against friendly Units in your Army count as having one level of Ob
       <characteristics>
         <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">36&quot;</characteristic>
         <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">4</characteristic>
-        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">4</characteristic>
+        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">7</characteristic>
         <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">1D5+1</characteristic>
         <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Ordnance 2, Bombard 2, Difficult to Use</characteristic>
         <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Cannon, Explosive</characteristic>
@@ -6925,7 +7061,7 @@ Attacks made against friendly Units in your Army count as having one level of Ob
         <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">2</characteristic>
         <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">7</characteristic>
         <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">1D5+1</characteristic>
-        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Critical Shot</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Reliable</characteristic>
         <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Cannon, Energy</characteristic>
       </characteristics>
     </profile>
@@ -7623,7 +7759,7 @@ Attacks made against friendly Units in your Army count as having one level of Ob
         <infoLink name="Difficult to Use" id="1d0b-f28f-893b-1085" hidden="false" type="rule" targetId="22ca-4520-b3df-c16d"/>
       </infoLinks>
       <costs>
-        <cost name="Munitions" typeId="Points" value="112"/>
+        <cost name="Munitions" typeId="Points" value="68"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
@@ -7639,7 +7775,7 @@ Attacks made against friendly Units in your Army count as having one level of Ob
         </infoLink>
       </infoLinks>
       <costs>
-        <cost name="Munitions" typeId="Points" value="38"/>
+        <cost name="Munitions" typeId="Points" value="22"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
@@ -7686,10 +7822,10 @@ Attacks made against friendly Units in your Army count as having one level of Ob
     <selectionEntry type="upgrade" import="true" name="PL No. 3 Light Energy Cannon" hidden="false" id="54fa-106a-6f0b-2ba7">
       <infoLinks>
         <infoLink name="PL No. 3 Light Energy Cannon" id="013b-e09b-1158-740d" hidden="false" type="profile" targetId="a3a3-893a-b6d9-8582"/>
-        <infoLink name="Critical Shot" id="5308-318d-67b7-b54d" hidden="false" type="rule" targetId="a53f-6c4f-8514-7703"/>
+        <infoLink name="Reliable" id="5308-318d-67b7-b54d" hidden="false" type="rule" targetId="6859-e990-52c3-68cb"/>
       </infoLinks>
       <costs>
-        <cost name="Munitions" typeId="Points" value="26"/>
+        <cost name="Munitions" typeId="Points" value="34"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
