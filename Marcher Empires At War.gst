@@ -947,7 +947,7 @@
           <description>As a Free Action or Reaction, you may place a Smoke Token within 8” of this unit.</description>
         </rule>
         <rule name="Smoke Token" id="baf1-2628-0ec7-d886" hidden="false">
-          <description>25mm base; Units within 6” of this Token are considered to be in Obscured. Attacks passing through this 6” radius are considered to be taken through Obscuring terrain. During the setup phase, flip each Smoke token on the board to the side with the 8 arrows. If the token has already been flipped, remove it. For each one, roll a D10, and then move it D5 inches in the direction of the arrow that matches the rolled number. On a 1, the smoke dissipates, on a 10, it stays in place.</description>
+          <description>25mm base; Units within 6” of this Token are considered to be Obscured. Attacks passing through this 6” radius are considered to be taken through Obscuring terrain. At the beginning of the Command Phase, this Token Drifts, if you roll a 1 to Drift this Token is removed. If this Token has Drifted before, instead, remove this Token.</description>
         </rule>
       </rules>
       <costs>
@@ -1221,14 +1221,8 @@
     <rule id="9e88-6c38-3a57-c010" name="Towable" hidden="false">
       <description>This Unit may towed as if it were a Carriage Unit.</description>
     </rule>
-    <rule id="a57a-9c2f-704e-9847" name="Front Facing" hidden="false">
-      <description>This Unit&apos;s primary Weapon has a 90 degree Firing Arc. When this Unit Activates, it may make a Free 90 degree Pivot.</description>
-    </rule>
     <rule id="4c9f-32f0-9723-17cb" name="Cumbersome" hidden="false">
       <description>Units with this keyword can not activate until all other units in your army have activated this round.</description>
-    </rule>
-    <rule id="49c6-4812-80b8-83cf" name="Deployed Weapon" hidden="false">
-      <description>This Unit may not take the Attack Action if it has also taken the Move Action this turn</description>
     </rule>
     <rule id="987d-4b9f-03aa-1235" name="Battlefield Scanners" hidden="false">
       <description>If this Weapon is in range when making an Attack Action this Unit gains an Aim Token.</description>
@@ -1343,7 +1337,7 @@
       <description>This Unit only loses one Action per two Suppression Tokens.</description>
     </rule>
     <rule name="Battlefield Preparation" id="ea06-55d8-62e2-4f31" hidden="false">
-      <description>When this Unit is set up during the Setup Phase, it may immediately take the Build or Destroy Action once.</description>
+      <description>At the beginning of the first Action Phase, this Unit may immediately take the Build or Destroy Action once.</description>
     </rule>
     <rule name="Open Topped " id="6beb-7c97-fe80-09a9" hidden="false">
       <description>Units inside this Transport may be activated as normal and may take Ranged Attack Actions while Embarked. They may be selected as the target of a Ranged Attack. These Units receive X levels of cover.</description>
@@ -1452,7 +1446,7 @@ gain cover for being within this terrain feature
       <description>This Model may only Attach to the Units with the Names and Keywords listed.</description>
     </rule>
     <rule name="Direct Fire" id="371b-f82b-1fef-54a5" hidden="false">
-      <description>Blast tokens for this weapon are placed when this weapon is selected to attack rather than in the command phase.</description>
+      <description>Blast Tokens for this Weapon are placed when this Weapon is selected to Attack rather than in the Command Phase. Blast Tokens placed by this Weapon do not Drift.</description>
     </rule>
     <rule name="Ablation Beam" id="a397-8716-ab3d-2773" hidden="false">
       <description>For each successful Hit Check made by this Weapon, score an additional Hit and increase this Weapon&apos;s AP Profile by 1 for the rest of this Attack.</description>
@@ -1476,7 +1470,7 @@ gain cover for being within this terrain feature
       <description>When a Unit equipped with this weapon ends a Movement Action within Engagement Range of an Enemy Unit, it may Immediately perform a Free Melee Attack Action with this weapon against that Unit.</description>
     </rule>
     <rule name="Gas Token" id="a88e-c569-29b0-f610" hidden="false">
-      <description>25mm base; Units within 3” of this token are considered to be in Obscuring terrain for the purposes of Attack actions taken by and against those units. Attacks passing through this 3” radius are considered to be taken through Obscuring terrain. Units that perform a move within 6” or finish a move within 3” of the token are attacked with the Poison Gas Profile. Remove this Token the next time the Unit that placed it activates.</description>
+      <description>25mm base; Units within 3” of this token are considered to be in Obscuring terrain for the purposes of Attack actions taken by and against those units. Attacks passing through this 3” radius are considered to be taken through Obscuring terrain. Units that perform a move within 6” or finish a move within 3” of the token are attacked with the Poison Gas Profile. At the beginning of the Command Phase, this Token Drifts, if you roll a 1 to Drift this Token is removed. If this Token has Drifted before, instead, remove this Token.</description>
     </rule>
     <rule name="Gas Projector" id="2196-346b-deab-9dce" hidden="false">
       <description>When making an attack with this weapon, place a Gas Token within range, it automatically attacks all units within 3&quot; with the Poison Gas Profile.</description>
@@ -1540,7 +1534,7 @@ Under Fire: Units with this Condition may not take the Move Action. (They may st
       <description>At the beginning of the first Setup Phase, this Unit may separate, with each Model attaching to a different non-Battlesuit Troop Unit within this Platoon. When this happens they become part of those other Units as if they were Attached, and this Unit ceases to exist. This ability can only be used if there are a number of Troop Units in this platoon equal to or greater than the number of models in this Unit. You may only have one model Attached to a Unit in this way. If there are no Units in this platoon to Attach models to from unit, you may not use this ability. Each Unit with Distributed Elements that is Distributed no longer counts towards your total activation limit.</description>
     </rule>
     <rule name="Ordnance" id="11d9-c53a-4538-6b97" hidden="false">
-      <description>During the Command Phase, Units with the Ordnance keyword will place one Blast X tokens anywhere on the Battlefield per Weapon, in the Range of their weapons, regardless of Line Of Sight. Blast tokens used by this Unit have a range of X” measured from the edge of the 25 mm Blast token, where X is its Ordnance X value. Each model in a Unit with Ordnance X will place its own Token. When the Unit is selected to use the Attack Action it may select any Blast token within range that matches its designated token’s Blast value; each model in the unit must select a different Blast token and make its own separate Attack.  When Attacking a multi-model Unit with this Weapon, excess Damage spills over to other Models in that Unit. When an Attack is made using a Blast Token, you must perform an Attack action against all units within range of that token regardless of if the units are friendly. When an Attack is made by this weapon, all Units attacked by it gain a Suppression Token. Remove the token after resolving the Attack.</description>
+      <description>At the beginning of the Command Phase, Units with the Ordnance keyword will place one Blast token per Model in the Unit anywhere on the Battlefield in the Range of their weapons, regardless of Line Of Sight. Blast tokens used by this Unit have a range of X” measured from the edge of the 25 mm Blast token, where X is its Ordnance X value. When the Unit is selected to use the Attack Action it may select any Blast tokens within range; each Model in the Unit must select a different Blast token and make its own separate Attack. When Attacking a multi-model Unit with this Weapon, excess Damage spills over to other Models in that Unit. When an Attack is made using a Blast Token, that Token Drifts, then you must perform an Attack action against all Units within range of that token regardless of if the Units are friendly. When an Attack is made by this weapon, all Units attacked by it gain a Suppression Token. Remove the token after resolving the Attack.</description>
     </rule>
     <rule name="Dial In" id="1cc7-7e82-f9f9-df65" hidden="false">
       <description>This Unit begins the game with a Dial In Counter set to X. When this Counter reaches 0, this Unit loses Cumbersome. Each time a Unit activates, select one Unit with Dial In in your army, tick down one Counter. If a Unit performs 3 or more Actions or uses a Difficult Action, tick this Counter down an additional time. 
@@ -1652,7 +1646,7 @@ are in your army only one counter is ticked down at a time.</description>
       <description>This Unit may take the Overwatch Action as a Standard Action.</description>
     </rule>
     <rule name="Gun Shield" id="0d14-3728-df78-5f74" hidden="false">
-      <description>When an Attack targets this Unit from within its Firing Arc, increase its Armor Value by 2.</description>
+      <description>When an Attack targets this Unit from within its Firing Arc, increase its Armor Value by 2 until the Attack is resolved.</description>
     </rule>
   </sharedRules>
   <sharedProfiles>

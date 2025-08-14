@@ -1650,6 +1650,10 @@
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
       </costs>
+      <constraints>
+        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="70dd-5e73-d8bb-76a2-min"/>
+        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="70dd-5e73-d8bb-76a2-max"/>
+      </constraints>
     </selectionEntry>
   </sharedSelectionEntries>
   <sharedProfiles>
@@ -3184,7 +3188,6 @@
             <infoLink name="Siege Vehicle Actions" id="423a-035a-11fa-9b00" hidden="false" type="profile" targetId="ad55-69e8-9339-6df7"/>
             <infoLink name="Cook Off" id="96b1-4f0b-7ffc-a8ef" hidden="false" type="rule" targetId="218f-bd27-8f75-09f4"/>
             <infoLink name="Cumbersome" id="4616-1545-d058-890a" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
-            <infoLink name="Deployed Weapon" id="25a2-ee3d-abb5-1d3f" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="1349-ca95-de1a-1c71" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
                 <modifier type="append" value="18" field="name"/>
@@ -3288,13 +3291,12 @@
           <infoLinks>
             <infoLink name="Siege Carriage Actions" id="55af-bbe4-a791-35ee" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
             <infoLink name="Cumbersome" id="a4ee-a81e-3eae-c000" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
-            <infoLink name="Deployed Weapon" id="f280-eb0d-edb9-2288" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
-            <infoLink name="Front Facing" id="de40-bb37-54b9-7d98" hidden="false" targetId="a57a-9c2f-704e-9847" type="rule"/>
             <infoLink name="Dial In" id="5174-e455-898e-9876" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
                 <modifier type="append" value="12" field="name"/>
               </modifiers>
             </infoLink>
+            <infoLink name="Gun Shield" id="232a-2315-5503-4038" hidden="false" type="rule" targetId="0d14-3728-df78-5f74"/>
           </infoLinks>
           <selectionEntryGroups>
             <selectionEntryGroup name="Squad Members" id="4dfa-d9a5-f0ba-55f2" hidden="false" collective="false" import="true" defaultSelectionEntryId="692d-fe84-348a-ee3e">
@@ -3384,8 +3386,6 @@
             </profile>
           </profiles>
           <infoLinks>
-            <infoLink name="Front Facing" id="2832-e3a2-4392-132b" hidden="false" targetId="a57a-9c2f-704e-9847" type="rule"/>
-            <infoLink name="Deployed Weapon" id="7abd-92b9-4408-6c46" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Siege Carriage Actions" id="6cb6-1eeb-a141-0e27" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
             <infoLink name="Cumbersome" id="367f-0772-be81-83ea" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
             <infoLink name="Dial In" id="44d3-021d-cdd4-6466" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
@@ -3393,6 +3393,7 @@
                 <modifier type="append" value="6" field="name"/>
               </modifiers>
             </infoLink>
+            <infoLink name="Gun Shield" id="39ba-2451-e8d3-ea33" hidden="false" type="rule" targetId="0d14-3728-df78-5f74"/>
           </infoLinks>
           <costs>
             <cost name="Munitions" typeId="Points" value="20"/>
@@ -3715,13 +3716,11 @@
           <infoLinks>
             <infoLink name="Crewed Weapon Siege Troop Actions" id="a3e6-723b-9565-d243" hidden="false" type="profile" targetId="a630-8180-c3b3-9f81"/>
             <infoLink name="Cumbersome" id="3487-6e92-ef7a-b3c0" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
-            <infoLink name="Deployed Weapon" id="32e1-dd88-e814-d790" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="83ed-2409-e70e-69c4" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
                 <modifier type="append" value="4" field="name"/>
               </modifiers>
             </infoLink>
-            <infoLink name="Front Facing" id="9778-7b1b-9b30-59c9" hidden="false" targetId="a57a-9c2f-704e-9847" type="rule"/>
           </infoLinks>
           <costs>
             <cost name="Munitions" typeId="Points" value="0"/>
@@ -5709,7 +5708,7 @@
           </profiles>
           <infoLinks>
             <infoLink name="Scout Vehicle Actions" id="e81a-bbb3-c6ab-1580" hidden="false" targetId="e02c-5a58-9b36-5c37" type="profile"/>
-            <infoLink name="Forward Positions" id="ad6d-65df-3284-bc2e" hidden="false" type="rule" targetId="239f-191a-232-4894"/>
+            <infoLink name="Rapid Deployment" id="ad6d-65df-3284-bc2e" hidden="false" type="rule" targetId="9776-f4fe-ef62-3956"/>
             <infoLink name="Hitch" id="cc21-c95c-9dbe-17fb" hidden="false" type="rule" targetId="320a-d3d0-cf35-7d83"/>
             <infoLink name="All-Terrain-Vehicle" id="2cce-f25d-96b9-fe9f" hidden="false" type="rule" targetId="38b4-ccd9-b38d-a70c"/>
           </infoLinks>
@@ -6210,8 +6209,7 @@
           </profiles>
           <infoLinks>
             <infoLink name="Carriage Actions" id="2533-a87-88de-6f6f" hidden="false" type="profile" targetId="1761-68e7-b0e6-e086"/>
-            <infoLink name="Deployed Weapon" id="b056-8709-045e-8019" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
-            <infoLink name="Front Facing" id="397f-7673-280b-7369" hidden="false" targetId="a57a-9c2f-704e-9847" type="rule"/>
+            <infoLink name="Gun Shield" id="94df-a777-76d7-fe89" hidden="false" type="rule" targetId="0d14-3728-df78-5f74"/>
           </infoLinks>
           <costs>
             <cost name="Munitions" typeId="Points" value="23"/>
@@ -6288,7 +6286,7 @@
           <infoLinks>
             <infoLink name="Engineer Troop Actions" id="31e2-9273-efc1-91ff" hidden="false" targetId="335b-34df-c974-9c3b" type="profile"/>
             <infoLink name="Burrowing" id="275d-3a82-6311-e442" hidden="false" type="rule" targetId="ed5f-b19a-332-fe86"/>
-            <infoLink name="Forward Positions" id="307c-2fdd-2d28-e7f5" hidden="false" type="rule" targetId="239f-191a-232-4894"/>
+            <infoLink name="Rapid Deployment" id="307c-2fdd-2d28-e7f5" hidden="false" type="rule" targetId="9776-f4fe-ef62-3956"/>
             <infoLink name="Battlefield Preparation" id="6c06-4505-833c-dc80" hidden="false" type="rule" targetId="ea06-55d8-62e2-4f31"/>
           </infoLinks>
           <selectionEntryGroups>
@@ -6630,8 +6628,7 @@
           </profiles>
           <infoLinks>
             <infoLink name="Carriage Actions" id="8a17-3b90-8db0-58bb" hidden="false" type="profile" targetId="1761-68e7-b0e6-e086"/>
-            <infoLink name="Deployed Weapon" id="a5af-1dec-a257-6fe2" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
-            <infoLink name="Front Facing" id="b066-7cf9-c1d2-add0" hidden="false" targetId="a57a-9c2f-704e-9847" type="rule"/>
+            <infoLink name="Gun Shield" id="b680-2b11-d8cf-3ba3" hidden="false" type="rule" targetId="0d14-3728-df78-5f74"/>
           </infoLinks>
           <costs>
             <cost name="Munitions" typeId="Points" value="0"/>
@@ -6868,8 +6865,6 @@
           <infoLinks>
             <infoLink name="Crewed Weapon Troop Actions" id="3f63-5001-72ac-f2bc" hidden="false" type="profile" targetId="7959-03e6-fdc4-3adf"/>
             <infoLink name="Overwatch" id="2581-509e-f40f-1417" hidden="false" type="rule" targetId="4693-38cf-194e-db7d"/>
-            <infoLink name="Deployed Weapon" id="6d7e-4f35-5d72-4a6d" hidden="false" type="rule" targetId="49c6-4812-80b8-83cf"/>
-            <infoLink name="Front Facing" id="58f0-af35-291e-2213" hidden="false" type="rule" targetId="a57a-9c2f-704e-9847"/>
           </infoLinks>
           <profiles>
             <profile name="Mitrailleuse Squad" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="0190-0457-a8d1-55a3">
@@ -8777,13 +8772,17 @@ When a Troops Unit in your army uses a reaction to make itself ineligible as a t
   <forceEntries>
     <forceEntry name="Partisan Cell" id="32f9-f13e-ea22-42ec" hidden="false">
       <categoryLinks>
-        <categoryLink name="Partisan Cell Configuration" hidden="false" id="b945-3ff7-5bd7-c270" targetId="8720-8576-acb1-c08e" type="categoryEntry"/>
+        <categoryLink name="Partisan Cell Configuration" hidden="false" id="b945-3ff7-5bd7-c270" targetId="8720-8576-acb1-c08e"/>
         <categoryLink name="Command" hidden="false" id="8d9b-9c2f-3f13-d3f8" targetId="70eb-c264-a9cb-1bfe">
           <constraints>
             <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="e0e6-2094-8d5b-cd57"/>
           </constraints>
         </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="44a1-fa85-2d94-4d6f" targetId="33a5-8b7e-49bb-c30d"/>
+        <categoryLink name="Hero" hidden="false" id="44a1-fa85-2d94-4d6f" targetId="33a5-8b7e-49bb-c30d">
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="f295-8938-d352-84b6"/>
+          </constraints>
+        </categoryLink>
         <categoryLink name="CORE Partisan" hidden="false" id="c886-1fda-c27c-1039" targetId="ab0f-f79b-bc5d-a312">
           <constraints>
             <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="8b88-f31a-e4ba-0cea"/>

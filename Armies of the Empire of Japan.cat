@@ -992,9 +992,9 @@
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
       </costs>
     </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Tanegashima Shotgun" hidden="false" id="d11c-e9ff-967c-d4b8">
+    <selectionEntry type="upgrade" import="true" name="Murata Tanegashima Shotgun" hidden="false" id="d11c-e9ff-967c-d4b8">
       <infoLinks>
-        <infoLink name="Tanegashima Shotgun" id="5232-3fba-6717-b16b" hidden="false" type="profile" targetId="99b6-51fa-c31c-7f0c"/>
+        <infoLink name="Murata Tanegashima Shotgun" id="5232-3fba-6717-b16b" hidden="false" type="profile" targetId="99b6-51fa-c31c-7f0c"/>
         <infoLink name="Scattershot" id="4166-4753-d57d-5400" hidden="false" type="rule" targetId="20e-bfac-4fc9-44b9"/>
         <infoLink name="Point Blank" id="e7b9-10a2-e5e9-14b0" hidden="false" type="rule" targetId="1e7a-7634-bb2b-1ff9"/>
       </infoLinks>
@@ -1004,6 +1004,94 @@
         <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
       </costs>
+    </selectionEntry>
+    <selectionEntry type="upgrade" import="true" name="Imperial Command	Detachment Abilities" hidden="false" id="38c1-3bbf-ed7a-6c98" collective="false">
+      <categoryLinks>
+        <categoryLink name="Infantry Platoon Configuration" hidden="false" id="db57-350c-3d1c-344f" targetId="85c7-9688-a121-1bdc" primary="true"/>
+        <categoryLink name="Infantry Platoon Configuration" hidden="false" id="5c2c-d658-32d0-e00f" targetId="85c7-9688-a121-1bdc" primary="false"/>
+      </categoryLinks>
+      <selectionEntries>
+        <selectionEntry type="upgrade" import="true" name="Menboku Wo Tamotsu" hidden="false" id="f440-fc7e-17db-9973" collective="false">
+          <constraints>
+            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="4289-d6c4-d36e-8c76" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b1bd-de12-2720-16b0" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+          </constraints>
+          <costs>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+          </costs>
+          <rules>
+            <rule name="Menboku Wo Tamotsu" id="8382-9b43-54d2-4537" hidden="false">
+              <description>If the Field Commander’s Unit receives damage, any Unit within 8&quot; of the Field Commander&apos;s Unit may choose to take that damage instead of the Field Commander. This Unit must take the damage of the entire Attack Action.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="In the name of the Kōtei" hidden="false" id="ec02-5bf5-9bf3-2533" collective="false">
+          <constraints>
+            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="345c-ef3e-4713-2db4" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="e494-9185-1ade-8b9b" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+          </constraints>
+          <costs>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+          </costs>
+          <rules>
+            <rule name="In the name of the Kōtei" id="dbd4-9705-48c1-c2fd" hidden="false">
+              <description>Units from this Platoon may issue an order to any Unit within 8&quot; as though they had the Command ability.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+      </selectionEntries>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
+      <constraints>
+        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="b069-ae98-fe06-f221-min"/>
+        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b069-ae98-fe06-f221-max"/>
+      </constraints>
+    </selectionEntry>
+    <selectionEntry type="upgrade" import="true" name="Type 100 Flamethrower" hidden="false" id="ef32-f8c2-8854-765b">
+      <infoLinks>
+        <infoLink name="Type 100 Flamethrower" id="f53b-14d4-fc1a-479f" hidden="false" type="profile" targetId="aa73-00af-b604-3ca7"/>
+        <infoLink name="Close In" id="64c7-2ab0-21fd-4cd0" hidden="false" type="rule" targetId="6f53-dabe-1243-14cf"/>
+        <infoLink name="Flames" id="741c-b22a-7a6e-2d95" hidden="false" type="rule" targetId="7235-63bc-0668-6ac4"/>
+      </infoLinks>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="16"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
+    </selectionEntry>
+    <selectionEntry type="upgrade" import="true" name="Bladed Engineering Tools" hidden="false" id="8cb7-9684-b521-1fa6">
+      <infoLinks>
+        <infoLink name="Bladed Engineering Tools" id="31d5-f57d-eeff-e07b" hidden="false" type="profile" targetId="91d2-b663-2d38-9d7b"/>
+        <infoLink name="Warding" id="5e58-e9b7-5978-6eb2" hidden="false" type="rule" targetId="f86d-acd5-05b1-927c"/>
+      </infoLinks>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="53"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
+    </selectionEntry>
+    <selectionEntry type="upgrade" import="true" name="CKF Wakizashi" hidden="false" id="7454-3384-1ec1-5599">
+      <costs>
+        <cost name="Munitions" typeId="Points" value="3"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
+      <infoLinks>
+        <infoLink name="CKF Wakizashi" id="eb31-594e-64d5-c060" hidden="false" type="profile" targetId="3a3d-8508-af57-c7ee"/>
+        <infoLink name="Charge!" id="ad6b-c3c5-ee8f-9896" hidden="false" type="rule" targetId="6a90-de57-2154-3db3"/>
+        <infoLink name="Dual Wield" id="0127-6156-5baa-54a3" hidden="false" type="rule" targetId="2082-d275-920b-519d"/>
+      </infoLinks>
     </selectionEntry>
   </sharedSelectionEntries>
   <sharedProfiles>
@@ -1617,7 +1705,7 @@
         <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Melee, Bladed, Kinetic</characteristic>
       </characteristics>
     </profile>
-    <profile name="Tanegashima Shotgun" typeId="Weapon" typeName="Weapon" hidden="false" id="99b6-51fa-c31c-7f0c">
+    <profile name="Murata Tanegashima Shotgun" typeId="Weapon" typeName="Weapon" hidden="false" id="99b6-51fa-c31c-7f0c">
       <characteristics>
         <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">12&quot;</characteristic>
         <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">3</characteristic>
@@ -1625,6 +1713,36 @@
         <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">1</characteristic>
         <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Scattershot, Point Blank</characteristic>
         <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Shotgun, Kinetic</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Type 100 Flamethrower" typeId="Weapon" typeName="Weapon" hidden="false" id="aa73-00af-b604-3ca7">
+      <characteristics>
+        <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">12&quot;</characteristic>
+        <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">8</characteristic>
+        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">0</characteristic>
+        <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">1</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Close In, Flames</characteristic>
+        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Emitter, Flames</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Bladed Engineering Tools" typeId="Weapon" typeName="Weapon" hidden="false" id="91d2-b663-2d38-9d7b">
+      <characteristics>
+        <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">E</characteristic>
+        <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">8</characteristic>
+        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">6</characteristic>
+        <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">3</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Warding</characteristic>
+        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Melee, Bladed, Kinetic</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="CKF Wakizashi" typeId="Weapon" typeName="Weapon" hidden="false" id="3a3d-8508-af57-c7ee">
+      <characteristics>
+        <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">E</characteristic>
+        <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">2</characteristic>
+        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">2</characteristic>
+        <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">1</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Charge! Dual Wield</characteristic>
+        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Melee, Bladed, Kinetic</characteristic>
       </characteristics>
     </profile>
   </sharedProfiles>
@@ -1676,6 +1794,11 @@
         <modifier type="set-primary" value="c87d-0c37-d91f-b4cd" field="category">
           <conditions>
             <condition type="instanceOf" value="1" field="selections" scope="force" childId="29bb-b3e2-3fbb-9ad5" shared="true"/>
+          </conditions>
+        </modifier>
+        <modifier type="set-primary" value="5300-59e6-6db3-c957" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="b546-2955-e4ad-2f31" shared="true"/>
           </conditions>
         </modifier>
       </modifiers>
@@ -1762,6 +1885,11 @@
             <condition type="instanceOf" value="1" field="selections" scope="force" childId="29bb-b3e2-3fbb-9ad5" shared="true"/>
           </conditions>
         </modifier>
+        <modifier type="set-primary" value="5300-59e6-6db3-c957" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="b546-2955-e4ad-2f31" shared="true"/>
+          </conditions>
+        </modifier>
       </modifiers>
     </entryLink>
     <entryLink import="true" name="IJM Type 94 Halftrack" hidden="false" id="4cf3-f28c-1cce-92ac" type="selectionEntry" targetId="18bd-698f-1710-4110">
@@ -1836,6 +1964,11 @@
         <modifier type="set-primary" value="a74d-0d07-e5d9-0032" field="category">
           <conditions>
             <condition type="instanceOf" value="1" field="selections" scope="force" childId="2250-4111-e2c2-bb10" shared="true"/>
+          </conditions>
+        </modifier>
+        <modifier type="set-primary" value="5300-59e6-6db3-c957" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="b546-2955-e4ad-2f31" shared="true"/>
           </conditions>
         </modifier>
       </modifiers>
@@ -2303,6 +2436,13 @@
         <categoryLink targetId="6dc4-41a4-7144-d10c" id="a58f-b5a3-b7c3-c03b" primary="false" name="Troop"/>
         <categoryLink targetId="f273-43c7-03e5-764e" id="843f-9aba-8879-c009" primary="false" name="EOJ"/>
       </categoryLinks>
+      <modifiers>
+        <modifier type="set-primary" value="5300-59e6-6db3-c957" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="b546-2955-e4ad-2f31" shared="true"/>
+          </conditions>
+        </modifier>
+      </modifiers>
     </entryLink>
     <entryLink import="true" name="IJA Daiyoroi Heavy Warsuit Squad" hidden="false" id="de24-86fa-846c-f710" type="selectionEntry" targetId="1d32-f1d1-5f36-5ded">
       <categoryLinks>
@@ -2333,10 +2473,24 @@
     <entryLink import="true" name="IJM Type 1 Tekkiba Walker Squad" hidden="false" id="b652-b4c4-431c-5df0" type="selectionEntry" targetId="a2d6-d304-0924-1d85">
       <categoryLinks>
         <categoryLink targetId="71cc-1c64-2438-4030" id="01be-2404-22a2-58c7" primary="false" name="Cavalry"/>
-        <categoryLink targetId="de0d-e12c-a964-4e46" id="cb05-36a9-ed4d-b02a" primary="false" name="Vehicle"/>
         <categoryLink targetId="f273-43c7-03e5-764e" id="8472-5973-ccd5-b846" primary="false" name="EOJ"/>
         <categoryLink targetId="7da2-822e-291f-eccc" id="a360-994b-d82f-62db" primary="false" name="Walker"/>
+        <categoryLink targetId="54db-5889-a382-77cb" id="9d98-4017-9c29-61a5" primary="true" name="CORE Recon"/>
+        <categoryLink targetId="2aa2-d811-87ac-0844" id="dad3-8979-0049-cddc" primary="false" name="Scout"/>
+        <categoryLink targetId="c87d-0c37-d91f-b4cd" id="ed1a-25f6-0b4a-709c" primary="false" name="AUX Mechanized"/>
       </categoryLinks>
+      <modifiers>
+        <modifier type="set-primary" value="5300-59e6-6db3-c957" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="b546-2955-e4ad-2f31" shared="true"/>
+          </conditions>
+        </modifier>
+        <modifier type="set-primary" value="c87d-0c37-d91f-b4cd" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="29bb-b3e2-3fbb-9ad5" shared="true"/>
+          </conditions>
+        </modifier>
+      </modifiers>
     </entryLink>
     <entryLink import="true" name="IJA Combat Engineers" hidden="false" id="8e22-1057-26e4-6f04" type="selectionEntry" targetId="01a1-4e64-8672-2260">
       <categoryLinks>
@@ -2390,6 +2544,11 @@
     <entryLink import="true" name="Ebisu Special Boarding Unit “Tokkeitai”" hidden="false" id="6b38-fa39-80c1-61ba" type="selectionEntry" targetId="daf1-2c6e-69f5-1302">
       <categoryLinks>
         <categoryLink name="Army Specialization" hidden="false" id="5b90-aec8-0b6a-a821" targetId="b200-6914-09f3-4db0" primary="true"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink import="true" name="Imperial Command	Detachment Abilities" hidden="false" id="bfbd-5619-e3a9-b288" type="selectionEntry" targetId="38c1-3bbf-ed7a-6c98">
+      <categoryLinks>
+        <categoryLink targetId="1c45-7994-0d13-1fdd" id="7588-358e-4f2a-091f" primary="true" name="Urinke Detachment Configuration"/>
       </categoryLinks>
     </entryLink>
   </entryLinks>
@@ -3204,12 +3363,12 @@
           <infoLinks>
             <infoLink name="Siege Carriage Actions" id="7d7e-7f99-6570-9c34" hidden="false" targetId="8aaf-072f-5000-d2b9" type="profile"/>
             <infoLink name="Cumbersome" id="1672-6118-31f2-9f7c" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
-            <infoLink name="Deployed Weapon" id="3c34-782f-cb46-dd9f" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="31ac-1b14-d846-f6de" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
                 <modifier type="append" value="6" field="name"/>
               </modifiers>
             </infoLink>
+            <infoLink name="Gun Shield" id="89ae-22a0-2ba0-28c4" hidden="false" type="rule" targetId="0d14-3728-df78-5f74"/>
           </infoLinks>
           <costs>
             <cost name="Munitions" typeId="Points" value="12"/>
@@ -3358,12 +3517,12 @@
           <infoLinks>
             <infoLink name="Siege Carriage Actions" id="25a9-a532-4a6e-91c2" hidden="false" targetId="8aaf-072f-5000-d2b9" type="profile"/>
             <infoLink name="Cumbersome" id="eae9-7504-6a8d-99fb" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
-            <infoLink name="Deployed Weapon" id="24ae-4329-967b-47f0" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="3bb2-216c-049e-a30d" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
                 <modifier type="append" value="12" field="name"/>
               </modifiers>
             </infoLink>
+            <infoLink name="Gun Shield" id="8921-3cfd-ad97-b81f" hidden="false" type="rule" targetId="0d14-3728-df78-5f74"/>
           </infoLinks>
           <costs>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -3514,13 +3673,12 @@
           <infoLinks>
             <infoLink name="Siege Carriage Actions" id="f172-4c35-3d41-f169" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
             <infoLink name="Cumbersome" id="28cf-8b2b-ddfe-5b9a" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
-            <infoLink name="Deployed Weapon" id="6588-6a8e-d990-1278" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="1338-ec1b-7041-0eb7" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
                 <modifier type="append" value="12" field="name"/>
               </modifiers>
             </infoLink>
-            <infoLink name="Front Facing" id="d866-0c71-5918-3a80" hidden="false" targetId="a57a-9c2f-704e-9847" type="rule"/>
+            <infoLink name="Gun Shield" id="feab-cea0-02fd-ded0" hidden="false" type="rule" targetId="0d14-3728-df78-5f74"/>
           </infoLinks>
           <profiles>
             <profile name="25 Pdr. Field Artillery Battery" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="dea1-b3be-d24a-55cb">
@@ -3596,13 +3754,12 @@
           <infoLinks>
             <infoLink name="Siege Carriage Actions" id="0531-e0a7-e33c-882b" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
             <infoLink name="Cumbersome" id="1704-2579-5347-0d1b" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
-            <infoLink name="Deployed Weapon" id="c90e-25df-4f11-18cf" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="51f1-fe50-5758-6d74" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
                 <modifier type="append" value="6" field="name"/>
               </modifiers>
             </infoLink>
-            <infoLink name="Front Facing" id="e82d-d244-fd7e-748c" hidden="false" targetId="a57a-9c2f-704e-9847" type="rule"/>
+            <infoLink name="Gun Shield" id="0077-11e1-90fd-c858" hidden="false" type="rule" targetId="0d14-3728-df78-5f74"/>
           </infoLinks>
           <profiles>
             <profile name="25 Pdr. Field Artillery Carriage" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="fea0-158a-eb5f-eb7f">
@@ -3660,13 +3817,11 @@
           <infoLinks>
             <infoLink name="Siege Carriage Actions" id="e47c-a81e-0bdf-4f07" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
             <infoLink name="Cumbersome" id="084f-4dd2-6f41-5096" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
-            <infoLink name="Deployed Weapon" id="8b37-746f-5678-a96e" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="080c-36aa-3b7a-6aea" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
                 <modifier type="append" value="12" field="name"/>
               </modifiers>
             </infoLink>
-            <infoLink name="Front Facing" id="a964-df40-0eca-d733" hidden="false" targetId="a57a-9c2f-704e-9847" type="rule"/>
           </infoLinks>
           <profiles>
             <profile name="Land Mattress Battery" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="073c-f597-d93b-876a">
@@ -3742,13 +3897,11 @@
           <infoLinks>
             <infoLink name="Siege Carriage Actions" id="9188-cf7d-edf1-596c" hidden="false" type="profile" targetId="8aaf-072f-5000-d2b9"/>
             <infoLink name="Cumbersome" id="44f3-84e2-fd98-4b3c" hidden="false" type="rule" targetId="4c9f-32f0-9723-17cb"/>
-            <infoLink name="Deployed Weapon" id="836b-73ea-0f15-e4a7" hidden="false" targetId="49c6-4812-80b8-83cf" type="rule"/>
             <infoLink name="Dial In" id="fd49-1e42-5bbb-3c65" hidden="false" type="rule" targetId="1cc7-7e82-f9f9-df65">
               <modifiers>
                 <modifier type="append" value="6" field="name"/>
               </modifiers>
             </infoLink>
-            <infoLink name="Front Facing" id="897a-4234-bf59-82ca" hidden="false" targetId="a57a-9c2f-704e-9847" type="rule"/>
           </infoLinks>
           <profiles>
             <profile name="Land Mattress Carriage" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="70bb-d212-19a3-fa7d">
@@ -4955,17 +5108,22 @@
                     <constraint type="max" value="9" field="selections" scope="parent" shared="true" id="f876-46b6-4728-550e" includeChildSelections="false"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Weapon Options" id="bbe6-360f-4be4-e6ee" hidden="false">
+                    <selectionEntryGroup name="Weapon Options" id="2d3c-810d-45f5-99e4" hidden="false">
                       <entryLinks>
-                        <entryLink import="true" name="Howa Type 3 Assault Rifle" hidden="false" id="92ce-c870-86ce-f83e" type="selectionEntry" targetId="734a-15f3-9572-ed96">
+                        <entryLink import="true" name="Howa Type 3 Assault Rifle" hidden="false" id="085b-299f-7bf4-9355" type="selectionEntry" targetId="734a-15f3-9572-ed96">
                           <constraints>
-                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="d685-fb87-746d-65d8" includeChildSelections="false"/>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="0372-a5cf-e6b2-46ac" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="CKF Naginata" hidden="false" id="9420-72c2-f62e-52a2" type="selectionEntry" targetId="e384-2b6b-c6a8-8ab1">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="74c5-9e79-0749-586b" includeChildSelections="false"/>
                           </constraints>
                         </entryLink>
                       </entryLinks>
                       <constraints>
-                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="5e09-69e2-eb4f-8a81-min" includeChildSelections="false"/>
-                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="5e09-69e2-eb4f-8a81-max" includeChildSelections="false"/>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="b2cf-e52c-2436-2583" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="1f80-baae-b16a-b3a2" includeChildSelections="false"/>
                       </constraints>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
@@ -4976,6 +5134,20 @@
                       </conditions>
                     </modifier>
                   </modifiers>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="16"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <entryLinks>
+                    <entryLink import="true" name="CKF Wakizashi" hidden="false" id="c890-dc71-4728-6350" type="selectionEntry" targetId="7454-3384-1ec1-5599">
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="d36f-25a2-8b0d-d753-min" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="d36f-25a2-8b0d-d753-max" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                  </entryLinks>
                 </selectionEntry>
                 <selectionEntry type="model" import="true" name="Teishin Gunsō" hidden="false" id="7aef-2b97-f03e-d96f">
                   <constraints>
@@ -5002,6 +5174,77 @@
                       </constraints>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
+                  <profiles>
+                    <profile name="Teishin Gunsō" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="24ab-9eeb-1a93-2d94">
+                      <characteristics>
+                        <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">6&quot;</characteristic>
+                        <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">8</characteristic>
+                        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">5</characteristic>
+                        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">3</characteristic>
+                      </characteristics>
+                    </profile>
+                  </profiles>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="16"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <entryLinks>
+                    <entryLink import="true" name="CKF Wakizashi" hidden="false" id="1116-34ba-1d8a-149a" type="selectionEntry" targetId="7454-3384-1ec1-5599">
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="0c7b-276c-f7a0-1960-min" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="0c7b-276c-f7a0-1960-max" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                  </entryLinks>
+                </selectionEntry>
+                <selectionEntry type="model" import="true" name="Teishin Hōshu" hidden="false" id="a5dc-19cc-7a7a-6c01">
+                  <constraints>
+                    <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="aa89-22eb-557c-6691" includeChildSelections="false"/>
+                    <constraint type="max" value="9" field="selections" scope="parent" shared="true" id="ac0f-583a-410c-762c" includeChildSelections="false"/>
+                  </constraints>
+                  <selectionEntryGroups>
+                    <selectionEntryGroup name="Weapon Options" id="2d35-c4ca-a76f-17d8" hidden="false">
+                      <entryLinks>
+                        <entryLink import="true" name="Howa Type 3 Assault Rifle" hidden="false" id="18a6-4ada-1d02-be38" type="selectionEntry" targetId="734a-15f3-9572-ed96">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="d830-6dcd-4110-b9c6" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="CKF Naginata" hidden="false" id="83ba-eb2d-4248-40cc" type="selectionEntry" targetId="e384-2b6b-c6a8-8ab1">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a67f-924c-ad0f-3880" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                      </entryLinks>
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="adf2-265e-c0f2-e30a" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="af9e-ab37-db51-9f04" includeChildSelections="false"/>
+                      </constraints>
+                    </selectionEntryGroup>
+                  </selectionEntryGroups>
+                  <modifiers>
+                    <modifier type="decrement" value="1" field="aa89-22eb-557c-6691">
+                      <conditions>
+                        <condition type="atLeast" value="1" field="selections" scope="self" childId="4f50-ceb9-f07a-86c0" shared="true"/>
+                      </conditions>
+                    </modifier>
+                  </modifiers>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="16"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <entryLinks>
+                    <entryLink import="true" name="CKF Wakizashi" hidden="false" id="a64e-0eb7-a457-4d11" type="selectionEntry" targetId="7454-3384-1ec1-5599">
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="d6c9-63e4-c9cb-9676-min" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="d6c9-63e4-c9cb-9676-max" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                  </entryLinks>
                 </selectionEntry>
               </selectionEntries>
               <constraints>
@@ -5034,6 +5277,7 @@
                 <entryLink import="true" name="Sashimono" hidden="false" id="0255-7220-2585-55a6" type="selectionEntry" targetId="9d7b-d6d5-a3b2-53de"/>
                 <entryLink import="true" name="Poison Gas Grenade" hidden="false" id="c26a-875e-7ba3-598f" type="selectionEntry" targetId="9c1d-4baf-c3a9-0583"/>
                 <entryLink import="true" name="Senninbari" hidden="false" id="e96e-6381-8450-25fd" type="selectionEntry" targetId="93a9-1025-0d91-9941"/>
+                <entryLink import="true" name="Jump Packs" hidden="false" id="57b1-d643-853e-f5ea" type="selectionEntry" targetId="f632-e702-4d46-59da"/>
               </entryLinks>
             </entryLink>
           </entryLinks>
@@ -5150,8 +5394,8 @@
           <profiles>
             <profile name="IJM Type 1 Tekkiba Walker Squad" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="e56d-0a5e-37d0-56d5">
               <characteristics>
-                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac"/>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">IJM, (CORE) Recon, (AUX) Mechanized, Cavalry, Walker, Scout</characteristic>
+                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Tekkiba Walker Leader, 2-4x Tekkiba Walker</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">IJM, (CORE) Recon, (AUX) Mechanized, (CORE) Retainer, Cavalry, Walker, Scout</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">50mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">3-5</characteristic>
               </characteristics>
@@ -5160,63 +5404,90 @@
           <selectionEntryGroups>
             <selectionEntryGroup name="Squad Member" id="b83e-e25d-d56a-f6d8" hidden="false">
               <selectionEntries>
-                <selectionEntry type="upgrade" import="true" name="Tekkiba Walker Leader" hidden="false" id="bf8c-4ae5-7f95-cfbb">
+                <selectionEntry type="model" import="true" name="Tekkiba Walker Leader" hidden="false" id="bf8c-4ae5-7f95-cfbb">
                   <constraints>
                     <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="a204-8fbb-a36b-d56b-min" includeChildSelections="false"/>
                     <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a204-8fbb-a36b-d56b-max" includeChildSelections="false"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Weapon Hardpoint" id="9c61-4995-f30a-dcc1" hidden="false" defaultSelectionEntryId="39dc-9be0-1194-f476">
+                    <selectionEntryGroup name="Held Weapons" id="b837-18d9-0390-76e7" hidden="false">
                       <entryLinks>
-                        <entryLink import="true" name="Type 95 “Tetsumure” Heavy Machine Gun" hidden="false" id="b649-741f-e267-6985" type="selectionEntry" targetId="7145-8646-a953-7b3d">
+                        <entryLink import="true" name="Shin-Gunto" hidden="false" id="f406-6562-2d69-21d6" type="selectionEntry" targetId="5c07-dfbc-2346-645e">
                           <constraints>
-                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="677c-3fe4-cb47-3368" includeChildSelections="false"/>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="f4c8-686d-de4d-ae14" includeChildSelections="false"/>
                           </constraints>
                         </entryLink>
-                        <entryLink import="true" name="Type 98 “Rekka” Energy Machine Gun" hidden="false" id="fad6-14d4-eeb4-8ec3" type="selectionEntry" targetId="0067-5ab2-1dd9-0020">
+                        <entryLink import="true" name="CKF Naginata" hidden="false" id="d323-44b8-946b-c9a8" type="selectionEntry" targetId="e384-2b6b-c6a8-8ab1">
                           <constraints>
-                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a0c4-2932-0e74-d1af" includeChildSelections="false"/>
-                          </constraints>
-                        </entryLink>
-                        <entryLink import="true" name="Type 92 “Hyōshigi” Machine Gun" hidden="false" id="7fbe-1174-d1b3-ba3b" type="selectionEntry" targetId="8914-6078-e164-3a2c">
-                          <constraints>
-                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="cdeb-8b3d-8c5b-d1a9" includeChildSelections="false"/>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a548-a9a3-4726-d556" includeChildSelections="false"/>
                           </constraints>
                         </entryLink>
                       </entryLinks>
                       <constraints>
-                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="3e50-268d-974c-5e2b-min" includeChildSelections="false"/>
-                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="3e50-268d-974c-5e2b-max" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="2798-3dc1-9c0a-5b02" includeChildSelections="false"/>
                       </constraints>
                     </selectionEntryGroup>
-                    <selectionEntryGroup name="Weapons" id="239a-420f-a273-1de9" hidden="false">
+                    <selectionEntryGroup name="Weapon Hardpoint" id="2c2a-480a-a552-b218" hidden="false" defaultSelectionEntryId="39dc-9be0-1194-f476">
                       <entryLinks>
-                        <entryLink import="true" name="CKF Naginata" hidden="false" id="5d65-1bfc-df6a-c2ee" type="selectionEntry" targetId="e384-2b6b-c6a8-8ab1">
+                        <entryLink import="true" name="Type 95 “Tetsumure” Heavy Machine Gun" hidden="false" id="1ba7-b6a6-76de-bb7a" type="selectionEntry" targetId="7145-8646-a953-7b3d">
                           <constraints>
-                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="fc6e-e7a6-22c0-e678" includeChildSelections="false"/>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="cb09-f4ff-9149-c401" includeChildSelections="false"/>
                           </constraints>
                         </entryLink>
-                        <entryLink import="true" name="Shin-Gunto" hidden="false" id="5b4a-898b-5ee3-afca" type="selectionEntry" targetId="5c07-dfbc-2346-645e"/>
+                        <entryLink import="true" name="Type 98 “Rekka” Energy Machine Gun" hidden="false" id="47ed-cac5-0bfc-6bae" type="selectionEntry" targetId="0067-5ab2-1dd9-0020">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="0a98-5234-8216-68fd" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="Type 92 “Hyōshigi” Machine Gun" hidden="false" id="c05b-c899-c18f-8d0b" type="selectionEntry" targetId="8914-6078-e164-3a2c">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="bb2a-95fd-1778-2c72" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
                       </entryLinks>
                       <constraints>
-                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="31f7-fb37-a1ec-9141-min" includeChildSelections="false"/>
-                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="31f7-fb37-a1ec-9141-max" includeChildSelections="false"/>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="55b8-05d3-57f6-00d7" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="1a3f-8b53-27d0-6e5d" includeChildSelections="false"/>
                       </constraints>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="48"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <profiles>
+                    <profile name="Tekkiba Walker Leader" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="795c-2405-2bf4-554a">
+                      <characteristics>
+                        <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">12&quot;</characteristic>
+                        <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">8</characteristic>
+                        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">6</characteristic>
+                        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">5</characteristic>
+                      </characteristics>
+                    </profile>
+                  </profiles>
                 </selectionEntry>
-                <selectionEntry type="upgrade" import="true" name="Tekkiba Walker" hidden="false" id="4425-421a-ae22-85df">
+                <selectionEntry type="model" import="true" name="Tekkiba Walker" hidden="false" id="4425-421a-ae22-85df">
                   <constraints>
                     <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="6418-e94e-ee32-9b1b" includeChildSelections="false"/>
                     <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="2e8e-2a1e-cc3b-4b4b" includeChildSelections="false"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Weapons" id="73a1-3589-ec66-e577" hidden="false">
+                    <selectionEntryGroup name="Held Weapons" id="73a1-3589-ec66-e577" hidden="false">
                       <entryLinks>
-                        <entryLink import="true" name="Shin-Gunto" hidden="false" id="e09c-bd05-2f4e-60f0" type="selectionEntry" targetId="5c07-dfbc-2346-645e"/>
+                        <entryLink import="true" name="Shin-Gunto" hidden="false" id="e09c-bd05-2f4e-60f0" type="selectionEntry" targetId="5c07-dfbc-2346-645e">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="fb51-a264-8f37-94d8" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="CKF Naginata" hidden="false" id="494c-1574-47ec-fe03" type="selectionEntry" targetId="e384-2b6b-c6a8-8ab1">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="7e85-a927-c3ce-c7d5" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
                       </entryLinks>
                       <constraints>
-                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="34d8-4b5c-b369-0294-min" includeChildSelections="false"/>
                         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="34d8-4b5c-b369-0294-max" includeChildSelections="false"/>
                       </constraints>
                     </selectionEntryGroup>
@@ -5244,6 +5515,22 @@
                       </constraints>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
+                  <profiles>
+                    <profile name="Tekkiba Walker" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="0410-9747-323f-a4ac">
+                      <characteristics>
+                        <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">12&quot;</characteristic>
+                        <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">8</characteristic>
+                        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">6</characteristic>
+                        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">5</characteristic>
+                      </characteristics>
+                    </profile>
+                  </profiles>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="48"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
                 </selectionEntry>
               </selectionEntries>
               <constraints>
@@ -5270,6 +5557,19 @@
               </conditions>
             </modifier>
           </modifiers>
+          <infoLinks>
+            <infoLink name="Cavalry Actions" id="d059-52d5-2b29-3cf2" hidden="false" type="profile" targetId="95c6-33a2-c463-50c9"/>
+            <infoLink name="All-Terrain-Vehicle" id="1dd0-6abd-98bb-0631" hidden="false" type="rule" targetId="38b4-ccd9-b38d-a70c"/>
+            <infoLink name="Prototype" id="15f4-b618-0499-bfba" hidden="false" type="rule" targetId="b4c0-7c13-2254-8ad1"/>
+          </infoLinks>
+          <rules>
+            <rule name="Yabusame" id="3107-09d6-689c-0ccd" hidden="false">
+              <description>If this Unit has performed both a Move and Dash Action this Round, it may perform a Free Aim Action.</description>
+            </rule>
+          </rules>
+          <entryLinks>
+            <entryLink import="true" name="Cavalry Upgrades" hidden="false" id="e0c5-7b3b-d6ac-e650" type="selectionEntryGroup" targetId="09bd-0e27-0bcc-e66a"/>
+          </entryLinks>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>
@@ -5288,7 +5588,7 @@
           </profiles>
           <infoLinks>
             <infoLink name="Engineer Troop Actions" id="9936-c9f6-db99-f0b0" hidden="false" targetId="335b-34df-c974-9c3b" type="profile"/>
-            <infoLink name="Forward Positions" id="091c-1f67-7cf2-edf7" hidden="false" type="rule" targetId="239f-191a-232-4894"/>
+            <infoLink name="Rapid Deployment" id="091c-1f67-7cf2-edf7" hidden="false" type="rule" targetId="9776-f4fe-ef62-3956"/>
             <infoLink name="Battlefield Preparation" id="dc0e-64e4-991d-fda8" hidden="false" type="rule" targetId="ea06-55d8-62e2-4f31"/>
             <infoLink name="Elite Infantry" id="5cd0-a242-ffa5-f928" hidden="false" type="rule" targetId="12fb-381c-5514-6d51"/>
             <infoLink name="Logistics" id="3cc4-5358-a960-d8ed" hidden="false" type="rule" targetId="c1ce-d022-923f-3147"/>
@@ -5776,6 +6076,7 @@
           </profiles>
           <infoLinks>
             <infoLink name="Siege Carriage Actions" id="b5cd-480d-dde4-8986" hidden="false" targetId="8aaf-072f-5000-d2b9" type="profile"/>
+            <infoLink name="Gun Shield" id="06a7-417a-6906-bdeb" hidden="false" type="rule" targetId="0d14-3728-df78-5f74"/>
           </infoLinks>
           <selectionEntryGroups>
             <selectionEntryGroup name="Main Gun" id="06a0-6295-7c17-dc38" hidden="false" defaultSelectionEntryId="7165-10d9-900d-61b0">
@@ -5846,7 +6147,6 @@
           </profiles>
           <infoLinks>
             <infoLink name="Carriage Actions" id="054c-a49d-e7e5-3662" hidden="false" targetId="1761-68e7-b0e6-e086" type="profile"/>
-            <infoLink name="Deployed Weapon" id="f2b4-a686-3e0e-d8d1" hidden="false" type="rule" targetId="49c6-4812-80b8-83cf"/>
           </infoLinks>
           <costs>
             <cost name="Munitions" typeId="Points" value="12"/>
@@ -5895,7 +6195,6 @@
           </profiles>
           <infoLinks>
             <infoLink name="Carriage Actions" id="528a-cd27-c0c1-46bc" hidden="false" targetId="1761-68e7-b0e6-e086" type="profile"/>
-            <infoLink name="Deployed Weapon" id="90ca-c1e5-4140-4418" hidden="false" type="rule" targetId="49c6-4812-80b8-83cf"/>
           </infoLinks>
           <costs>
             <cost name="Munitions" typeId="Points" value="0"/>
@@ -5970,7 +6269,7 @@
           </profiles>
           <infoLinks>
             <infoLink name="Carriage Actions" id="e115-01c2-6ac3-edab" hidden="false" targetId="1761-68e7-b0e6-e086" type="profile"/>
-            <infoLink name="Deployed Weapon" id="9a38-d6be-0f6f-913a" hidden="false" type="rule" targetId="49c6-4812-80b8-83cf"/>
+            <infoLink name="Gun Shield" id="a55b-bbc9-d8c6-c151" hidden="false" type="rule" targetId="0d14-3728-df78-5f74"/>
           </infoLinks>
           <costs>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -6054,6 +6353,7 @@
             </infoLink>
             <infoLink name="Carriage Actions" id="4981-9e47-838b-ae9d" hidden="false" type="profile" targetId="1761-68e7-b0e6-e086"/>
             <infoLink name="Heavy Carriage" id="3987-f343-cf47-f88e" hidden="false" type="rule" targetId="4d43-378e-5e18-f124"/>
+            <infoLink name="Gun Shield" id="057f-d63d-1ba9-dc09" hidden="false" type="rule" targetId="0d14-3728-df78-5f74"/>
           </infoLinks>
           <selectionEntries>
             <selectionEntry type="upgrade" import="true" name="Main Gun" hidden="false" id="91b3-3681-143e-3c7c">
@@ -6111,19 +6411,29 @@
         <selectionEntry type="unit" import="true" name="IJA Sōkō Sagyō Ki Engineering Vehicle" hidden="false" id="5fab-daf2-2eb4-4e96">
           <infoLinks>
             <infoLink name="Prototype" id="6edd-56fb-f5ef-18b8" hidden="false" type="rule" targetId="b4c0-7c13-2254-8ad1"/>
+            <infoLink name="Catastrophic Detonation" id="8686-3482-b9a3-acc8" hidden="false" type="rule" targetId="ed65-6e21-b743-aab2"/>
+            <infoLink name="Engineer Vehicle Actions" id="7077-9f71-db70-f04c" hidden="false" type="profile" targetId="ba32-3e2e-765c-654b"/>
           </infoLinks>
           <profiles>
             <profile name="IJA Sōkō Sagyō Ki Engineering Vehicle" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="c503-1ffb-167c-4dcf">
               <characteristics>
-                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac"/>
+                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x IJA Sōkō Sagyō Ki Engineering Vehicle</characteristic>
                 <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">IJA, (CORE) Support, (AUX) Mechanized, (AUX) Armor, Vehicle, Tracked, Engineer</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
               </characteristics>
             </profile>
+            <profile name="IJA Sōkō Sagyō Ki Engineering Vehicle" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="984a-bf00-c8cc-688e">
+              <characteristics>
+                <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">8&quot;</characteristic>
+                <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">3</characteristic>
+                <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">13</characteristic>
+                <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">14</characteristic>
+              </characteristics>
+            </profile>
           </profiles>
           <costs>
-            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Munitions" typeId="Points" value="108"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
@@ -6140,20 +6450,120 @@
               </conditions>
             </modifier>
           </modifiers>
+          <selectionEntries>
+            <selectionEntry type="upgrade" import="true" name="Hull Weapon Mount" hidden="false" id="3e42-f325-649b-05d8">
+              <selectionEntryGroups>
+                <selectionEntryGroup name="Weapon Options" id="64e3-8429-b61f-89fd" hidden="false" collective="false" import="true" defaultSelectionEntryId="bf9c-9657-f978-21fa">
+                  <constraints>
+                    <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="6922-c284-10a3-2543" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+                    <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="1206-b10e-d1c1-8ef9" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+                  </constraints>
+                  <entryLinks>
+                    <entryLink import="true" name="Type 92 “Hyōshigi” Machine Gun" hidden="false" id="bf9c-9657-f978-21fa" collective="false" targetId="8914-6078-e164-3a2c" type="selectionEntry">
+                      <constraints>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="7a29-bc9f-7453-7e5e" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                    <entryLink import="true" name="Type 95 “Tetsumure” Heavy Machine Gun" hidden="false" id="344a-dedd-61d1-a8be" collective="false" targetId="7145-8646-a953-7b3d" type="selectionEntry">
+                      <constraints>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="ca67-9643-c06a-cebd" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                    <entryLink import="true" name="Type 98 “Rekka” Energy Machine Gun" hidden="false" id="82ba-daaf-0747-5eec" collective="false" targetId="0067-5ab2-1dd9-0020" type="selectionEntry">
+                      <constraints>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="6057-2a25-a686-38ab" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                    <entryLink import="true" name="Type 91 Energy Cannon" hidden="false" id="6bc8-9fd7-7600-c14c" type="selectionEntry" targetId="64bb-13cd-aeb2-566e">
+                      <constraints>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="08a3-ef9f-ce9b-dfc8" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                    <entryLink import="true" name="Automatic Grenade Launcher" hidden="false" id="d825-e9f4-6e55-06d0" type="selectionEntry" targetId="1238-af44-11b7-7dc">
+                      <constraints>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="983d-3a64-8049-a56c"/>
+                      </constraints>
+                    </entryLink>
+                    <entryLink import="true" name="Type 100 Flamethrower" hidden="false" id="0ec3-3241-1c10-8859" type="selectionEntry" targetId="ef32-f8c2-8854-765b">
+                      <constraints>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="04bd-cd0e-1900-f2f3" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                  </entryLinks>
+                </selectionEntryGroup>
+              </selectionEntryGroups>
+              <constraints>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="c6f3-f8b5-8b1b-64b4" includeChildSelections="false"/>
+                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="4c5d-9211-489f-c497" includeChildSelections="false"/>
+              </constraints>
+            </selectionEntry>
+            <selectionEntry type="upgrade" import="true" name="Flamethrower Sponsons" hidden="false" id="46f9-7b41-d3d5-95b5">
+              <entryLinks>
+                <entryLink import="true" name="Type 100 Flamethrower" hidden="false" id="85f3-6476-65b5-1053" type="selectionEntry" targetId="ef32-f8c2-8854-765b">
+                  <constraints>
+                    <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="fca0-fb4f-f45c-4c3b-min" includeChildSelections="false"/>
+                    <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="fca0-fb4f-f45c-4c3b-max" includeChildSelections="false"/>
+                  </constraints>
+                </entryLink>
+              </entryLinks>
+              <constraints>
+                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="726a-9530-d2b2-e587" includeChildSelections="false"/>
+              </constraints>
+            </selectionEntry>
+            <selectionEntry type="upgrade" import="true" name="Front Mounted Flamethrower" hidden="false" id="1e92-4295-4390-a893">
+              <entryLinks>
+                <entryLink import="true" name="Type 100 Flamethrower" hidden="false" id="9087-c6df-5e2b-04ac" type="selectionEntry" targetId="ef32-f8c2-8854-765b">
+                  <constraints>
+                    <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="c5d2-3c15-1fc0-18fb-min" includeChildSelections="false"/>
+                    <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c5d2-3c15-1fc0-18fb-max" includeChildSelections="false"/>
+                  </constraints>
+                </entryLink>
+              </entryLinks>
+              <constraints>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="d2e1-5cea-5f2f-756a-min"/>
+                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="d2e1-5cea-5f2f-756a-max"/>
+              </constraints>
+            </selectionEntry>
+            <selectionEntry type="upgrade" import="true" name="Rear Mounted Flamethrower" hidden="false" id="2a52-0ec0-1c7f-e286">
+              <entryLinks>
+                <entryLink import="true" name="Type 100 Flamethrower" hidden="false" id="c19c-eb90-3047-4d44" type="selectionEntry" targetId="ef32-f8c2-8854-765b">
+                  <constraints>
+                    <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="62dd-b527-dda5-7f21-min" includeChildSelections="false"/>
+                    <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="62dd-b527-dda5-7f21-max" includeChildSelections="false"/>
+                  </constraints>
+                </entryLink>
+              </entryLinks>
+              <constraints>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="0e0a-d648-a74e-56ad-min"/>
+                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="0e0a-d648-a74e-56ad-max"/>
+              </constraints>
+            </selectionEntry>
+          </selectionEntries>
+          <entryLinks>
+            <entryLink import="true" name="Bladed Engineering Tools" hidden="false" id="691a-ba70-9756-eeaa" type="selectionEntry" targetId="8cb7-9684-b521-1fa6">
+              <constraints>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="4c78-c79e-3f21-97cd-min" includeChildSelections="false"/>
+                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="4c78-c79e-3f21-97cd-max" includeChildSelections="false"/>
+              </constraints>
+            </entryLink>
+          </entryLinks>
         </selectionEntry>
         <selectionEntry type="unit" import="true" name="IJA Combat Engineers" hidden="false" id="01a1-4e64-8672-2260">
           <infoLinks>
             <infoLink name="Prototype" id="5e16-6553-3c51-ebb4" hidden="false" type="rule" targetId="b4c0-7c13-2254-8ad1"/>
+            <infoLink name="Rapid Deployment" id="f807-6a18-684f-dc23" hidden="false" type="rule" targetId="9776-f4fe-ef62-3956"/>
+            <infoLink name="Battlefield Preparation" id="7d20-020c-55c4-4f44" hidden="false" type="rule" targetId="ea06-55d8-62e2-4f31"/>
+            <infoLink name="Engineer Troop Actions" id="501f-7ff1-04f7-5ca4" hidden="false" type="profile" targetId="335b-34df-c974-9c3b"/>
           </infoLinks>
           <rules>
             <rule name="Networked Trenches" id="94cf-7d97-d3ee-a570" hidden="false">
-              <description>If this Unit moves less than 5&quot; after having taken the Dig In Reaction or Action, it does not lose the level of cover gained from those Actions.</description>
+              <description>If this Unit moves no more than 4&quot; in a movement Action after having taken the Dig In Reaction or Action, it does not lose the level of Cover gained from those Actions.</description>
             </rule>
           </rules>
           <profiles>
             <profile name="IJA Combat Engineers" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="0969-320a-0ac7-9bd6">
               <characteristics>
-                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac"/>
+                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Engineer Gunsō, 7-9x Engineer Hohei, 0-2x Engineer Hōshu</characteristic>
                 <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">IJA, (CORE) Support, (AUX) Infantry, Troop, Engineer</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">25mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">10</characteristic>
@@ -6161,7 +6571,7 @@
             </profile>
           </profiles>
           <costs>
-            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Munitions" typeId="Points" value="25"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
@@ -6176,18 +6586,24 @@
             </entryLink>
           </entryLinks>
           <selectionEntryGroups>
-            <selectionEntryGroup name="Squad Members" id="20d9-ea3b-c779-e9da" hidden="false">
+            <selectionEntryGroup name="Squad Members" id="20d9-ea3b-c779-e9da" hidden="false" defaultSelectionEntryId="ce2c-e8c9-9d30-a29b">
               <selectionEntries>
                 <selectionEntry type="upgrade" import="true" name="Engineer Hohei" hidden="false" id="ce2c-e8c9-9d30-a29b">
                   <constraints>
                     <constraint type="max" value="9" field="selections" scope="parent" shared="true" id="f90f-58ba-3b36-6c73" includeChildSelections="false"/>
-                    <constraint type="min" value="9" field="selections" scope="parent" shared="true" id="ef45-9e82-35d1-93c6" includeChildSelections="false"/>
+                    <constraint type="min" value="7" field="selections" scope="parent" shared="true" id="ef45-9e82-35d1-93c6" includeChildSelections="false"/>
                   </constraints>
                   <entryLinks>
-                    <entryLink import="true" name="Tanegashima Shotgun" hidden="false" id="98f5-f4b6-993b-f09b" type="selectionEntry" targetId="d11c-e9ff-967c-d4b8">
+                    <entryLink import="true" name="Murata Tanegashima Shotgun" hidden="false" id="98f5-f4b6-993b-f09b" type="selectionEntry" targetId="d11c-e9ff-967c-d4b8">
                       <constraints>
                         <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="64c0-86d2-1579-9fed-min" includeChildSelections="false"/>
                         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="64c0-86d2-1579-9fed-max" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                    <entryLink import="true" name="Entrenching Tool" hidden="false" id="240d-e3bd-14aa-12d3" type="selectionEntry" targetId="109e-cea5-0e25-727b">
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="5f27-baf0-4d98-ed43-min" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="5f27-baf0-4d98-ed43-max" includeChildSelections="false"/>
                       </constraints>
                     </entryLink>
                   </entryLinks>
@@ -6198,6 +6614,22 @@
                       </conditions>
                     </modifier>
                   </modifiers>
+                  <profiles>
+                    <profile name="Engineer Hohei" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="a252-5767-6e4b-8e9a">
+                      <characteristics>
+                        <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">6&quot;</characteristic>
+                        <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">6</characteristic>
+                        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">4</characteristic>
+                        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">3</characteristic>
+                      </characteristics>
+                    </profile>
+                  </profiles>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="10"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
                 </selectionEntry>
                 <selectionEntry type="upgrade" import="true" name="Engineer Gunsō" hidden="false" id="2e1a-d00a-48f9-ab73">
                   <constraints>
@@ -6205,13 +6637,86 @@
                     <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="965a-dcfb-75d6-8e00-max" includeChildSelections="false"/>
                   </constraints>
                   <entryLinks>
-                    <entryLink import="true" name="Tanegashima Shotgun" hidden="false" id="21e3-2b35-3fb1-d420" type="selectionEntry" targetId="d11c-e9ff-967c-d4b8">
+                    <entryLink import="true" name="Murata Tanegashima Shotgun" hidden="false" id="21e3-2b35-3fb1-d420" type="selectionEntry" targetId="d11c-e9ff-967c-d4b8">
                       <constraints>
                         <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="5f45-5cab-5e4b-7693-min" includeChildSelections="false"/>
                         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="5f45-5cab-5e4b-7693-max" includeChildSelections="false"/>
                       </constraints>
                     </entryLink>
+                    <entryLink import="true" name="Shin-Gunto" hidden="false" id="669b-2581-0ea8-f5b0" collective="false" targetId="5c07-dfbc-2346-645e" type="selectionEntry">
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="837c-92b1-e2c8-3f3e" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="12a6-1daf-2fa5-e9fb" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                    <entryLink import="true" name="Entrenching Tool" hidden="false" id="62aa-9088-cbdf-39f7" type="selectionEntry" targetId="109e-cea5-0e25-727b">
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="82a9-7b12-6435-ac73-min" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="82a9-7b12-6435-ac73-max" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
                   </entryLinks>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="10"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <selectionEntryGroups>
+                    <selectionEntryGroup name="Sidearm" id="6b96-4b7d-3ec9-c8fb" hidden="false" defaultSelectionEntryId="8240-398e-e1e3-b3ee">
+                      <entryLinks>
+                        <entryLink import="true" name="Nambu Type 14 Energy Pistol" hidden="false" id="8240-398e-e1e3-b3ee" collective="false" targetId="47a5-a82a-1d4f-e9b6" type="selectionEntry">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="4047-077e-ba0f-5cf3" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="Koishikawa Type 3 Plasma Pistol" hidden="false" id="51b2-01da-861d-a6e3" type="selectionEntry" targetId="3db-dc5-c6d1-2218">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="8f1a-a0d5-adb7-16e8" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                      </entryLinks>
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="04f2-9cc6-c668-86c2" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="80dd-4f1b-2b66-32c6" includeChildSelections="false"/>
+                      </constraints>
+                    </selectionEntryGroup>
+                  </selectionEntryGroups>
+                </selectionEntry>
+                <selectionEntry type="upgrade" import="true" name="Engineer Hōshu with Flamethrower" hidden="false" id="66a2-eb38-7206-b9e9">
+                  <constraints>
+                    <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="6114-a6f4-1bb0-e9d0" includeChildSelections="false"/>
+                  </constraints>
+                  <entryLinks>
+                    <entryLink import="true" name="Type 100 Flamethrower" hidden="false" id="98c8-8653-9e30-c47c" type="selectionEntry" targetId="ef32-f8c2-8854-765b">
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="21f5-c237-b338-ff42" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c013-b1bf-4bec-2c27" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                    <entryLink import="true" name="Entrenching Tool" hidden="false" id="1a6e-ac2f-b98b-ecc0" type="selectionEntry" targetId="109e-cea5-0e25-727b">
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="4973-8f6f-5082-8048-min" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="4973-8f6f-5082-8048-max" includeChildSelections="false"/>
+                      </constraints>
+                    </entryLink>
+                  </entryLinks>
+                  <profiles>
+                    <profile name="Engineer Hōshu with Flamethrower" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="9efe-91a2-1f24-9d62">
+                      <characteristics>
+                        <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">6&quot;</characteristic>
+                        <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">6</characteristic>
+                        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">4</characteristic>
+                        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">3</characteristic>
+                      </characteristics>
+                    </profile>
+                  </profiles>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="10"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
                 </selectionEntry>
               </selectionEntries>
               <constraints>
@@ -6752,7 +7257,7 @@
             <profile name="IJN Rikusentai Infantry" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="ce49-d471-c9d4-7f74">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Gunsō, 7-9x Naval Infantrymen, 0-2x Naval Hōshu</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">IJN, (CORE) Infantry, (AUX) Mechanized, Troop</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">IJN, (CORE) Infantry, (AUX) Mechanized, (CORE) Retainer, Troop</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">25mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">10</characteristic>
               </characteristics>
@@ -7049,7 +7554,7 @@
             <profile name="Heishi Infantry Squad" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="b5e7-492c-1155-d300">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Gunsō, 7-9x Hohei, &amp; 0-2x Hōshu</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">IJA, (CORE) Infantry, (AUX) Mechanized, Troop</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">IJA, (CORE) Infantry, (AUX) Mechanized, (CORE) Retainer, Troop</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">25mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">10</characteristic>
               </characteristics>
@@ -7874,7 +8379,7 @@
             <profile name="Shugo-Yoroi Warsuit Squad" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="fbc2-c6d3-3f75-d41d">
               <characteristics>
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Shugo-Yoroi Gunsō &amp; 1-3x Shugo-Yoroi</characteristic>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">IJM, (CORE) Mechanized, (AUX) Infantry, Troop, Battlesuit</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">IJM, (CORE) Mechanized, (AUX) Infantry, (CORE) Retainer, Troop, Battlesuit</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">40mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">2-4</characteristic>
               </characteristics>
@@ -8198,12 +8703,18 @@
           </rules>
           <infoLinks>
             <infoLink name="Prototype" id="9389-3ee9-497d-761e" hidden="false" type="rule" targetId="b4c0-7c13-2254-8ad1"/>
+            <infoLink name="Troop Actions" id="4b66-2f50-1c55-1053" hidden="false" type="profile" targetId="0936-84e8-76d0-501a"/>
+            <infoLink name="Bulwark" id="50d1-8db8-fc97-2440" hidden="false" type="rule" targetId="4946-e1a2-4529-60dc">
+              <modifiers>
+                <modifier type="append" value="1" field="name"/>
+              </modifiers>
+            </infoLink>
           </infoLinks>
           <profiles>
             <profile name="IJM Imperial Retainers" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="041e-e8cd-48dc-eee5">
               <characteristics>
-                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac"/>
-                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">EOJ, (CORE) Mechanized, (AUX) Infantry, Troop</characteristic>
+                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Retainer Gunsō, 2-9x Retainer Hohei, 0-4x Retainer Hōshu</characteristic>
+                <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">EOJ, (CORE) Mechanized, (AUX) Infantry, (CORE) Retainer, Troop</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">32mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">5-10</characteristic>
               </characteristics>
@@ -8299,6 +8810,16 @@
                       <constraints>
                         <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="c210-d36d-48de-1cd4-min" includeChildSelections="false"/>
                         <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="c210-d36d-48de-1cd4-max" includeChildSelections="false"/>
+                      </constraints>
+                    </selectionEntryGroup>
+                    <selectionEntryGroup name="Sidearm" id="0992-7909-b4a0-a6a9" hidden="false" defaultSelectionEntryId="e164-d04e-d260-d591">
+                      <entryLinks>
+                        <entryLink import="true" name="Nambu Type 14 Energy Pistol" hidden="false" id="e164-d04e-d260-d591" type="selectionEntry" targetId="47a5-a82a-1d4f-e9b6"/>
+                        <entryLink import="true" name="Koishikawa Type 3 Plasma Pistol" hidden="false" id="527f-aa55-a848-6659" type="selectionEntry" targetId="3db-dc5-c6d1-2218"/>
+                      </entryLinks>
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="9fd6-85db-4679-969c" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="5a69-c074-6fdf-287a" includeChildSelections="false"/>
                       </constraints>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
@@ -8413,7 +8934,7 @@
             </entryLink>
           </entryLinks>
           <costs>
-            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Munitions" typeId="Points" value="10"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
@@ -8631,6 +9152,32 @@ Attacks made by Plasma Weapons +1 to the Hits Profile</description>
     </rule>
   </rules>
   <forceEntries>
-    <forceEntry name="Urinke Imperial Command Detachment" id="b546-2955-e4ad-2f31" hidden="false"/>
+    <forceEntry name="Urinke Imperial Command Detachment" id="b546-2955-e4ad-2f31" hidden="false">
+      <categoryLinks>
+        <categoryLink name="Urinke Detachment Configuration" hidden="false" id="2dad-2adb-e964-cfa1" targetId="1c45-7994-0d13-1fdd"/>
+        <categoryLink name="Command" hidden="false" id="3b00-4084-4032-9acc" targetId="70eb-c264-a9cb-1bfe">
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="7fa8-7c79-836f-7e10"/>
+          </constraints>
+        </categoryLink>
+        <categoryLink name="Hero" hidden="false" id="b61c-d21a-4156-8efd" targetId="33a5-8b7e-49bb-c30d">
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a7cf-d4f8-7aab-ccea"/>
+          </constraints>
+        </categoryLink>
+        <categoryLink name="CORE Retainer" hidden="false" id="c8b5-2666-450b-2eaf" targetId="5300-59e6-6db3-c957">
+          <constraints>
+            <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="44f6-8d70-939d-845e"/>
+            <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="e9f7-db86-8061-5ef6"/>
+          </constraints>
+        </categoryLink>
+      </categoryLinks>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="0"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="2"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
+    </forceEntry>
   </forceEntries>
 </catalogue>
