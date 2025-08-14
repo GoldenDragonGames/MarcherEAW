@@ -810,6 +810,90 @@
         <categoryLink name="Army Specialization" hidden="false" id="9d39-251f-ee76-63b8" targetId="b200-6914-09f3-4db0" primary="true"/>
       </categoryLinks>
     </entryLink>
+    <entryLink import="true" name="Medic Element" hidden="false" id="dbad-fe5c-df21-72e9" type="selectionEntry" targetId="12a3-87a4-430a-b357">
+      <categoryLinks>
+        <categoryLink name="SPC Infantry" hidden="false" id="7fb5-0941-1a72-0c59" targetId="eae9-4e17-22cb-4491" primary="true"/>
+        <categoryLink name="SPC Mechanized" hidden="false" id="d7a6-d48a-807d-b145" targetId="cf6f-f672-129a-1bfb" primary="false"/>
+        <categoryLink name="SPC Support" hidden="false" id="862a-be27-f640-08f3" targetId="869c-51f1-d04f-a8ce" primary="false"/>
+        <categoryLink name="SPC Recon" hidden="false" id="0064-b0dd-cc26-d520" targetId="893b-458b-4e03-6e5e" primary="false"/>
+        <categoryLink name="Attache" hidden="false" id="2a2a-fa16-5a78-904a" targetId="6cee-690d-b6de-aa15" primary="false"/>
+        <categoryLink targetId="496e-47e7-7a85-4016" id="9e1a-2c82-98ce-fb34" primary="false" name="HRE"/>
+      </categoryLinks>
+      <modifiers>
+        <modifier type="set-primary" value="cf6f-f672-129a-1bfb" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="29bb-b3e2-3fbb-9ad5" shared="true"/>
+          </conditions>
+        </modifier>
+        <modifier type="set-primary" value="893b-458b-4e03-6e5e" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="df9c-5241-555f-2018" shared="true"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </entryLink>
+    <entryLink import="true" name="Tank Ace" hidden="false" id="6899-6af0-28bf-6db8" type="selectionEntry" targetId="cf1e-3d35-4f61-3e19">
+      <categoryLinks>
+        <categoryLink name="Attache" hidden="false" id="8eac-4ba8-33e1-1b27" targetId="6cee-690d-b6de-aa15" primary="false"/>
+        <categoryLink name="SPC Armor" hidden="false" id="6a19-e565-c8c3-687e" targetId="c650-aa93-b1ce-0970" primary="true"/>
+        <categoryLink name="SPC Support" hidden="false" id="6dd3-48b4-fd60-f750" targetId="869c-51f1-d04f-a8ce" primary="false"/>
+        <categoryLink targetId="496e-47e7-7a85-4016" id="f7a8-3a60-e45f-f9c4" primary="false" name="HRE"/>
+      </categoryLinks>
+      <modifiers>
+        <modifier type="set-primary" value="869c-51f1-d04f-a8ce" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="c571-bda4-1e0f-ed1f" shared="true"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </entryLink>
+    <entryLink import="true" name="Mechanic Element" hidden="false" id="f333-0f50-fefb-9b7f" type="selectionEntry" targetId="4ea9-8b05-2269-8b19">
+      <categoryLinks>
+        <categoryLink name="SPC Armor" hidden="false" id="9356-3b7e-a8bb-92f7" targetId="c650-aa93-b1ce-0970" primary="true"/>
+        <categoryLink name="SPC Mechanized" hidden="false" id="d961-8f89-4edc-d856" targetId="cf6f-f672-129a-1bfb" primary="false"/>
+        <categoryLink name="SPC Recon" hidden="false" id="9fca-749f-315b-41ba" targetId="893b-458b-4e03-6e5e" primary="false"/>
+        <categoryLink name="Attache" hidden="false" id="4134-7575-85e2-0b91" targetId="6cee-690d-b6de-aa15" primary="false"/>
+        <categoryLink targetId="496e-47e7-7a85-4016" id="0780-1c4e-ff4b-c253" primary="false" name="HRE"/>
+      </categoryLinks>
+      <modifiers>
+        <modifier type="set-primary" value="cf6f-f672-129a-1bfb" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="29bb-b3e2-3fbb-9ad5" shared="true"/>
+          </conditions>
+        </modifier>
+        <modifier type="set-primary" value="893b-458b-4e03-6e5e" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="df9c-5241-555f-2018" shared="true"/>
+          </conditions>
+        </modifier>
+        <modifier type="set-primary" value="869c-51f1-d04f-a8ce" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="c571-bda4-1e0f-ed1f" shared="true"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </entryLink>
+    <entryLink import="true" name="Heavy Weapon Element" hidden="false" id="3465-2543-7b3d-568e" type="selectionEntry" targetId="33ea-bd73-406c-dd25">
+      <categoryLinks>
+        <categoryLink name="Attache" hidden="false" id="6883-74b8-055a-c45b" targetId="6cee-690d-b6de-aa15" primary="false"/>
+        <categoryLink name="SPC Infantry" hidden="false" id="1691-480b-9326-f208" targetId="eae9-4e17-22cb-4491" primary="true"/>
+        <categoryLink name="SPC Support" hidden="false" id="1213-5107-7452-ac0c" targetId="869c-51f1-d04f-a8ce" primary="false"/>
+        <categoryLink name="SPC Mechanized" hidden="false" id="3dac-c5b8-bfc4-61c4" targetId="cf6f-f672-129a-1bfb" primary="false"/>
+        <categoryLink targetId="496e-47e7-7a85-4016" id="bfd2-a61f-fd10-0b54" primary="false" name="HRE"/>
+      </categoryLinks>
+      <modifiers>
+        <modifier type="set-primary" value="cf6f-f672-129a-1bfb" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="29bb-b3e2-3fbb-9ad5" shared="true"/>
+          </conditions>
+        </modifier>
+        <modifier type="set-primary" value="869c-51f1-d04f-a8ce" field="category">
+          <conditions>
+            <condition type="instanceOf" value="1" field="selections" scope="force" childId="c571-bda4-1e0f-ed1f" shared="true"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </entryLink>
   </entryLinks>
   <sharedSelectionEntries>
     <selectionEntry id="f6c7-8ea6-b7ab-64be" name="Officer Seniority" hidden="false" collective="false" import="true" type="upgrade">
@@ -3011,7 +3095,6 @@
           </profiles>
           <infoLinks>
             <infoLink name="Troop Actions" id="a27b-cefe-f12b-20c3" hidden="false" targetId="0936-84e8-76d0-501a" type="profile"/>
-            <infoLink name="Shield Generator" id="f3c5-bb6e-dcb7-951c" hidden="false" targetId="6db2-42c0-b23d-3b14" type="rule"/>
           </infoLinks>
           <selectionEntryGroups>
             <selectionEntryGroup name="Squad Members" id="2a10-7c58-8db8-adbb" hidden="false" collective="false" import="true" defaultSelectionEntryId="318-3d41-7b16-749b">
@@ -3378,19 +3461,6 @@
                 </selectionEntry>
               </selectionEntries>
             </selectionEntryGroup>
-            <selectionEntryGroup name="Form MG36 Team" id="f731-346c-2f67-e0fb" hidden="false">
-              <entryLinks>
-                <entryLink import="true" name="MG36 Medium Machine Gun" hidden="false" id="04c0-f608-3514-f300" type="selectionEntry" targetId="71b3-782b-df7f-f847"/>
-              </entryLinks>
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="868a-6c76-f2c7-cfd7"/>
-              </constraints>
-              <rules>
-                <rule name="Form MG36 Team" id="f67a-fbd9-3562-38a3" hidden="false">
-                  <description>You may remove two models from this unit and add one MG36 team model. This unit is equipped with all equipment and hit points from the removed models, as well as one MG36 Medium Machine Gun. Limit one team per unit.</description>
-                </rule>
-              </rules>
-            </selectionEntryGroup>
           </selectionEntryGroups>
           <costs>
             <cost name="Munitions" typeId="Points" value="0"/>
@@ -3427,7 +3497,7 @@
           <profiles>
             <profile name="Royal Honvéd Squad" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="da54-49bd-a646-cf3d">
               <characteristics>
-                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Tizedes, 7-9x Honvéd, 0-1x MG36 Team</characteristic>
+                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Tizedes, 9x Honvéd</characteristic>
                 <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">HRE, (CORE) Infantry, (AUX) Mechanized, Troop</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">25mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">10 (9 with team)</characteristic>
@@ -3436,7 +3506,6 @@
           </profiles>
           <infoLinks>
             <infoLink name="Troop Actions" id="db9e-1992-9c28-f490" hidden="false" targetId="0936-84e8-76d0-501a" type="profile"/>
-            <infoLink name="Shield Generator" id="c9d6-0ce6-30af-3d20" hidden="false" targetId="6db2-42c0-b23d-3b14" type="rule"/>
           </infoLinks>
           <selectionEntryGroups>
             <selectionEntryGroup name="Squad Members" id="cac4-b2ab-5bb5-bd5b" hidden="false" collective="false" import="true" defaultSelectionEntryId="03c5-a37d-be42-2236">
@@ -3549,19 +3618,6 @@
                 </modifier>
               </modifiers>
             </selectionEntryGroup>
-            <selectionEntryGroup name="Form MG36 Team" id="525d-147e-b93e-865d" hidden="false">
-              <entryLinks>
-                <entryLink import="true" name="MG36 Medium Machine Gun" hidden="false" id="ad03-3e05-81cf-6edd" type="selectionEntry" targetId="71b3-782b-df7f-f847"/>
-              </entryLinks>
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="48db-ca76-5a24-8bc5"/>
-              </constraints>
-              <rules>
-                <rule name="Form MG36 Team" id="2247-c00d-59a4-4427" hidden="false">
-                  <description>You may remove two models from this unit and add one MG36 team model. This unit is equipped with all equipment and hit points from the removed models, as well as one MG36 Medium Machine Gun. Limit one team per unit.</description>
-                </rule>
-              </rules>
-            </selectionEntryGroup>
           </selectionEntryGroups>
           <entryLinks>
             <entryLink import="true" name="Troops Upgrades" hidden="false" id="39c4-b902-ce03-9e53" type="selectionEntryGroup" targetId="c42e-5415-a1c5-e2d8">
@@ -3597,7 +3653,7 @@
           <profiles>
             <profile name="Landwehr Squad" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition" hidden="false" id="09c3-1ea2-655c-d0c6">
               <characteristics>
-                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Unteroffizier, 7-9x Gefreiters, 0-2x Stabsgefreiters, 0-1x MG36 Team, &amp; 0-1x Sanitäter</characteristic>
+                <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Unteroffizier, 7-9x Gefreiters, 0-2x Stabsgefreiters, &amp; 0-1x Sanitäter</characteristic>
                 <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">HRE, (CORE) Infantry, (AUX) Mechanized, Troop</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">25mm</characteristic>
                 <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">10 (9 with team)</characteristic>
@@ -3606,7 +3662,6 @@
           </profiles>
           <infoLinks>
             <infoLink name="Troop Actions" id="6006-27fe-9d09-0a8a" hidden="false" targetId="0936-84e8-76d0-501a" type="profile"/>
-            <infoLink name="Shield Generator" id="fed4-f11b-6a59-435b" hidden="false" targetId="6db2-42c0-b23d-3b14" type="rule"/>
           </infoLinks>
           <selectionEntryGroups>
             <selectionEntryGroup name="Squad Members" id="d9f9-4956-74aa-b6de" hidden="false" collective="false" import="true" defaultSelectionEntryId="e99a-8c8e-4247-f535">
@@ -3950,19 +4005,6 @@
                   </conditions>
                 </modifier>
               </modifiers>
-            </selectionEntryGroup>
-            <selectionEntryGroup name="Form MG36 Team" id="9ff1-0b5f-2c0d-540a" hidden="false">
-              <entryLinks>
-                <entryLink import="true" name="MG36 Medium Machine Gun" hidden="false" id="f10f-0882-e1a8-a4bb" type="selectionEntry" targetId="71b3-782b-df7f-f847"/>
-              </entryLinks>
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="1d83-cbb3-0fce-26fc"/>
-              </constraints>
-              <rules>
-                <rule name="Form MG36 Team" id="c93c-1ebe-a911-7f86" hidden="false">
-                  <description>You may remove two models from this unit and add one MG36 team model. This unit is equipped with all equipment and hit points from the removed models, as well as one MG36 Medium Machine Gun. Limit one team per unit.</description>
-                </rule>
-              </rules>
             </selectionEntryGroup>
           </selectionEntryGroups>
           <entryLinks>
@@ -7242,7 +7284,6 @@
             </profile>
           </profiles>
           <infoLinks>
-            <infoLink name="Shield Generator" id="651b-4080-5293-8c64" hidden="false" targetId="6db2-42c0-b23d-3b14" type="rule"/>
             <infoLink name="Intelligence" id="618-8d88-723c-5368" hidden="false" type="rule" targetId="dc7a-f7c9-a54a-9cbc"/>
             <infoLink name="Hero Actions" id="c734-8cb4-3cd7-5b5e" hidden="false" type="profile" targetId="ca2a-7f10-72a9-2a56"/>
             <infoLink name="Forward Positions" id="e9d2-e0ca-bf70-df9b" hidden="false" type="rule" targetId="239f-191a-232-4894"/>
@@ -7308,7 +7349,6 @@
           </profiles>
           <infoLinks>
             <infoLink name="Hero Actions" id="660d-9ad3-ccfa-77de" hidden="false" targetId="ca2a-7f10-72a9-2a56" type="profile"/>
-            <infoLink name="Shield Generator" id="c644-121b-f85e-40da" hidden="false" targetId="6db2-42c0-b23d-3b14" type="rule"/>
           </infoLinks>
           <costs>
             <cost name="Munitions" typeId="Points" value="131"/>
@@ -7384,7 +7424,6 @@
             <infoLink name="Mounted Attache" id="50f0-eacf-fe12-bd14" hidden="false" type="rule" targetId="421e-d2ba-263f-83f2"/>
             <infoLink name="Slippery" id="ca41-2495-f919-5cc9" hidden="false" type="rule" targetId="d4e3-7a13-502a-ecd5"/>
             <infoLink name="Veteran Crew" id="2e04-d74d-db44-f80d" hidden="false" type="rule" targetId="fe62-95d4-4af0-7a99"/>
-            <infoLink name="Shield Generator" id="1d36-d300-9026-9bed" hidden="false" targetId="6db2-42c0-b23d-3b14" type="rule"/>
           </infoLinks>
           <costs>
             <cost name="Munitions" typeId="Points" value="20"/>
@@ -8753,6 +8792,227 @@ Carriage Units in this Army may receive the benefit of Light cover as if they we
 Honvéd, Landwehr, and Veteran Landwehr in this Army may ignore up to 1 Suppression Token generated by an Attacking Unit if they use their Shield ability.</description>
             </rule>
           </rules>
+        </selectionEntry>
+      </selectionEntries>
+    </selectionEntryGroup>
+    <selectionEntryGroup name="Specialists" id="d806-bff7-1bba-9572" hidden="false">
+      <selectionEntries>
+        <selectionEntry type="upgrade" import="true" name="Medic Element" hidden="false" id="12a3-87a4-430a-b357">
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="force" shared="true" id="5ed5-d5f9-94f9-eb8f" percentValue="false" includeChildSelections="true" includeChildForces="false"/>
+          </constraints>
+          <profiles>
+            <profile name="Medic Group" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition" hidden="false" id="0eec-e6e4-e602-d113">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">USA, (SPC) Infantry, (SPC) Mechanized, (SPC) Support, (SPC) Recon, Attache, Troop</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">25mm</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">4</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <selectionEntryGroups>
+            <selectionEntryGroup name="Medics" id="7f7c-4b12-2e88-9b84" hidden="false">
+              <selectionEntries>
+                <selectionEntry type="upgrade" import="true" name="Medic" hidden="false" id="50af-0b43-03a6-65fb">
+                  <entryLinks>
+                    <entryLink import="true" name="Medical Bag" hidden="false" id="17d6-5a8f-9b9a-da7b" collective="false" targetId="d619-a81c-0ed7-a998" type="selectionEntry">
+                      <constraints>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="1bae-03cf-efe0-60e9" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="0a0e-1b7f-40fc-765c" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+                      </constraints>
+                    </entryLink>
+                  </entryLinks>
+                  <profiles>
+                    <profile name="Medic" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="881c-0280-54f1-651b">
+                      <characteristics>
+                        <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">6&quot;</characteristic>
+                        <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">6</characteristic>
+                        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">4</characteristic>
+                        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">2</characteristic>
+                      </characteristics>
+                    </profile>
+                  </profiles>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="7"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <constraints>
+                    <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="f5ed-5986-ae28-b825" includeChildSelections="false"/>
+                    <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="4145-cd47-3769-7717" includeChildSelections="false"/>
+                  </constraints>
+                </selectionEntry>
+              </selectionEntries>
+              <constraints>
+                <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="c054-050e-b5c3-7bdb" includeChildSelections="false"/>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="6533-fa00-64ed-5839" includeChildSelections="false"/>
+              </constraints>
+            </selectionEntryGroup>
+          </selectionEntryGroups>
+          <infoLinks>
+            <infoLink name="Distributed Elements" id="9969-4fd0-f6b9-9f08" hidden="false" type="rule" targetId="3a38-3263-bf73-12e0"/>
+          </infoLinks>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="Tank Ace" hidden="false" id="cf1e-3d35-4f61-3e19">
+          <profiles>
+            <profile name="Tank Ace" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition" hidden="false" id="d383-3feb-f6c3-127b">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">(SPC) Armor, (SPC) Support, Attache, Vehicle</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">N/A</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">1</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <rules>
+            <rule name="Tank Ace" id="754d-5195-27f8-b6a6" hidden="false">
+              <description>Once per Game, when this Unit destroys a CORE Armor Unit, gain a Victory Point. You may not take more than one Tank Ace in your Army.</description>
+            </rule>
+          </rules>
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="roster" shared="true" id="69d4-3b1a-3ae8-7f0b" percentValue="false" includeChildSelections="true" includeChildForces="true"/>
+          </constraints>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="25"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="Mechanic Element" hidden="false" id="4ea9-8b05-2269-8b19">
+          <profiles>
+            <profile name="Mechanic Element" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition" hidden="false" id="ec6f-fd52-060b-373c">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">(SPC) Armor, (SPC) Mechanized, (SPC) Recon, Attache, Vehicle</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">N/A</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">4</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <selectionEntryGroups>
+            <selectionEntryGroup name="Mechanics" id="6c6f-7a53-c8cc-334f" hidden="false">
+              <selectionEntries>
+                <selectionEntry type="upgrade" import="true" name="Mechanic" hidden="false" id="b56a-3bde-40a5-483a">
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="25"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <rules>
+                    <rule name="Onboard Mechanic" id="318d-0470-45e6-7256" hidden="false">
+                      <description>As a Free Action, this Unit may Repair. If it does, recover 3 HP.</description>
+                    </rule>
+                  </rules>
+                  <constraints>
+                    <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="60b8-8aac-8497-34b7" includeChildSelections="false"/>
+                    <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="4c78-dc1c-9984-a649" includeChildSelections="false"/>
+                  </constraints>
+                </selectionEntry>
+              </selectionEntries>
+              <constraints>
+                <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="d9dd-8f3f-afe9-b23b" includeChildSelections="false"/>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="589d-9aac-79f9-9ca2" includeChildSelections="false"/>
+              </constraints>
+            </selectionEntryGroup>
+          </selectionEntryGroups>
+          <constraints>
+            <constraint type="max" value="1" field="selections" scope="force" shared="true" id="a83e-c845-20a9-a67d" percentValue="false" includeChildSelections="true" includeChildForces="false"/>
+          </constraints>
+        </selectionEntry>
+        <selectionEntry type="upgrade" import="true" name="Heavy Weapon Element" hidden="false" id="33ea-bd73-406c-dd25">
+          <selectionEntryGroups>
+            <selectionEntryGroup name="Elements" id="1677-358b-8f39-c40c" hidden="false">
+              <selectionEntries>
+                <selectionEntry type="upgrade" import="true" name="Heavy Weapon Team" hidden="false" id="4d20-a5a8-45e2-8e63" collective="false">
+                  <constraints>
+                    <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="5d2a-d398-deb4-b607" includeChildSelections="false"/>
+                    <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="52f0-1fa9-8be5-f1f3" includeChildSelections="false"/>
+                  </constraints>
+                  <profiles>
+                    <profile name="Heavy Weapon Team" typeId="d3fb-06f3-cc24-ab32" typeName="Model" hidden="false" id="1d8e-d19b-d307-558c">
+                      <characteristics>
+                        <characteristic name="Movement" typeId="3e68-f430-0d7c-5747">4&quot;</characteristic>
+                        <characteristic name="Evasion Score" typeId="c7f9-7a63-2269-6a82">5</characteristic>
+                        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">6</characteristic>
+                        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">4</characteristic>
+                      </characteristics>
+                    </profile>
+                  </profiles>
+                  <entryLinks>
+                    <entryLink import="true" name="M1931 Mannlicher Rifle" hidden="false" id="1b50-896d-2c2b-3ac8" collective="false" targetId="07f8-196b-cb38-5891" type="selectionEntry">
+                      <constraints>
+                        <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="3144-af48-82cd-274f" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+                        <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="f300-a572-3356-12c8" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+                      </constraints>
+                    </entryLink>
+                  </entryLinks>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="11"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <selectionEntryGroups>
+                    <selectionEntryGroup name="Weapon Option" id="67d8-88db-ed5f-3ea6" hidden="false" collective="false" defaultSelectionEntryId="3187-6f25-c02a-8c6c">
+                      <entryLinks>
+                        <entryLink import="true" name="35M GMG Auto Grenade Launcher" hidden="false" id="c307-bc00-d8af-26f1" collective="false" targetId="56a0-dceb-5d9a-637d" type="selectionEntry">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b080-85f7-0f05-fb82" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="Epak. 29 Light Energy Gun" hidden="false" id="eb4a-7fb1-6d18-c97d" type="selectionEntry" targetId="f68c-2258-e3ec-0109">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="2921-a985-7120-4eb8" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="37M Buzogányvető Rocket Launcher" hidden="false" id="22ec-5dc1-c585-3d41" type="selectionEntry" targetId="536c-c3a7-2507-7130">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="453b-9d23-399e-9072" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="MG09 Schwarzlose Heavy Machine Gun" hidden="false" id="33f0-9b7e-ca9b-5735" type="selectionEntry" targetId="9f30-5cda-4d37-7fae">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b945-f72f-fbba-f8f7" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="2cm Autocannon" hidden="false" id="c234-6658-b29c-8121" type="selectionEntry" targetId="c7ef-dc76-d58d-4167">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b7fb-a5e7-59e5-0cab" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink import="true" name="MG36 Medium Machine Gun" hidden="false" id="3187-6f25-c02a-8c6c" type="selectionEntry" targetId="71b3-782b-df7f-f847">
+                          <constraints>
+                            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="fc66-01cb-5dd4-f54b" includeChildSelections="false"/>
+                          </constraints>
+                        </entryLink>
+                      </entryLinks>
+                      <constraints>
+                        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="3cb0-c9fb-b490-4953-min" includeChildSelections="false"/>
+                        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="3cb0-c9fb-b490-4953-max" includeChildSelections="false"/>
+                      </constraints>
+                    </selectionEntryGroup>
+                  </selectionEntryGroups>
+                </selectionEntry>
+              </selectionEntries>
+              <constraints>
+                <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="e1ce-c82e-8120-c92b" includeChildSelections="false"/>
+                <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="396c-5f20-262d-fa1e" includeChildSelections="false"/>
+              </constraints>
+            </selectionEntryGroup>
+          </selectionEntryGroups>
+          <profiles>
+            <profile name="Heavy Weapon Element" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition" hidden="false" id="3e2e-a9f2-23d2-bb68">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">(SPC) Infantry, (SPC) Support, (SPC) Mechanized, Attache (Troop)</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">50mm</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">4</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <infoLinks>
+            <infoLink name="Distributed Elements" id="afa4-28be-ee3a-3384" hidden="false" type="rule" targetId="3a38-3263-bf73-12e0"/>
+          </infoLinks>
         </selectionEntry>
       </selectionEntries>
     </selectionEntryGroup>

@@ -41,6 +41,13 @@
         <characteristicType id="4c52-f227-0038-1b73" name="Free Actions"/>
       </characteristicTypes>
     </profileType>
+    <profileType name="Attache Composition" id="312c-13ed-50aa-27a6" hidden="false">
+      <characteristicTypes>
+        <characteristicType name="Keywords" id="d6ab-192f-515b-f06b"/>
+        <characteristicType name="Base Size" id="7451-1f52-67d5-01a8"/>
+        <characteristicType name="Maximum Number in Platoon" id="d3f4-a3f4-2fe1-5fee"/>
+      </characteristicTypes>
+    </profileType>
   </profileTypes>
   <categoryEntries>
     <categoryEntry id="7950-f6f1-38c2-f2dd" name="CORE Armor" hidden="false"/>
@@ -1039,6 +1046,7 @@
     <selectionEntry type="upgrade" import="true" name="Binoculars" hidden="false" id="4881-4c15-cfc8-b00c">
       <infoLinks>
         <infoLink name="Intelligence" id="4951-d13d-f0f0-e71c" hidden="false" type="rule" targetId="dc7a-f7c9-a54a-9cbc"/>
+        <infoLink name="Intel Gathering" id="fcc0-75e8-8228-4a72" hidden="false" type="rule" targetId="5845-b3b2-62ef-1d40"/>
       </infoLinks>
       <costs>
         <cost name="Munitions" typeId="Points" value="25"/>
@@ -1177,6 +1185,17 @@
         <modifier type="add" value="7cbc-7bcb-5750-df1d" field="category"/>
       </modifiers>
     </selectionEntry>
+    <selectionEntry type="upgrade" import="true" name="Medical Bag" hidden="false" id="d619-a81c-0ed7-a998" collective="false">
+      <infoLinks>
+        <infoLink name="Patch-Up" id="da45-43ad-248d-f1e9" hidden="false" targetId="5c34-f6f8-aee6-439c" type="rule"/>
+      </infoLinks>
+      <costs>
+        <cost name="Munitions" typeId="Points" value="15"/>
+        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+      </costs>
+    </selectionEntry>
   </sharedSelectionEntries>
   <sharedRules>
     <rule id="2f38-62b3-ba2d-80c4" name="Officer" hidden="false">
@@ -1271,7 +1290,19 @@
       <description>This Unit ignores all terrain. This Unit may not receive the benefit of Cover. This Unit may move through other Units. This Unit may not be engaged by other Units unless they also have the Flying keyword. Weapons with less than 12&quot; of Range cannot target this unit for an attack. All ranged attacks that target this Unit receive -1 to hit.</description>
     </rule>
     <rule id="6db2-42c0-b23d-3b14" name="Shield Generator" hidden="false">
-      <description>Once per round, as a Reaction, this Unit may Activate its Shield Generator. If it is activated, the next time it is Attacked the Attacker must first roll an unmodified 4+ Shield Check for each Hit. On a failure the Hit is prevented before moving to the Evasion Check. Attacks from Weapons with the Flames, Gas, or Melee Keywords do not incur Shield Checks.</description>
+      <description>Reduce the A.P. of all incoming Weapon Profiles by 2. 
+
+
+• If this Unit has not Activated this Round it may spend any number of it’s Actions for the turn to reduce the A.P. by an additional 1
+
+
+• Bulwark 3
+
+
+
+
+Hits, Range, and A.P. may be decreased only to a minimum of 1.
+These rules do not apply to Weapons with the Flames or Gas Special Rules.</description>
     </rule>
     <rule id="6f53-dabe-1243-14cf" name="Close In" hidden="false">
       <description>When making an Attack with this weapon, Units targeted by this attack do not receive the benefit of cover.</description>
@@ -1452,7 +1483,7 @@ gain cover for being within this terrain feature
       <description>For each successful Hit Check made by this Weapon, score an additional Hit and increase this Weapon&apos;s AP Profile by 1 for the rest of this Attack.</description>
     </rule>
     <rule name="Radio" id="97d3-d9ed-af71-d4d6" hidden="false">
-      <description>This Unit may send or receive orders to or from any other units with the Radio Special Rule.</description>
+      <description>This Unit may send or receive orders to or from any other units with the Radio Special Rule regardless of Range.</description>
     </rule>
     <rule name="Veteran Crew" id="fe62-95d4-4af0-7a99" hidden="false">
       <description>This Unit ignore the Difficult to Use Special Rule.</description>
@@ -1531,7 +1562,7 @@ Under Fire: Units with this Condition may not take the Move Action. (They may st
       <description>This Selection does not have a Model, it must Mount a Vehicle or Carriage Unit within its Platoon.</description>
     </rule>
     <rule name="Distributed Elements" id="3a38-3263-bf73-12e0" hidden="false">
-      <description>At the beginning of the first Setup Phase, this Unit may separate, with each Model attaching to a different non-Battlesuit Troop Unit within this Platoon. When this happens they become part of those other Units as if they were Attached, and this Unit ceases to exist. This ability can only be used if there are a number of Troop Units in this platoon equal to or greater than the number of models in this Unit. You may only have one model Attached to a Unit in this way. If there are no Units in this platoon to Attach models to from unit, you may not use this ability. Each Unit with Distributed Elements that is Distributed no longer counts towards your total activation limit.</description>
+      <description>Each Model in this Selection must Attach to a different Unit in this Platoon.</description>
     </rule>
     <rule name="Ordnance" id="11d9-c53a-4538-6b97" hidden="false">
       <description>At the beginning of the Command Phase, Units with the Ordnance keyword will place one Blast token per Model in the Unit anywhere on the Battlefield in the Range of their weapons, regardless of Line Of Sight. Blast tokens used by this Unit have a range of X” measured from the edge of the 25 mm Blast token, where X is its Ordnance X value. When the Unit is selected to use the Attack Action it may select any Blast tokens within range; each Model in the Unit must select a different Blast token and make its own separate Attack. When Attacking a multi-model Unit with this Weapon, excess Damage spills over to other Models in that Unit. When an Attack is made using a Blast Token, that Token Drifts, then you must perform an Attack action against all Units within range of that token regardless of if the Units are friendly. When an Attack is made by this weapon, all Units attacked by it gain a Suppression Token. Remove the token after resolving the Attack.</description>
