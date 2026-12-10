@@ -123,7 +123,7 @@
       <description>This Unit may take the Sentry Action as a Standard Action.</description>
     </rule>
     <rule name="Low Profile" id="25bb-2209-81ba-ee30" hidden="false">
-      <description>This Unit may only be selected as the target of an Attack if it is the closest Enemy Unit to the Attacker.</description>
+      <description>This Unit is not considered to be within LOS of Enemy Units more than 12&quot; away from it.</description>
     </rule>
     <rule name="Mounted Attache" id="0172-64b2-5794-a915" hidden="false">
       <description>This Selection does not have a Model, it must Mount a Vehicle or Carriage Unit within its Platoon.</description>
@@ -283,6 +283,15 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
     </rule>
     <rule name="Everybody Out!" id="e2a3-fef0-dc07-add3" hidden="false">
       <description>When this Unit is Deployed, all Models Embarked within it must immediately Disembark. This does not cost them an Action.</description>
+    </rule>
+    <rule name="Lend-Lease" id="e16e-c02b-fe97-f8fd" hidden="false">
+      <description>This Unit is represented using the X Model from the Y roster.</description>
+    </rule>
+    <rule name="Eyes and Ears" id="1f18-fdd8-a7a4-4d2f" hidden="false">
+      <description>When a Friendly Unit performs an Attack Action, if its target is within 12&quot; of this Unit it gains an Aim Token.</description>
+    </rule>
+    <rule name="Platform" id="cbec-fec4-ac4a-647e" hidden="false">
+      <description>The Unit may not be Towed.</description>
     </rule>
   </sharedRules>
   <sharedSelectionEntries>
@@ -1506,6 +1515,42 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
       </constraints>
       <infoLinks>
         <infoLink name="Armored Personnel Carrier" id="cbb5-8db9-fa27-e8c3" hidden="false" targetId="9da2-bcd3-ff52-8355" type="rule"/>
+      </infoLinks>
+    </selectionEntry>
+    <selectionEntry name="Landing Craft" id="311f-377a-7020-d102" hidden="false" import="true" type="upgrade">
+      <constraints>
+        <constraint id="8c01-c86e-1767-34eb-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+        <constraint id="8c01-c86e-1767-34eb-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
+      <infoLinks>
+        <infoLink name="Landing Craft" id="6cbb-9772-cfba-84b6" hidden="false" targetId="30ea-a7ac-210a-a932" type="rule"/>
+      </infoLinks>
+    </selectionEntry>
+    <selectionEntry name="Eyes and Ears" id="3599-94cf-ac72-1acc" hidden="false" import="true" type="upgrade">
+      <constraints>
+        <constraint id="93bc-372b-04ee-9dad-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+        <constraint id="93bc-372b-04ee-9dad-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
+      <infoLinks>
+        <infoLink name="Eyes and Ears" id="e278-2274-7dc5-6c55" hidden="false" targetId="1f18-fdd8-a7a4-4d2f" type="rule"/>
+      </infoLinks>
+    </selectionEntry>
+    <selectionEntry name="Everybody Out!" id="c024-481d-cf4e-ca3f" hidden="false" import="true" type="upgrade">
+      <constraints>
+        <constraint id="c385-bda4-fc9d-10fb-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+        <constraint id="c385-bda4-fc9d-10fb-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
+      <infoLinks>
+        <infoLink name="Everybody Out!" id="e8fd-8449-e247-9646" hidden="false" targetId="e2a3-fef0-dc07-add3" type="rule"/>
+      </infoLinks>
+    </selectionEntry>
+    <selectionEntry name="Platform" id="5ad9-01a0-ac35-9ef8" hidden="false" import="true" type="upgrade">
+      <constraints>
+        <constraint id="9e45-139f-aab1-1f1a-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+        <constraint id="9e45-139f-aab1-1f1a-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
+      <infoLinks>
+        <infoLink name="Platform" id="9dfd-b0b6-b018-dc38" hidden="false" targetId="cbec-fec4-ac4a-647e" type="rule"/>
       </infoLinks>
     </selectionEntry>
   </sharedSelectionEntries>
