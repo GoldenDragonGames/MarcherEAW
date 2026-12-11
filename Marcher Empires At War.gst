@@ -1,2072 +1,2808 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<gameSystem id="969e-2588-ed56-37c3" name="Marcher: Empires At War v1.9.1" revision="1" battleScribeVersion="2.03" authorName="Golden Dragon Games Team" authorContact="goldendragontabletopgames@gmail.com" authorUrl="GoldenDragonGames.Net" xmlns="http://www.battlescribe.net/schema/gameSystemSchema" type="gameSystem" hidden="false">
+<gameSystem name="Marcher: Empires At War" id="969e-2588-ed56-37c3" authorContact="goldendragontabletopgames@gmail.com" authorName="Golden Dragon Games Team" authorUrl="GoldenDragonGames.Net" battleScribeVersion="2.03" hidden="false" icon="icons/system.svg" revision="2" type="gameSystem" xmlns="http://www.battlescribe.net/schema/gameSystemSchema">
+  <readme>Check out our stuff through http://linktr.ee/goldendragongames</readme>
+  <categoryEntries>
+    <categoryEntry name="CORE Armor" id="7950-f6f1-38c2-f2dd" hidden="false" icon="icons/categories/core-armor.svg"/>
+    <categoryEntry name="CORE Support" id="7110-7fe8-80e2-5e81" hidden="false" icon="icons/categories/core-support.svg"/>
+    <categoryEntry name="Transport" id="d4be-5aad-8560-5720" hidden="false" icon="icons/categories/transport.svg"/>
+    <categoryEntry name="Command" id="70eb-c264-a9cb-1bfe" hidden="false" icon="icons/categories/command.svg">
+      <constraints>
+        <constraint id="42e5-b83b-401a-1b12" field="selections" includeChildForces="true" includeChildSelections="true" percentValue="false" scope="roster" shared="true" type="min" value="1"/>
+      </constraints>
+      <modifiers>
+        <modifier field="42e5-b83b-401a-1b12" type="set" value="0">
+          <conditions>
+            <condition childId="e517-0471-12d3-3343" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </categoryEntry>
+    <categoryEntry name="Armor Platoon Configuration" id="8d88-522f-d086-d712" hidden="false"/>
+    <categoryEntry name="Artillery Platoon Configuration" id="a448-7c15-64c5-b50f" hidden="false"/>
+    <categoryEntry name="Infantry Platoon Configuration" id="85c7-9688-a121-1bdc" hidden="false"/>
+    <categoryEntry name="Recon Platoon Configuration" id="baba-9300-79c2-8556" hidden="false"/>
+    <categoryEntry name="Support Platoon Configuration" id="3cff-c57c-6289-d24c" hidden="false"/>
+    <categoryEntry name="Mechanized Platoon Configuration" id="e281-74c9-b00c-1884" hidden="false"/>
+    <categoryEntry name="Hero" id="33a5-8b7e-49bb-c30d" hidden="false" icon="icons/categories/hero.svg"/>
+    <categoryEntry name="Walker" id="7da2-822e-291f-eccc" hidden="false"/>
+    <categoryEntry name="AUX Armor" id="8136-fed2-db8d-c7a0" hidden="false" icon="icons/categories/core-armor.svg"/>
+    <categoryEntry name="AUX Infantry" id="a74d-0d07-e5d9-0032" hidden="false" icon="icons/categories/core-infantry.svg"/>
+    <categoryEntry name="AUX Mechanized" id="c87d-0c37-d91f-b4cd" hidden="false" icon="icons/categories/core-mechanized.svg"/>
+    <categoryEntry name="AUX Artillery" id="9565-ab3a-3c1b-b959" hidden="false" icon="icons/categories/core-artillery.svg"/>
+    <categoryEntry name="AUX Recon" id="dc85-2f8f-8f0d-4b19" hidden="false" icon="icons/categories/core-recon.svg"/>
+    <categoryEntry name="CORE Infantry" id="26a5-76cb-5d13-b4a7" hidden="false" icon="icons/categories/core-infantry.svg"/>
+    <categoryEntry name="CORE Artillery" id="8679-d614-ae03-de2c" hidden="false" icon="icons/categories/core-artillery.svg"/>
+    <categoryEntry name="CORE Recon" id="54db-5889-a382-77cb" hidden="false" icon="icons/categories/core-recon.svg"/>
+    <categoryEntry name="CORE Mechanized" id="7ce6-55a5-44aa-7258" hidden="false" icon="icons/categories/core-mechanized.svg"/>
+    <categoryEntry name="AUX Support" id="48f5-3131-be0b-5951" hidden="false" icon="icons/categories/core-support.svg"/>
+    <categoryEntry name="Automaton" id="239b-db47-17c9-4f36" hidden="false">
+      <rules>
+        <rule name="Steelhearts" id="51d9-26ed-0a89-2dc4" hidden="false">
+          <description>This Unit may not be Suppressed or Concussed. This Unit treats all Transports as if they have the Safe Bailout Special Rule.</description>
+        </rule>
+      </rules>
+    </categoryEntry>
+    <categoryEntry name="Battlesuit" id="4ec9-47a4-5562-ea3b" hidden="false"/>
+    <categoryEntry name="Carriage" id="c2bc-81f4-b62b-dc46" hidden="false"/>
+    <categoryEntry name="Cavalry" id="71cc-1c64-2438-4030" hidden="false"/>
+    <categoryEntry name="Flying" id="b250-bcf3-850c-e556" hidden="false">
+      <infoLinks>
+        <infoLink name="Flying" id="c540-675c-b167-508d" hidden="false" targetId="0c92-2b75-4b21-de63" type="rule"/>
+      </infoLinks>
+    </categoryEntry>
+    <categoryEntry name="Superheavy" id="6f95-29a9-8d9a-a5fb" hidden="false"/>
+    <categoryEntry name="Tracked" id="7616-a9f8-6205-af0e" hidden="false">
+      <description>Rules for tracked</description>
+    </categoryEntry>
+    <categoryEntry name="Troop" id="6dc4-41a4-7144-d10c" hidden="false"/>
+    <categoryEntry name="Vehicle" id="de0d-e12c-a964-4e46" hidden="false">
+      <rules>
+        <rule name="Vehicle Degradation" id="74f6-7557-735b-2eaa" hidden="false">
+          <description>When this Unit is reduced to less than half of its total HP, the following effects are applied to it:
+* -2&quot; from this Unit&apos;s MV
+* This Unit must spend double the amount of Aim tokens to improve its accuracy.</description>
+        </rule>
+      </rules>
+    </categoryEntry>
+    <categoryEntry name="Engineer" id="fea7-21e6-bb88-f8ed" hidden="false"/>
+    <categoryEntry name="Crewed Weapon" id="0210-dcc7-546b-3981" hidden="false"/>
+    <categoryEntry name="Siege" id="6458-4093-473e-e12f" hidden="false"/>
+    <categoryEntry name="Veteran" id="7cbc-7bcb-5750-df1d" hidden="false"/>
+    <categoryEntry name="Attache" id="6cee-690d-b6de-aa15" hidden="false"/>
+    <categoryEntry name="Scout" id="2aa2-d811-87ac-0844" hidden="false"/>
+    <categoryEntry name="SPC Armor" id="c650-aa93-b1ce-0970" hidden="false" icon="icons/categories/spc-armor.svg"/>
+    <categoryEntry name="SPC Artillery" id="adc7-9c83-fa3a-e7da" hidden="false" icon="icons/categories/spc-artillery.svg"/>
+    <categoryEntry name="SPC Infantry" id="eae9-4e17-22cb-4491" hidden="false" icon="icons/categories/spc-infantry.svg"/>
+    <categoryEntry name="SPC Mechanized" id="cf6f-f672-129a-1bfb" hidden="false" icon="icons/categories/spc-mechanized.svg"/>
+    <categoryEntry name="SPC Recon" id="893b-458b-4e03-6e5e" hidden="false" icon="icons/categories/spc-recon.svg"/>
+    <categoryEntry name="SPC Support" id="869c-51f1-d04f-a8ce" hidden="false" icon="icons/categories/spc-support.svg"/>
+    <categoryEntry name="Army Specialization" id="b200-6914-09f3-4db0" hidden="false" icon="icons/categories/army-specialization.svg">
+      <constraints>
+        <constraint id="f891-e40d-0047-4f6a" field="selections" includeChildForces="true" includeChildSelections="true" scope="roster" shared="true" type="min" value="1"/>
+        <constraint id="aa13-e06e-4af8-a6fb" field="selections" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
+    </categoryEntry>
+    <categoryEntry name="Embarkable" id="14e2-5d10-257c-7ecb" hidden="false"/>
+    <categoryEntry name="AUX Pacification" id="1ce8-430c-2a91-31fb" hidden="false" icon="icons/categories/core-pacification.svg"/>
+    <categoryEntry name="BRE" id="b100-ce4e-c964-af8d" hidden="false"/>
+    <categoryEntry name="CORE Pacification" id="a9bf-60cd-c79d-de30" hidden="false" icon="icons/categories/core-pacification.svg"/>
+    <categoryEntry name="Pacification Task Force Configuration" id="7596-4716-5606-8a68" hidden="false"/>
+    <categoryEntry name="SPC Pacification" id="a56a-77ef-ff07-8a8f" hidden="false" icon="icons/categories/spc-pacification.svg"/>
+    <categoryEntry name="CORE Retainer" id="5300-59e6-6db3-c957" hidden="false" icon="icons/categories/core-retainer.svg"/>
+    <categoryEntry name="EOJ" id="f273-43c7-03e5-764e" hidden="false"/>
+    <categoryEntry name="IJA" id="d34f-eedb-f296-27aa" hidden="false"/>
+    <categoryEntry name="IJN" id="7b62-662e-b4a3-f92f" hidden="false"/>
+    <categoryEntry name="Urinke Detachment Configuration" id="1c45-7994-0d13-1fdd" hidden="false"/>
+    <categoryEntry name="AUX Zeppelin" id="f250-22aa-20d6-46a7" hidden="false" icon="icons/categories/core-zeppelin.svg"/>
+    <categoryEntry name="CORE Zeppelin" id="d3e6-9cfb-4ddb-2020" hidden="false" icon="icons/categories/core-zeppelin.svg"/>
+    <categoryEntry name="HRE" id="496e-47e7-7a85-4016" hidden="false"/>
+    <categoryEntry name="Zeppelin Configuration" id="fb3d-fd4e-cbbf-62d7" hidden="false"/>
+    <categoryEntry name="CORE Partisan" id="ab0f-f79b-bc5d-a312" hidden="false" icon="icons/categories/core-partisan.svg"/>
+    <categoryEntry name="NFR" id="2018-9722-0c01-f30e" hidden="false"/>
+    <categoryEntry name="Partisan Cell Configuration" id="8720-8576-acb1-c08e" hidden="false"/>
+    <categoryEntry name="AUX Rail" id="66f8-133e-bf09-29ff" hidden="false" icon="icons/categories/core-rail.svg"/>
+    <categoryEntry name="CORE Rail" id="368f-586d-f503-841e" hidden="false" icon="icons/categories/core-rail.svg"/>
+    <categoryEntry name="Rail Configuration" id="42f4-579a-a43d-b8cc" hidden="false"/>
+    <categoryEntry name="RUS" id="51a0-4deb-b01b-931e" hidden="false"/>
+    <categoryEntry name="AUX Starborne" id="b3c6-65b4-b49c-a828" hidden="false" icon="icons/categories/core-starborne.svg"/>
+    <categoryEntry name="CORE Starborne" id="4c05-06c2-f6ab-92b1" hidden="false" icon="icons/categories/core-starborne.svg"/>
+    <categoryEntry name="Starborne Platoon Configuration" id="0b49-4c06-5cea-c6a0" hidden="false"/>
+    <categoryEntry name="USA" id="4455-94a1-ea5e-b9ec" hidden="false"/>
+    <categoryEntry name="Battery" id="eb80-161e-f2a5-8496" hidden="false"/>
+    <categoryEntry name="Field Commander" id="6ea8-04f4-b21b-7fcf" hidden="false"/>
+    <categoryEntry name="Die Paladin-Peers Karls des Großen (München)" id="7fd7-04c2-77b8-c8b1" hidden="true"/>
+    <categoryEntry name="50th (Northumbrian) Automated Infantry Division" id="af8a-1a21-3380-77c4" hidden="true"/>
+    <categoryEntry name="Light" id="7584-5824-f5d2-050a" hidden="false"/>
+    <categoryEntry name="Medium" id="f94f-807f-eca3-d850" hidden="false"/>
+    <categoryEntry name="Heavy" id="bfe4-e968-133b-c62c" hidden="false"/>
+    <categoryEntry name="Command Unit" id="31ae-ff65-b3d1-e277" hidden="true"/>
+    <categoryEntry name="Configuration" id="aae3-bfd0-8130-e87e" hidden="false" icon="icons/system.svg"/>
+    <categoryEntry name="Index" id="1a74-a595-3aa8-c77e" hidden="false"/>
+  </categoryEntries>
   <costTypes>
-    <costType id="Points" name="Munitions" defaultCostLimit="2000" hidden="false"/>
-    <costType id="284c-5503-e866-a2e0" name="Supply" defaultCostLimit="-1" hidden="false"/>
-    <costType id="2f82-38f2-c47a-db0a" name="Intel" defaultCostLimit="-1" hidden="false"/>
+    <costType name="Munitions" id="Points" defaultCostLimit="2000" hidden="false"/>
+    <costType name="Supply" id="284c-5503-e866-a2e0" defaultCostLimit="-1" hidden="false"/>
+    <costType name="Intel" id="2f82-38f2-c47a-db0a" defaultCostLimit="-1" hidden="false"/>
     <costType name="Activations" id="a4ae-e848-77a7-6d45" defaultCostLimit="20"/>
   </costTypes>
+  <entryLinks>
+    <entryLink name="Special Requisition Reference" id="520f-0c6b-d403-49b9" hidden="false" import="true" targetId="0085-fb8b-223e-246b" type="selectionEntry">
+      <categoryLinks>
+        <categoryLink name="Configuration" id="791c-e763-f8a2-e517" primary="true" targetId="aae3-bfd0-8130-e87e"/>
+      </categoryLinks>
+    </entryLink>
+    <entryLink name="Tank Ace" id="2577-b5e3-3d3e-5694" hidden="false" import="true" targetId="354d-3410-a359-a68c" type="selectionEntry">
+      <categoryLinks>
+        <categoryLink name="Attache" id="93ef-afce-584b-2625" hidden="false" primary="false" targetId="6cee-690d-b6de-aa15"/>
+        <categoryLink name="SPC Armor" id="4439-64e5-0515-8080" hidden="false" primary="true" targetId="c650-aa93-b1ce-0970"/>
+        <categoryLink name="SPC Support" id="0ec8-378f-75e7-37c4" hidden="false" primary="false" targetId="869c-51f1-d04f-a8ce"/>
+      </categoryLinks>
+      <modifiers>
+        <modifier field="category" type="set-primary" value="869c-51f1-d04f-a8ce">
+          <conditions>
+            <condition childId="c571-bda4-1e0f-ed1f" field="selections" scope="force" shared="true" type="instanceOf" value="1"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </entryLink>
+    <entryLink name="Mechanic Element" id="0615-f791-23f4-4c39" hidden="false" import="true" targetId="c83f-dbb2-06ab-6120" type="selectionEntry">
+      <categoryLinks>
+        <categoryLink name="SPC Armor" id="7924-5d65-22e2-59cd" hidden="false" primary="true" targetId="c650-aa93-b1ce-0970"/>
+        <categoryLink name="SPC Mechanized" id="9999-a3c8-cc67-3e37" hidden="false" primary="false" targetId="cf6f-f672-129a-1bfb"/>
+        <categoryLink name="SPC Recon" id="6f14-56f8-418d-e35f" hidden="false" primary="false" targetId="893b-458b-4e03-6e5e"/>
+        <categoryLink name="Attache" id="6fd2-e5b9-7596-7ee8" hidden="false" primary="false" targetId="6cee-690d-b6de-aa15"/>
+      </categoryLinks>
+      <modifiers>
+        <modifier field="category" type="set-primary" value="cf6f-f672-129a-1bfb">
+          <conditions>
+            <condition childId="29bb-b3e2-3fbb-9ad5" field="selections" scope="force" shared="true" type="instanceOf" value="1"/>
+          </conditions>
+        </modifier>
+        <modifier field="category" type="set-primary" value="893b-458b-4e03-6e5e">
+          <conditions>
+            <condition childId="df9c-5241-555f-2018" field="selections" scope="force" shared="true" type="instanceOf" value="1"/>
+          </conditions>
+        </modifier>
+        <modifier field="category" type="set-primary" value="869c-51f1-d04f-a8ce">
+          <conditions>
+            <condition childId="c571-bda4-1e0f-ed1f" field="selections" scope="force" shared="true" type="instanceOf" value="1"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </entryLink>
+    <entryLink name="Rangefinder Element" id="7c28-5142-2256-2021" hidden="false" import="true" targetId="4bb0-8db4-26d4-91e1" type="selectionEntry">
+      <categoryLinks>
+        <categoryLink name="SPC Artillery" id="1ec2-027b-e28a-7b86" hidden="false" primary="true" targetId="adc7-9c83-fa3a-e7da"/>
+        <categoryLink name="SPC Support" id="40a6-23af-28a2-97d5" hidden="false" primary="false" targetId="869c-51f1-d04f-a8ce"/>
+        <categoryLink name="Attache" id="56eb-1f1b-a06f-6029" hidden="false" primary="false" targetId="6cee-690d-b6de-aa15"/>
+      </categoryLinks>
+      <modifiers>
+        <modifier field="category" type="set-primary" value="869c-51f1-d04f-a8ce">
+          <conditions>
+            <condition childId="c571-bda4-1e0f-ed1f" field="selections" scope="force" shared="true" type="instanceOf" value="1"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </entryLink>
+    <entryLink name="Radio Operator Element" id="bb1d-48d4-84a8-4006" hidden="false" import="true" targetId="f0e5-9034-3e69-68c4" type="selectionEntry">
+      <categoryLinks>
+        <categoryLink name="SPC Armor" id="b131-57af-360e-4a35" hidden="false" primary="true" targetId="c650-aa93-b1ce-0970"/>
+        <categoryLink name="SPC Mechanized" id="d9e7-9d68-78a2-8254" hidden="false" primary="false" targetId="cf6f-f672-129a-1bfb"/>
+        <categoryLink name="SPC Recon" id="ca8d-e626-6a7c-a452" hidden="false" primary="false" targetId="893b-458b-4e03-6e5e"/>
+        <categoryLink name="Attache" id="fdef-9910-2330-86e3" hidden="false" primary="false" targetId="6cee-690d-b6de-aa15"/>
+      </categoryLinks>
+      <modifiers>
+        <modifier field="category" type="set-primary" value="cf6f-f672-129a-1bfb">
+          <conditions>
+            <condition childId="29bb-b3e2-3fbb-9ad5" field="selections" scope="force" shared="true" type="instanceOf" value="1"/>
+          </conditions>
+        </modifier>
+        <modifier field="category" type="set-primary" value="893b-458b-4e03-6e5e">
+          <conditions>
+            <condition childId="df9c-5241-555f-2018" field="selections" scope="force" shared="true" type="instanceOf" value="1"/>
+          </conditions>
+        </modifier>
+        <modifier field="category" type="set-primary" value="869c-51f1-d04f-a8ce">
+          <conditions>
+            <condition childId="c571-bda4-1e0f-ed1f" field="selections" scope="force" shared="true" type="instanceOf" value="1"/>
+          </conditions>
+        </modifier>
+        <modifier field="category" type="set-primary" value="adc7-9c83-fa3a-e7da">
+          <conditions>
+            <condition childId="d61b-5a5c-9008-3c0b" field="selections" scope="force" shared="true" type="instanceOf" value="1"/>
+          </conditions>
+        </modifier>
+      </modifiers>
+    </entryLink>
+  </entryLinks>
+  <forceEntries>
+    <forceEntry name="Company" id="01ba-2120-7904-bce7" childForcesLabel="Platoons" hidden="false" icon="icons/forces/company.svg">
+      <categoryLinks>
+        <categoryLink name="Army Specialization" id="5c42-63b0-1c59-f99f" hidden="false" targetId="b200-6914-09f3-4db0"/>
+      </categoryLinks>
+      <constraints>
+        <constraint id="5914-9c8a-1c82-c892-min" field="forces" scope="parent" shared="true" type="min" value="1"/>
+        <constraint id="5914-9c8a-1c82-c892-max" field="forces" scope="parent" shared="true" type="max" value="1"/>
+        <constraint id="7885-85c5-675c-28c7" field="selections" scope="primary-catalogue" shared="true" type="max" value="1"/>
+      </constraints>
+      <forceEntries>
+        <forceEntry name="Infantry Platoon" id="2250-4111-e2c2-bb10" hidden="true" icon="icons/forces/infantry-platoon.svg">
+          <categoryLinks>
+            <categoryLink name="Infantry Platoon Configuration" id="e852-1fd2-77ea-6fc3" hidden="false" primary="false" targetId="85c7-9688-a121-1bdc"/>
+            <categoryLink name="Configuration" id="3837-3620-5edb-e9ee" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="Command" id="e4c1-dc1e-d31f-7065" hidden="false" targetId="70eb-c264-a9cb-1bfe">
+              <constraints>
+                <constraint id="71be-21e1-b51a-cdcc" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
+                <constraint id="b7e3-e9fc-2600-e754" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+              <modifiers>
+                <modifier field="71be-21e1-b51a-cdcc" type="set" value="0">
+                  <conditions>
+                    <condition childId="e517-0471-12d3-3343" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier field="b7e3-e9fc-2600-e754" type="increment" value="1">
+                  <conditions>
+                    <condition childId="33a5-8b7e-49bb-c30d" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="Hero" id="e9ab-289-2a22-9f66" hidden="false" targetId="33a5-8b7e-49bb-c30d">
+              <constraints>
+                <constraint id="155a-4dbd-0cdb-52cc" field="selections" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="SPC Infantry" id="8aaf-1ee2-beaa-4f41" hidden="false" targetId="eae9-4e17-22cb-4491">
+              <constraints>
+                <constraint id="a530-1aeb-51e2-0e7a" field="selections" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="CORE Infantry" id="e84a-3154-3391-7316" hidden="false" primary="false" targetId="26a5-76cb-5d13-b4a7">
+              <constraints>
+                <constraint id="e12e-dfb1-d241-43fc" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+                <constraint id="858d-72e7-6ab4-d909" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="AUX Infantry" id="b5c2-124e-68d9-f5ed" hidden="false" primary="false" targetId="a74d-0d07-e5d9-0032">
+              <constraints>
+                <constraint id="7421-ba37-56dc-b535" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="Transport" id="5e21-1453-8bf5-0af3" hidden="true" targetId="d4be-5aad-8560-5720">
+              <constraints>
+                <constraint id="abff-7223-f6ea-7adf" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="0"/>
+              </constraints>
+              <modifiers>
+                <modifier field="abff-7223-f6ea-7adf" type="increment" value="1">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+                <modifier field="hidden" type="set" value="false">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+          </categoryLinks>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="false">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditionGroups>
+                    <conditionGroup type="and">
+                      <comment>BRE</comment>
+                      <conditions>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>EOJ</comment>
+                      <conditions>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>HRE</comment>
+                      <conditions>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>RUS</comment>
+                      <conditions>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>USA</comment>
+                      <conditions>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>NFR</comment>
+                      <conditions>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                  </conditionGroups>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="284c-5503-e866-a2e0" type="increment" value="1">
+              <conditions>
+                <condition childId="26a5-76cb-5d13-b4a7" childName="CORE Infantry" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+            <modifier field="2f82-38f2-c47a-db0a" type="increment" value="1">
+              <conditions>
+                <condition childId="26a5-76cb-5d13-b4a7" childName="CORE Infantry" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+        </forceEntry>
+        <forceEntry name="Armor Platoon" id="fae0-4a12-4ae4-5f9b" hidden="true" icon="icons/forces/armor-platoon.svg">
+          <categoryLinks>
+            <categoryLink name="Configuration" id="c6d8-cd72-2d55-f4f3" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="Command" id="125f-6646-3405-160a" hidden="false" targetId="70eb-c264-a9cb-1bfe">
+              <constraints>
+                <constraint id="beab-a037-c98d-f6d4" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+                <constraint id="5b9c-e92e-4542-44bd" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
+              </constraints>
+              <modifiers>
+                <modifier field="5b9c-e92e-4542-44bd" type="set" value="0">
+                  <conditions>
+                    <condition childId="e517-0471-12d3-3343" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier field="beab-a037-c98d-f6d4" type="increment" value="1">
+                  <conditions>
+                    <condition childId="33a5-8b7e-49bb-c30d" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="Hero" id="3743-e631-0685-3b76" hidden="false" targetId="33a5-8b7e-49bb-c30d">
+              <constraints>
+                <constraint id="8751-b495-524f-c137" field="selections" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="SPC Armor" id="da17-3405-b817-5a30" hidden="false" targetId="c650-aa93-b1ce-0970">
+              <constraints>
+                <constraint id="dd77-3d7e-e6a2-8422" field="selections" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="CORE Armor" id="6eed-d29d-0cfc-4d40" hidden="false" primary="false" targetId="7950-f6f1-38c2-f2dd">
+              <constraints>
+                <constraint id="61af-eb8a-5621-2d51" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="2"/>
+                <constraint id="c4b4-926c-3450-bd94" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+              </constraints>
+              <modifiers>
+                <modifier field="61af-eb8a-5621-2d51" type="set" value="1">
+                  <conditions>
+                    <condition childId="6f95-29a9-8d9a-a5fb" field="selections" scope="force" shared="true" type="greaterThan" value="0"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="AUX Armor" id="2bb1-941c-bc98-bcbe" hidden="false" primary="false" targetId="8136-fed2-db8d-c7a0">
+              <constraints>
+                <constraint id="7139-b185-c779-7e9d" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="Transport" id="6cf6-8cb2-c24d-a356" hidden="true" targetId="d4be-5aad-8560-5720">
+              <constraints>
+                <constraint id="71d6-ba89-a2a7-1672" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="0"/>
+              </constraints>
+              <modifiers>
+                <modifier field="71d6-ba89-a2a7-1672" type="increment" value="1">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+                <modifier field="hidden" type="set" value="false">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+          </categoryLinks>
+          <constraints>
+            <constraint id="5c83-3f87-8549-1980" field="forces" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+          </constraints>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="false">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditionGroups>
+                    <conditionGroup type="and">
+                      <comment>BRE</comment>
+                      <conditions>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>EOJ</comment>
+                      <conditions>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>HRE</comment>
+                      <conditions>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>RUS</comment>
+                      <conditions>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>USA</comment>
+                      <conditions>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>NFR</comment>
+                      <conditions>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                  </conditionGroups>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="284c-5503-e866-a2e0" type="increment" value="1">
+              <conditions>
+                <condition childId="7950-f6f1-38c2-f2dd" childName="CORE Armor" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+            <modifier field="2f82-38f2-c47a-db0a" type="increment" value="1">
+              <conditions>
+                <condition childId="7950-f6f1-38c2-f2dd" childName="CORE Armor" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+        </forceEntry>
+        <forceEntry name="Artillery Platoon" id="d61b-5a5c-9008-3c0b" hidden="true" icon="icons/forces/artillery-platoon.svg">
+          <categoryLinks>
+            <categoryLink name="Configuration" id="1b7d-e51d-6238-3aea" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="Command" id="88e8-dd88-670f-ca67" hidden="false" targetId="70eb-c264-a9cb-1bfe">
+              <constraints>
+                <constraint id="1a5e-3a41-33ef-0b84" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
+                <constraint id="7690-b39c-7e8a-30a4" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+              <modifiers>
+                <modifier field="1a5e-3a41-33ef-0b84" type="set" value="0">
+                  <conditions>
+                    <condition childId="e517-0471-12d3-3343" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier field="7690-b39c-7e8a-30a4" type="increment" value="1">
+                  <conditions>
+                    <condition childId="33a5-8b7e-49bb-c30d" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="Hero" id="d656-c8f5-c8aa-0237" hidden="false" targetId="33a5-8b7e-49bb-c30d">
+              <constraints>
+                <constraint id="283a-2a05-a1d8-2eff" field="selections" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="SPC Artillery" id="4bdd-15d5-43b5-643c" hidden="false" targetId="adc7-9c83-fa3a-e7da">
+              <constraints>
+                <constraint id="f25d-b77c-27da-eeab" field="selections" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="CORE Artillery" id="1ece-36c4-7a7d-dfa4" hidden="false" primary="false" targetId="8679-d614-ae03-de2c">
+              <constraints>
+                <constraint id="d249-a21e-6882-50c4" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="2"/>
+                <constraint id="632e-f737-c507-cb4f" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+              </constraints>
+              <modifiers>
+                <modifier field="d249-a21e-6882-50c4" type="set" value="1">
+                  <conditions>
+                    <condition childId="6f95-29a9-8d9a-a5fb" field="selections" scope="force" shared="true" type="greaterThan" value="0"/>
+                  </conditions>
+                </modifier>
+                <modifier field="d249-a21e-6882-50c4" type="set" value="1">
+                  <conditions>
+                    <condition childId="eb80-161e-f2a5-8496" field="selections" includeChildSelections="true" scope="force" shared="true" type="greaterThan" value="0"/>
+                  </conditions>
+                </modifier>
+                <modifier field="632e-f737-c507-cb4f" type="decrement" value="1">
+                  <repeats>
+                    <repeat childId="eb80-161e-f2a5-8496" field="selections" includeChildSelections="true" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="AUX Artillery" id="4ea6-6da4-8cd4-4144" hidden="false" primary="false" targetId="9565-ab3a-3c1b-b959">
+              <constraints>
+                <constraint id="0295-94da-a785-2e47" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="Transport" id="4d88-dc6c-0685-fc2c" hidden="true" targetId="d4be-5aad-8560-5720">
+              <constraints>
+                <constraint id="acab-c95b-97ab-597e" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="0"/>
+              </constraints>
+              <modifiers>
+                <modifier field="acab-c95b-97ab-597e" type="increment" value="1">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+                <modifier field="hidden" type="set" value="false">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+          </categoryLinks>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="false">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditionGroups>
+                    <conditionGroup type="and">
+                      <comment>BRE</comment>
+                      <conditions>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>EOJ</comment>
+                      <conditions>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>HRE</comment>
+                      <conditions>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>RUS</comment>
+                      <conditions>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>USA</comment>
+                      <conditions>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>NFR</comment>
+                      <conditions>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                  </conditionGroups>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="284c-5503-e866-a2e0" type="increment" value="1">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditionGroups>
+                    <conditionGroup type="and">
+                      <conditions>
+                        <condition childId="eb80-161e-f2a5-8496" childName="Battery" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                        <condition childId="8679-d614-ae03-de2c" childName="CORE Artillery" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="3"/>
+                      </conditions>
+                    </conditionGroup>
+                  </conditionGroups>
+                  <conditions>
+                    <condition childId="8679-d614-ae03-de2c" childName="CORE Artillery" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+                    <condition childId="eb80-161e-f2a5-8496" childName="Battery" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="2"/>
+                  </conditions>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="2f82-38f2-c47a-db0a" type="increment" value="1">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditionGroups>
+                    <conditionGroup type="and">
+                      <conditions>
+                        <condition childId="eb80-161e-f2a5-8496" childName="Battery" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                        <condition childId="8679-d614-ae03-de2c" childName="CORE Artillery" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="3"/>
+                      </conditions>
+                    </conditionGroup>
+                  </conditionGroups>
+                  <conditions>
+                    <condition childId="8679-d614-ae03-de2c" childName="CORE Artillery" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+                    <condition childId="eb80-161e-f2a5-8496" childName="Battery" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="2"/>
+                  </conditions>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+          </modifiers>
+        </forceEntry>
+        <forceEntry name="Mechanized Platoon" id="29bb-b3e2-3fbb-9ad5" hidden="true" icon="icons/forces/mechanized-platoon.svg">
+          <categoryLinks>
+            <categoryLink name="Configuration" id="9843-11fb-3136-9f1b" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="Command" id="4924-42e4-59c7-a760" hidden="false" targetId="70eb-c264-a9cb-1bfe">
+              <constraints>
+                <constraint id="7650-e1e6-938e-7490" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
+                <constraint id="37e9-450b-ba63-3d6f" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+              <modifiers>
+                <modifier field="7650-e1e6-938e-7490" type="set" value="0">
+                  <conditions>
+                    <condition childId="e517-0471-12d3-3343" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier field="37e9-450b-ba63-3d6f" type="increment" value="1">
+                  <conditions>
+                    <condition childId="33a5-8b7e-49bb-c30d" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="Hero" id="1898-9002-611f-d2db" hidden="false" targetId="33a5-8b7e-49bb-c30d">
+              <constraints>
+                <constraint id="b5f3-8c3a-0f2c-6012" field="selections" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="SPC Mechanized" id="958a-4fcf-e83a-a6f5" hidden="false" targetId="cf6f-f672-129a-1bfb">
+              <constraints>
+                <constraint id="36ec-e3b9-607a-1e0b" field="selections" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="CORE Mechanized" id="0a9c-4572-fdc3-8da3" hidden="false" primary="false" targetId="7ce6-55a5-44aa-7258">
+              <constraints>
+                <constraint id="f5d6-ee93-6772-3ac6" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+                <constraint id="b42c-1d50-26c5-3c90" field="selections" scope="parent" shared="true" type="min" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="AUX Mechanized" id="931f-b95a-7068-3aa4" hidden="false" primary="false" targetId="c87d-0c37-d91f-b4cd">
+              <constraints>
+                <constraint id="679a-2d-6b10-7e7b" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="Transport" id="c544-9294-5dcb-25c9" hidden="true" targetId="d4be-5aad-8560-5720">
+              <constraints>
+                <constraint id="a44d-e3ab-9d0f-9329" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="0"/>
+              </constraints>
+              <modifiers>
+                <modifier field="a44d-e3ab-9d0f-9329" type="increment" value="1">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+                <modifier field="hidden" type="set" value="false">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+          </categoryLinks>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="false">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditionGroups>
+                    <conditionGroup type="and">
+                      <comment>BRE</comment>
+                      <conditions>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>EOJ</comment>
+                      <conditions>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>HRE</comment>
+                      <conditions>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>RUS</comment>
+                      <conditions>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>USA</comment>
+                      <conditions>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>NFR</comment>
+                      <conditions>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                  </conditionGroups>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="284c-5503-e866-a2e0" type="increment" value="1">
+              <conditions>
+                <condition childId="7ce6-55a5-44aa-7258" childName="CORE Mechanized" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+            <modifier field="2f82-38f2-c47a-db0a" type="increment" value="1">
+              <conditions>
+                <condition childId="7ce6-55a5-44aa-7258" childName="CORE Mechanized" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+        </forceEntry>
+        <forceEntry name="Recon Platoon" id="df9c-5241-555f-2018" hidden="true" icon="icons/forces/recon-platoon.svg">
+          <categoryLinks>
+            <categoryLink name="Configuration" id="cd02-1128-7545-b733" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="Command" id="85ce-3a90-edf6-5152" hidden="false" targetId="70eb-c264-a9cb-1bfe">
+              <constraints>
+                <constraint id="4889-5867-3a08-7e9f" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
+                <constraint id="a3e9-bad6-36ae-291c" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+              <modifiers>
+                <modifier field="4889-5867-3a08-7e9f" type="set" value="0">
+                  <conditions>
+                    <condition childId="e517-0471-12d3-3343" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier field="a3e9-bad6-36ae-291c" type="increment" value="1">
+                  <conditions>
+                    <condition childId="33a5-8b7e-49bb-c30d" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="Hero" id="7c5e-509d-4afa-375f" hidden="false" targetId="33a5-8b7e-49bb-c30d">
+              <constraints>
+                <constraint id="2905-d55c-72c5-28a9" field="selections" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="SPC Recon" id="ac56-00da-aa45-1569" hidden="false" targetId="893b-458b-4e03-6e5e">
+              <constraints>
+                <constraint id="5809-5c32-3d1f-decf" field="selections" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="CORE Recon" id="c950-a3cd-d372-f174" hidden="false" primary="false" targetId="54db-5889-a382-77cb">
+              <constraints>
+                <constraint id="4f8-6ba7-7b4d-88c" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+                <constraint id="cc57-25d0-a105-f341" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="2"/>
+              </constraints>
+              <modifiers>
+                <modifier field="cc57-25d0-a105-f341" type="set" value="1">
+                  <conditions>
+                    <condition childId="6f95-29a9-8d9a-a5fb" field="selections" scope="force" shared="true" type="greaterThan" value="0"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="AUX Recon" id="72c3-98ce-d99b-c489" hidden="false" targetId="dc85-2f8f-8f0d-4b19">
+              <constraints>
+                <constraint id="418c-b4e9-fbe2-f1af" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="Transport" id="a3a7-bc60-b742-3060" hidden="true" targetId="d4be-5aad-8560-5720">
+              <constraints>
+                <constraint id="14c4-500d-55f8-b10f" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="0"/>
+              </constraints>
+              <modifiers>
+                <modifier field="14c4-500d-55f8-b10f" type="increment" value="1">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+                <modifier field="hidden" type="set" value="false">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+          </categoryLinks>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="2"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="false">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditionGroups>
+                    <conditionGroup type="and">
+                      <comment>BRE</comment>
+                      <conditions>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>EOJ</comment>
+                      <conditions>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>HRE</comment>
+                      <conditions>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>RUS</comment>
+                      <conditions>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>USA</comment>
+                      <conditions>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>NFR</comment>
+                      <conditions>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                  </conditionGroups>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="2f82-38f2-c47a-db0a" type="increment" value="2">
+              <conditions>
+                <condition childId="54db-5889-a382-77cb" childName="CORE Recon" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+        </forceEntry>
+        <forceEntry name="Support Platoon" id="c571-bda4-1e0f-ed1f" hidden="true" icon="icons/forces/support-platoon.svg">
+          <categoryLinks>
+            <categoryLink name="Configuration" id="7b34-05fb-c098-3132" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="Command" id="fcfb-2bd5-36b0-c375" hidden="false" targetId="70eb-c264-a9cb-1bfe">
+              <constraints>
+                <constraint id="e399-8a37-db84-87a3" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
+                <constraint id="7823-156b-acd5-68c0" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+              <modifiers>
+                <modifier field="e399-8a37-db84-87a3" type="set" value="0">
+                  <conditions>
+                    <condition childId="e517-0471-12d3-3343" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier field="7823-156b-acd5-68c0" type="increment" value="1">
+                  <conditions>
+                    <condition childId="33a5-8b7e-49bb-c30d" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="Hero" id="f976-e1cd-f502-94b8" hidden="false" targetId="33a5-8b7e-49bb-c30d">
+              <constraints>
+                <constraint id="5060-289c-cec0-8ae1" field="selections" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="SPC Support" id="1635-4c0b-6ed5-0d6a" hidden="false" targetId="869c-51f1-d04f-a8ce">
+              <constraints>
+                <constraint id="1dfc-105e-83a1-d600" field="selections" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="CORE Support" id="a522-66b7-f6d9-edd1" hidden="false" primary="false" targetId="7110-7fe8-80e2-5e81">
+              <constraints>
+                <constraint id="4f28-f1a3-12bb-a1b" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="2"/>
+                <constraint id="8af2-3def-99a8-0424" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+              </constraints>
+              <modifiers>
+                <modifier field="4f28-f1a3-12bb-a1b" type="set" value="1">
+                  <conditions>
+                    <condition childId="eb80-161e-f2a5-8496" field="selections" includeChildSelections="true" scope="force" shared="true" type="greaterThan" value="0"/>
+                  </conditions>
+                </modifier>
+                <modifier field="8af2-3def-99a8-0424" type="decrement" value="1">
+                  <repeats>
+                    <repeat childId="eb80-161e-f2a5-8496" field="selections" includeChildSelections="true" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="AUX Support" id="a0ef-3c31-3647-9092" hidden="false" primary="false" targetId="48f5-3131-be0b-5951">
+              <constraints>
+                <constraint id="9f03-7e78-6e9c-727a" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="Transport" id="0162-4fd9-f59d-7da2" hidden="true" targetId="d4be-5aad-8560-5720">
+              <constraints>
+                <constraint id="0d5f-2e37-1004-c3e5" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="0"/>
+              </constraints>
+              <modifiers>
+                <modifier field="0d5f-2e37-1004-c3e5" type="increment" value="1">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+                <modifier field="hidden" type="set" value="false">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+          </categoryLinks>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="2"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="false">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditionGroups>
+                    <conditionGroup type="and">
+                      <comment>BRE</comment>
+                      <conditions>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="381c-41bb-e273-4cf0" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>EOJ</comment>
+                      <conditions>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="5850-c931-4187-f520" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>HRE</comment>
+                      <conditions>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>RUS</comment>
+                      <conditions>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="dd1d-4e84-685a-d547" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>USA</comment>
+                      <conditions>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="d372-9028-aa84-9c11" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                    <conditionGroup type="and">
+                      <comment>NFR</comment>
+                      <conditions>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                        <condition childId="4fc5-7684-3b46-838d" field="selections" scope="parent" shared="true" type="instanceOf" value="1"/>
+                      </conditions>
+                    </conditionGroup>
+                  </conditionGroups>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="284c-5503-e866-a2e0" type="increment" value="2">
+              <conditions>
+                <condition childId="7110-7fe8-80e2-5e81" childName="CORE Support" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+        </forceEntry>
+        <forceEntry name="Automated Pacification Task Force" id="d6f3-788c-2c4c-503b" hidden="false" icon="icons/forces/automated-pacification-task-force.svg">
+          <categoryLinks>
+            <categoryLink name="Configuration" id="f18d-0d15-1e4c-3b95" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="CORE Pacification" id="3a0c-64f0-cd4d-e6fd" hidden="false" targetId="a9bf-60cd-c79d-de30">
+              <constraints>
+                <constraint id="2182-f27c-83b0-ca61" field="selections" scope="parent" shared="true" type="min" value="2"/>
+                <constraint id="861f-a5e2-4214-e026" field="selections" scope="parent" shared="true" type="max" value="4"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="SPC Pacification" id="f2fe-7f1c-fecf-0807" hidden="false" targetId="a56a-77ef-ff07-8a8f">
+              <constraints>
+                <constraint id="7ece-7ecc-9347-8c0f" field="selections" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="AUX Pacification" id="7b6b-e486-bc6f-f0df" hidden="false" targetId="1ce8-430c-2a91-31fb">
+              <constraints>
+                <constraint id="3b28-a3b1-96f9-0476" field="selections" scope="parent" shared="true" type="max" value="4"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="Transport" id="ce62-29ea-ed3f-283e" hidden="true" targetId="d4be-5aad-8560-5720">
+              <constraints>
+                <constraint id="4715-c1d0-088f-aade" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="0"/>
+              </constraints>
+              <modifiers>
+                <modifier field="4715-c1d0-088f-aade" type="increment" value="1">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+                <modifier field="hidden" type="set" value="false">
+                  <repeats>
+                    <repeat childId="c2bc-81f4-b62b-dc46" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="6dc4-41a4-7144-d10c" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                    <repeat childId="14e2-5d10-257c-7ecb" field="selections" includeChildSelections="false" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+                  </repeats>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+          </categoryLinks>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="true">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditions>
+                    <condition childId="381c-41bb-e273-4cf0" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                    <condition childId="381c-41bb-e273-4cf0" field="selections" scope="parent" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="284c-5503-e866-a2e0" type="increment" value="1">
+              <conditions>
+                <condition childId="a9bf-60cd-c79d-de30" childName="CORE Pacification" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+            <modifier field="2f82-38f2-c47a-db0a" type="increment" value="1">
+              <conditions>
+                <condition childId="7ce6-55a5-44aa-7258" childName="CORE Mechanized" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+          <profiles>
+            <profile name="Networked Strategic Organization" id="2e02-99b1-99f2-1fe2" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">1 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7"/>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Anytime a Unit with Autonomous Programming Activates; Select a Directive from this Unit&apos;s Autonomous Programming Special Rules, it does not apply until the next time this Unit Activates. This Special Requisition may be purchased up to four times per Round.</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <rules>
+            <rule name="Automated Pacification Task Force" id="f161-8323-2135-06bc" hidden="false">
+              <description>Your Army does not require a Field Commander.</description>
+            </rule>
+          </rules>
+        </forceEntry>
+        <forceEntry name="Urinke Imperial Command Detachment" id="b546-2955-e4ad-2f31" hidden="false" icon="icons/forces/urinke-imperial-command-detachment.svg">
+          <categoryLinks>
+            <categoryLink name="Configuration" id="c0d0-430a-9947-5964" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="Command" id="3b00-4084-4032-9acc" hidden="false" targetId="70eb-c264-a9cb-1bfe">
+              <constraints>
+                <constraint id="e557-d702-7a20-f0ad" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
+                <constraint id="bad5-0a90-97c8-d80f" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+              <modifiers>
+                <modifier field="e557-d702-7a20-f0ad" type="set" value="0">
+                  <conditions>
+                    <condition childId="e517-0471-12d3-3343" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier field="bad5-0a90-97c8-d80f" type="increment" value="1">
+                  <conditions>
+                    <condition childId="33a5-8b7e-49bb-c30d" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="Hero" id="b61c-d21a-4156-8efd" hidden="false" targetId="33a5-8b7e-49bb-c30d">
+              <constraints>
+                <constraint id="a7cf-d4f8-7aab-ccea" field="selections" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="CORE Retainer" id="c8b5-2666-450b-2eaf" hidden="false" targetId="5300-59e6-6db3-c957">
+              <constraints>
+                <constraint id="44f6-8d70-939d-845e" field="selections" scope="parent" shared="true" type="max" value="4"/>
+                <constraint id="e9f7-db86-8061-5ef6" field="selections" scope="parent" shared="true" type="min" value="2"/>
+              </constraints>
+            </categoryLink>
+          </categoryLinks>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="2"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="true">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditions>
+                    <condition childId="5850-c931-4187-f520" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                    <condition childId="5850-c931-4187-f520" field="selections" scope="parent" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="2f82-38f2-c47a-db0a" type="increment" value="2">
+              <conditions>
+                <condition childId="5300-59e6-6db3-c957" childName="CORE Retainer" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+          <profiles>
+            <profile name="In the name of the Kōtei" id="437d-7446-f5ec-bdcf" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">1 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7"/>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">During the Command Phase; Select a (CORE) Retainer Unit, that Unit issues an Order Token to itself and one other Unit within 8&quot;.</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <rules>
+            <rule name="Urinke Imperial Command Detachment" id="5ef2-5359-97d7-9ead" hidden="false">
+              <description>Command Units in this Platoon may issue Orders to any Unit, regardless of whether it is in their platoon or not.</description>
+            </rule>
+          </rules>
+        </forceEntry>
+        <forceEntry name="Zeppelin Task Force" id="94df-db09-3266-46a5" hidden="false" icon="icons/forces/zeppelin-task-force.svg">
+          <categoryLinks>
+            <categoryLink name="Configuration" id="7122-a840-09d2-7c43" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="Command" id="f002-cc6b-e643-2364" hidden="false" targetId="70eb-c264-a9cb-1bfe">
+              <constraints>
+                <constraint id="fafe-dd68-46b2-f21b" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
+              </constraints>
+              <modifiers>
+                <modifier field="fafe-dd68-46b2-f21b" type="set" value="0">
+                  <conditions>
+                    <condition childId="e517-0471-12d3-3343" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="Hero" id="537e-e7d7-3fc9-df31" hidden="false" targetId="33a5-8b7e-49bb-c30d">
+              <constraints>
+                <constraint id="6031-d722-e0a4-a174" field="selections" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="CORE Zeppelin" id="96fb-d65a-9c59-07ec" hidden="false" primary="false" targetId="d3e6-9cfb-4ddb-2020">
+              <constraints>
+                <constraint id="f7d2-7502-bcb4-ff8a" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="1"/>
+                <constraint id="b1a1-b835-8acc-c8b5" field="selections" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="AUX Zeppelin" id="6567-7bc1-c163-b973" hidden="false" primary="false" targetId="f250-22aa-20d6-46a7">
+              <constraints>
+                <constraint id="9419-ab99-87d8-a60a" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
+              </constraints>
+            </categoryLink>
+          </categoryLinks>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="2"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="true">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditions>
+                    <condition childId="83f3-eeee-b9fd-f78b" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                    <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="parent" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="2f82-38f2-c47a-db0a" type="increment" value="2">
+              <conditions>
+                <condition childId="d3e6-9cfb-4ddb-2020" childName="CORE Zeppelin" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="2"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+          <profiles>
+            <profile name="Looming Behemoth" id="9f8d-e138-7077-ab51" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">4 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7"/>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">In the Command Phase, select a (CORE) Zeppelin Unit; any time an Enemy Unit attempts to capture an Objective with 20&quot; of the selected Unit, they must roll a 6+ Check, on failure, the action fails.
+
+
+Note: Enemy Units that perform a Free Capture Action may try again with a Standard Action.</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+        </forceEntry>
+        <forceEntry name="Partisan Cell" id="32f9-f13e-ea22-42ec" hidden="false" icon="icons/forces/partisan-cell.svg">
+          <categoryLinks>
+            <categoryLink name="Configuration" id="0b80-1968-806e-d5e2" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="Command" id="8d9b-9c2f-3f13-d3f8" hidden="false" targetId="70eb-c264-a9cb-1bfe">
+              <constraints>
+                <constraint id="26a6-8d37-62c2-77e6" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
+                <constraint id="4c38-2c8f-0c25-2cda" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+              <modifiers>
+                <modifier field="26a6-8d37-62c2-77e6" type="set" value="0">
+                  <conditions>
+                    <condition childId="e517-0471-12d3-3343" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier field="4c38-2c8f-0c25-2cda" type="increment" value="1">
+                  <conditions>
+                    <condition childId="33a5-8b7e-49bb-c30d" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="Hero" id="44a1-fa85-2d94-4d6f" hidden="false" targetId="33a5-8b7e-49bb-c30d">
+              <constraints>
+                <constraint id="f295-8938-d352-84b6" field="selections" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="CORE Partisan" id="c886-1fda-c27c-1039" hidden="false" targetId="ab0f-f79b-bc5d-a312">
+              <constraints>
+                <constraint id="8b88-f31a-e4ba-0cea" field="selections" scope="parent" shared="true" type="min" value="2"/>
+                <constraint id="0d85-ac93-7543-c201" field="selections" scope="parent" shared="true" type="max" value="4"/>
+              </constraints>
+            </categoryLink>
+          </categoryLinks>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="2"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="true">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditions>
+                    <condition childId="4fc5-7684-3b46-838d" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                    <condition childId="4fc5-7684-3b46-838d" field="selections" scope="parent" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="2f82-38f2-c47a-db0a" type="increment" value="2">
+              <conditions>
+                <condition childId="ab0f-f79b-bc5d-a312" childName="CORE Partisan" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+          <profiles>
+            <profile name="On Three!" id="12c4-1e81-6def-34b6" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">4 SP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7"/>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Anytime a friendly a Troop Unit Attacks with a Grenade Weapon; Increase the Hits Profile of that weapon by 1 for every two models in this Unit, to a 
+maximum of 5.</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+        </forceEntry>
+        <forceEntry name="Armored Train Detachment" id="cd9f-9d4b-8425-d8ca" hidden="false" icon="icons/forces/armored-train-detachment.svg">
+          <categoryLinks>
+            <categoryLink name="Configuration" id="bb3c-03a4-8182-45d5" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="Command" id="6534-ad9c-72d9-f391" hidden="false" targetId="70eb-c264-a9cb-1bfe"/>
+            <categoryLink name="CORE Rail" id="0530-f1e2-7339-3262" hidden="false" targetId="368f-586d-f503-841e">
+              <constraints>
+                <constraint id="a4c6-864c-aaf7-cbe6-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+                <constraint id="a4c6-864c-aaf7-cbe6-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="AUX Rail" id="7d41-c080-c6f2-9246" hidden="false" targetId="66f8-133e-bf09-29ff">
+              <constraints>
+                <constraint id="9505-30eb-0db1-6d84" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+              </constraints>
+            </categoryLink>
+          </categoryLinks>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="2"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="true">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditions>
+                    <condition childId="dd1d-4e84-685a-d547" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                    <condition childId="dd1d-4e84-685a-d547" field="selections" scope="parent" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="284c-5503-e866-a2e0" type="increment" value="2">
+              <conditions>
+                <condition childId="368f-586d-f503-841e" childName="CORE Rail" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="5"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+          <profiles>
+            <profile name="Hammers Up!" id="35aa-7e68-8582-2f26" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">2 SP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7"/>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Anytime an Engineer Unit in your Army Activates; That Unit may build Rail Segments for only 1 SP. Each time it builds a Rail Segment, a (CORE) Rail Unit in your Army may perform a Free Dash Action.</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+        </forceEntry>
+        <forceEntry name="Starborne Air Support Platoon" id="34ba-1720-6fa5-fe76" hidden="false" icon="icons/forces/starborne-air-support-platoon.svg">
+          <categoryLinks>
+            <categoryLink name="Configuration" id="97be-7f01-ea90-00d2" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
+            <categoryLink name="Command" id="935f-90ea-16b7-42d4" hidden="false" targetId="70eb-c264-a9cb-1bfe">
+              <constraints>
+                <constraint id="5afc-7f0e-1325-4fe6" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
+                <constraint id="cb93-892b-cffc-a9b5" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+              <modifiers>
+                <modifier field="5afc-7f0e-1325-4fe6" type="set" value="0">
+                  <conditions>
+                    <condition childId="e517-0471-12d3-3343" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier field="cb93-892b-cffc-a9b5" type="increment" value="1">
+                  <conditions>
+                    <condition childId="33a5-8b7e-49bb-c30d" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </categoryLink>
+            <categoryLink name="Hero" id="6f46-a7ec-622f-4dd3" hidden="false" targetId="33a5-8b7e-49bb-c30d">
+              <constraints>
+                <constraint id="89c2-8277-8294-6c6c" field="selections" scope="parent" shared="true" type="max" value="1"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="CORE Starborne" id="2ab9-51d8-5609-a5ec" hidden="false" targetId="4c05-06c2-f6ab-92b1">
+              <constraints>
+                <constraint id="f308-3952-279b-4c73" field="selections" scope="parent" shared="true" type="min" value="2"/>
+                <constraint id="d657-bf1e-989c-1746" field="selections" scope="parent" shared="true" type="max" value="4"/>
+              </constraints>
+            </categoryLink>
+            <categoryLink name="AUX Starborne" id="2acc-eee1-9d35-e7ae" hidden="false" targetId="b3c6-65b4-b49c-a828">
+              <constraints>
+                <constraint id="8f11-7567-d867-239b" field="selections" scope="parent" shared="true" type="max" value="2"/>
+              </constraints>
+            </categoryLink>
+          </categoryLinks>
+          <costs>
+            <cost name="Munitions" typeId="Points" value="0"/>
+            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="2"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+          </costs>
+          <modifiers>
+            <modifier field="hidden" type="set" value="true">
+              <conditionGroups>
+                <conditionGroup type="or">
+                  <conditions>
+                    <condition childId="d372-9028-aa84-9c11" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                    <condition childId="d372-9028-aa84-9c11" field="selections" scope="parent" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="2f82-38f2-c47a-db0a" type="increment" value="2">
+              <conditions>
+                <condition childId="4c05-06c2-f6ab-92b1" childName="CORE Starborne" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="4"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+          <profiles>
+            <profile name="Loop Back For A Second Pass!" id="9233-e96d-d6d2-b544" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">1 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7"/>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Anytime a Flying Unit ends a Move Action within 4&quot; of a Table Edge; Remove that Unit from the Battlefield and place it En Route</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <rules>
+            <rule name="Starborne Air Support Platoon" id="e34e-b2f2-8b15-b5b1" hidden="false">
+              <description>You may embark any non-Transport Unit in this platoon into a Transport Vehicle with Flying as if it had the Troops keyword. (This does not include the C-15 White Dove Medivac Shuttle)</description>
+            </rule>
+          </rules>
+        </forceEntry>
+      </forceEntries>
+    </forceEntry>
+    <forceEntry name="Unit Index" id="6ec5-b8e0-1d46-b24e" hidden="false" icon="icons/system.svg">
+      <categoryLinks>
+        <categoryLink name="Command" id="ac5f-8f1d-37eb-e7b7" hidden="false" targetId="70eb-c264-a9cb-1bfe"/>
+        <categoryLink name="Hero" id="4d5c-f629-e814-4e41" hidden="false" targetId="33a5-8b7e-49bb-c30d"/>
+        <categoryLink name="SPC Armor" id="b37f-c9d8-48d7-3f9f" hidden="false" targetId="c650-aa93-b1ce-0970"/>
+        <categoryLink name="CORE Armor" id="fcd4-08a0-1307-c870" hidden="false" targetId="7950-f6f1-38c2-f2dd"/>
+        <categoryLink name="SPC Artillery" id="ac53-8620-3cef-f468" hidden="false" targetId="adc7-9c83-fa3a-e7da"/>
+        <categoryLink name="CORE Artillery" id="1a37-ae59-14a1-e1d6" hidden="false" targetId="8679-d614-ae03-de2c"/>
+        <categoryLink name="SPC Infantry" id="310d-681c-81ad-1787" hidden="false" targetId="eae9-4e17-22cb-4491"/>
+        <categoryLink name="CORE Infantry" id="0f65-7813-0ce4-08db" hidden="false" targetId="26a5-76cb-5d13-b4a7"/>
+        <categoryLink name="SPC Mechanized" id="7fb4-b83f-3279-16f7" hidden="false" targetId="cf6f-f672-129a-1bfb"/>
+        <categoryLink name="CORE Mechanized" id="d61b-1c5f-1568-7da1" hidden="false" targetId="7ce6-55a5-44aa-7258"/>
+        <categoryLink name="SPC Recon" id="bcc1-4e3e-228d-2f3d" hidden="false" targetId="893b-458b-4e03-6e5e"/>
+        <categoryLink name="CORE Recon" id="279e-1d9d-b9a0-bd43" hidden="false" targetId="54db-5889-a382-77cb"/>
+        <categoryLink name="SPC Support" id="bb9e-c346-9f1d-507c" hidden="false" targetId="869c-51f1-d04f-a8ce"/>
+        <categoryLink name="CORE Support" id="8044-3e16-8d11-4456" hidden="false" targetId="7110-7fe8-80e2-5e81"/>
+        <categoryLink name="CORE Starborne" id="043f-875f-74cb-83f0" hidden="false" targetId="4c05-06c2-f6ab-92b1"/>
+        <categoryLink name="CORE Zeppelin" id="478b-46b3-34ee-4c59" hidden="false" targetId="d3e6-9cfb-4ddb-2020"/>
+        <categoryLink name="CORE Rail" id="ce6e-79ef-2cf0-704e" hidden="false" targetId="368f-586d-f503-841e"/>
+      </categoryLinks>
+      <modifierGroups>
+        <modifierGroup type="and">
+          <modifiers>
+            <modifier affects="entries" field="defaultAmount" type="set" value="1">
+              <conditions>
+                <condition childId="6ec5-b8e0-1d46-b24e" childName="Unit Index" field="selections" scope="force" shared="true" type="instanceOf" value="1"/>
+              </conditions>
+            </modifier>
+            <modifier affects="entries" field="hidden" type="set" value="false">
+              <conditions>
+                <condition childId="6ec5-b8e0-1d46-b24e" childName="Unit Index" field="selections" includeChildSelections="false" scope="force" shared="true" type="instanceOf" value="1"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+        </modifierGroup>
+      </modifierGroups>
+    </forceEntry>
+  </forceEntries>
   <profileTypes>
-    <profileType id="Weapon" name="Weapon">
+    <profileType name="Weapon" id="Weapon" icon="icons/profiles/weapon.svg" kind="weapon" sortIndex="6">
       <characteristicTypes>
-        <characteristicType id="23fd-52ca-c658-ab9b" name="Range"/>
-        <characteristicType id="60de-dad6-12a2-68b4" name="Hits"/>
-        <characteristicType id="a8b4-f834-f9e0-2df8" name="Armor Penetration"/>
-        <characteristicType id="92d5-d0e9-5e47-86ca" name="Damage"/>
-        <characteristicType id="d007-3244-18f1-86d1" name="Special Rules"/>
-        <characteristicType id="bd5a-5880-4285-ad9f" name="Keywords"/>
+        <characteristicType name="Range Value" id="23fd-52ca-c658-ab9b" kind="annotation"/>
+        <characteristicType name="Hits Value" id="60de-dad6-12a2-68b4" kind="annotation"/>
+        <characteristicType name="Armor Penetration Value" id="a8b4-f834-f9e0-2df8" kind="annotation"/>
+        <characteristicType name="Damage Value" id="92d5-d0e9-5e47-86ca" kind="annotation"/>
+        <characteristicType name="Special Rules" id="d007-3244-18f1-86d1" kind="longText"/>
+        <characteristicType name="Keywords" id="bd5a-5880-4285-ad9f" kind="annotation"/>
       </characteristicTypes>
     </profileType>
-    <profileType id="0322-11e4-8667-bbe3" name="Unit Composition">
+    <profileType name="Unit Composition" id="0322-11e4-8667-bbe3" icon="icons/profiles/unit-composition.svg" kind="rule" sortIndex="1">
       <characteristicTypes>
-        <characteristicType id="1f57-7b47-fc27-63ac" name="Composition"/>
-        <characteristicType id="8b2b-8745-edb5-df14" name="Keywords"/>
-        <characteristicType id="d264-e5f6-d2b5-2624" name="Base Size"/>
+        <characteristicType name="Composition" id="1f57-7b47-fc27-63ac"/>
+        <characteristicType name="Keywords" id="8b2b-8745-edb5-df14"/>
+        <characteristicType name="Base Size" id="d264-e5f6-d2b5-2624"/>
         <characteristicType name="Models in Unit" id="79fc-3188-cd1e-2b49"/>
+        <characteristicType name="Upgrade Slots" id="a4fe-57aa-eb89-f8f4"/>
       </characteristicTypes>
     </profileType>
-    <profileType id="d3fb-06f3-cc24-ab32" name="Model">
+    <profileType name="Vehicle/Carriage Model" id="d3fb-06f3-cc24-ab32" icon="icons/profiles/model.svg" kind="model" sortIndex="4">
       <characteristicTypes>
-        <characteristicType id="3e68-f430-0d7c-5747" name="Movement"/>
-        <characteristicType id="c7f9-7a63-2269-6a82" name="Evasion Score"/>
-        <characteristicType id="af2e-1c49-9a61-0dba" name="Armor Value"/>
-        <characteristicType id="190f-e5ac-64bb-efa8" name="Hit Points"/>
+        <characteristicType name="Movement Value" id="3e68-f430-0d7c-5747"/>
+        <characteristicType name="Evasion Value" id="c7f9-7a63-2269-6a82"/>
+        <characteristicType name="Armor Value" id="af2e-1c49-9a61-0dba"/>
+        <characteristicType name="Hit Points" id="190f-e5ac-64bb-efa8"/>
       </characteristicTypes>
     </profileType>
-    <profileType id="5a0c-9677-ca87-9509" name="Action List">
+    <profileType name="Action List" id="5a0c-9677-ca87-9509" icon="icons/profiles/action-list.svg" kind="rule" sortIndex="3">
       <characteristicTypes>
-        <characteristicType id="71f8-64d2-a32a-0757" name="Standard Actions"/>
-        <characteristicType id="6cfc-1528-37ea-2ff9" name="Reactions"/>
-        <characteristicType id="cf1b-a84e-f943-d503" name="Difficult Actions"/>
-        <characteristicType id="4c52-f227-0038-1b73" name="Free Actions"/>
+        <characteristicType name="Standard Actions" id="71f8-64d2-a32a-0757" kind="annotation"/>
+        <characteristicType name="Free Actions" id="4c52-f227-0038-1b73" kind="annotation"/>
+        <characteristicType name="Difficult Actions" id="cf1b-a84e-f943-d503" kind="annotation"/>
+        <characteristicType name="Reactions" id="6cfc-1528-37ea-2ff9" kind="annotation"/>
       </characteristicTypes>
     </profileType>
-    <profileType name="Attache Composition" id="312c-13ed-50aa-27a6" hidden="false">
+    <profileType name="Attache Composition" id="312c-13ed-50aa-27a6" hidden="false" icon="icons/profiles/attache-composition.svg" kind="rule" sortIndex="2">
       <characteristicTypes>
         <characteristicType name="Keywords" id="d6ab-192f-515b-f06b"/>
         <characteristicType name="Base Size" id="7451-1f52-67d5-01a8"/>
         <characteristicType name="Maximum Number in Platoon" id="d3f4-a3f4-2fe1-5fee"/>
       </characteristicTypes>
     </profileType>
+    <profileType name="Fortification" id="1269-adf9-ff97-be76" hidden="false" icon="icons/profiles/fortification.svg" kind="model" sortIndex="9">
+      <characteristicTypes>
+        <characteristicType name="Supply Cost" id="56dd-c8a0-4289-fb06" kind="annotation"/>
+        <characteristicType name="Effect" id="6ebb-50ef-b07e-23ab" kind="longText"/>
+        <characteristicType name="Dimensions" id="0e74-2a74-ad59-2775" kind="annotation"/>
+      </characteristicTypes>
+    </profileType>
+    <profileType name="Special Requisition" id="60a8-a233-a953-97f1" hidden="false" icon="icons/profiles/special-requisition.svg" kind="rule" sortIndex="10">
+      <characteristicTypes>
+        <characteristicType name="Cost" id="fdc2-ccd7-0950-5670" kind="annotation"/>
+        <characteristicType name="Timing" id="5cf2-1890-3217-2dc7"/>
+        <characteristicType name="Effects" id="8280-2b12-dd95-5313" kind="longText"/>
+      </characteristicTypes>
+    </profileType>
+    <profileType name="The Blizzard" id="c141-3197-a403-b085" hidden="false" icon="icons/factions/forces-of-the-russian-empire.svg" sortIndex="11">
+      <characteristicTypes>
+        <characteristicType name="Score To Increase" id="fe39-6149-4e68-b51f"/>
+        <characteristicType name="Score To Maintain" id="c1f2-cd31-ea40-488c"/>
+        <characteristicType name="Effect" id="477a-4bf9-6e6e-9caf"/>
+      </characteristicTypes>
+    </profileType>
+    <profileType name="Reaction" id="1e78-f7f5-b081-afe4" hidden="false" icon="icons/profiles/reaction.svg" kind="ability" sortIndex="8">
+      <characteristicTypes>
+        <characteristicType name="Trigger" id="95ce-77b7-e0e4-3c1b" kind="annotation"/>
+        <characteristicType name="Effect" id="84f0-157a-5005-b9a9" kind="longText"/>
+      </characteristicTypes>
+    </profileType>
+    <profileType name="Action" id="029d-f6a3-b018-ca50" hidden="false" icon="icons/profiles/action.svg" kind="ability" sortIndex="7">
+      <characteristicTypes>
+        <characteristicType name="Effect" id="9f82-6862-14ed-dd50" kind="longText"/>
+      </characteristicTypes>
+    </profileType>
+    <profileType name="Troop/Cavalry Model" id="693c-f415-e060-4206" hidden="false" icon="icons/profiles/troop-cavalry-model.svg" kind="model" sortIndex="5">
+      <characteristicTypes>
+        <characteristicType name="Movement Value" id="6fed-4bc9-d4e7-3976"/>
+        <characteristicType name="Evasion Value" id="2703-8fe7-b372-59df"/>
+        <characteristicType name="Armor Value" id="fb5c-a278-652c-7566"/>
+        <characteristicType name="Hit Points" id="9f0f-6776-59bd-fc20"/>
+        <characteristicType name="Bravery Bonus" id="8380-51e1-15bd-f6c7">
+          <formatRules>
+            <formatRule name="New Format Rule" id="459e-c2b3-a108-eb54" hidden="false" match="([+-]?\d+)" replace="$1|sign" type="regex">
+              <comment>Prefix sign (+/-)</comment>
+            </formatRule>
+          </formatRules>
+        </characteristicType>
+      </characteristicTypes>
+    </profileType>
+    <profileType name="Elan Bonuses" id="96ad-a297-205e-f7d4" hidden="false" icon="icons/factions/forces-of-the-new-french-republic.svg">
+      <characteristicTypes>
+        <characteristicType name="Effect" id="379a-badf-d2ab-4aa5" kind="annotation"/>
+      </characteristicTypes>
+    </profileType>
   </profileTypes>
-  <categoryEntries>
-    <categoryEntry id="7950-f6f1-38c2-f2dd" name="CORE Armor" hidden="false"/>
-    <categoryEntry id="7110-7fe8-80e2-5e81" name="CORE Support" hidden="false"/>
-    <categoryEntry id="d4be-5aad-8560-5720" name="Transport" hidden="false"/>
-    <categoryEntry id="70eb-c264-a9cb-1bfe" name="Command" hidden="false">
-      <constraints>
-        <constraint field="selections" scope="roster" value="1" percentValue="false" shared="true" includeChildSelections="false" includeChildForces="false" id="42e5-b83b-401a-1b12" type="min"/>
-      </constraints>
-      <modifiers>
-        <modifier type="set" value="0" field="42e5-b83b-401a-1b12">
-          <conditions>
-            <condition type="atLeast" value="1" field="selections" scope="force" childId="e517-0471-12d3-3343" shared="true" includeChildSelections="true"/>
-          </conditions>
-        </modifier>
-      </modifiers>
-    </categoryEntry>
-    <categoryEntry id="662c-810b-f0f7-8258" name="Configuration" hidden="false"/>
-    <categoryEntry id="8d88-522f-d086-d712" name="Armor Platoon Configuration" hidden="false"/>
-    <categoryEntry id="a448-7c15-64c5-b50f" name="Artillery Platoon Configuration" hidden="false"/>
-    <categoryEntry id="85c7-9688-a121-1bdc" name="Infantry Platoon Configuration" hidden="false"/>
-    <categoryEntry id="baba-9300-79c2-8556" name="Recon Platoon Configuration" hidden="false"/>
-    <categoryEntry id="3cff-c57c-6289-d24c" name="Support Platoon Configuration" hidden="false"/>
-    <categoryEntry id="e281-74c9-b00c-1884" name="Mechanized Platoon Configuration" hidden="false"/>
-    <categoryEntry name="Hero" id="33a5-8b7e-49bb-c30d" hidden="false"/>
-    <categoryEntry name="Walker" id="7da2-822e-291f-eccc" hidden="false"/>
-    <categoryEntry name="AUX Armor" id="8136-fed2-db8d-c7a0" hidden="false"/>
-    <categoryEntry name="AUX Infantry" id="a74d-0d07-e5d9-0032" hidden="false"/>
-    <categoryEntry name="AUX Mechanized" id="c87d-0c37-d91f-b4cd" hidden="false"/>
-    <categoryEntry name="AUX Artillery" id="9565-ab3a-3c1b-b959" hidden="false"/>
-    <categoryEntry name="AUX Recon" id="dc85-2f8f-8f0d-4b19" hidden="false"/>
-    <categoryEntry name="CORE Infantry" id="26a5-76cb-5d13-b4a7" hidden="false"/>
-    <categoryEntry name="CORE Artillery" id="8679-d614-ae03-de2c" hidden="false"/>
-    <categoryEntry name="CORE Recon" id="54db-5889-a382-77cb" hidden="false"/>
-    <categoryEntry name="CORE Mechanized" id="7ce6-55a5-44aa-7258" hidden="false"/>
-    <categoryEntry name="AUX Support" id="48f5-3131-be0b-5951" hidden="false"/>
-    <categoryEntry name="Automaton" id="239b-db47-17c9-4f36" hidden="false"/>
-    <categoryEntry name="Battlesuit" id="4ec9-47a4-5562-ea3b" hidden="false"/>
-    <categoryEntry name="Carriage" id="c2bc-81f4-b62b-dc46" hidden="false"/>
-    <categoryEntry name="Cavalry" id="71cc-1c64-2438-4030" hidden="false"/>
-    <categoryEntry name="Flying" id="b250-bcf3-850c-e556" hidden="false"/>
-    <categoryEntry name="Superheavy" id="6f95-29a9-8d9a-a5fb" hidden="false"/>
-    <categoryEntry name="Tracked" id="7616-a9f8-6205-af0e" hidden="false"/>
-    <categoryEntry name="Troop" id="6dc4-41a4-7144-d10c" hidden="false"/>
-    <categoryEntry name="Vehicle" id="de0d-e12c-a964-4e46" hidden="false"/>
-    <categoryEntry name="Engineer" id="fea7-21e6-bb88-f8ed" hidden="false"/>
-    <categoryEntry name="Crewed Weapon" id="0210-dcc7-546b-3981" hidden="false"/>
-    <categoryEntry name="Specialist" id="65b3-23be-2255-a9f6" hidden="false"/>
-    <categoryEntry name="Siege" id="6458-4093-473e-e12f" hidden="false"/>
-    <categoryEntry name="Veteran" id="7cbc-7bcb-5750-df1d" hidden="false"/>
-    <categoryEntry name="Attache" id="6cee-690d-b6de-aa15" hidden="false"/>
-    <categoryEntry name="Scout" id="2aa2-d811-87ac-0844" hidden="false"/>
-    <categoryEntry name="SPC Armor" id="c650-aa93-b1ce-0970" hidden="false"/>
-    <categoryEntry name="SPC Artillery" id="adc7-9c83-fa3a-e7da" hidden="false"/>
-    <categoryEntry name="SPC Infantry" id="eae9-4e17-22cb-4491" hidden="false"/>
-    <categoryEntry name="SPC Mechanized" id="cf6f-f672-129a-1bfb" hidden="false"/>
-    <categoryEntry name="SPC Recon" id="893b-458b-4e03-6e5e" hidden="false"/>
-    <categoryEntry name="SPC Support" id="869c-51f1-d04f-a8ce" hidden="false"/>
-    <categoryEntry name="Army Specialization" id="b200-6914-09f3-4db0" hidden="false">
-      <constraints>
-        <constraint type="min" value="1" field="selections" scope="roster" shared="true" id="f891-e40d-0047-4f6a" includeChildSelections="true" includeChildForces="true"/>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="aa13-e06e-4af8-a6fb"/>
-      </constraints>
-    </categoryEntry>
-  </categoryEntries>
-  <forceEntries>
-    <forceEntry name="Armor Platoon" id="fae0-4a12-4ae4-5f9b" hidden="false">
-      <categoryLinks>
-        <categoryLink name="Armor Platoon Configuration" hidden="false" id="4d46-8d92-2967-4294" targetId="8d88-522f-d086-d712" primary="false"/>
-        <categoryLink name="Command" hidden="false" id="125f-6646-3405-160a" targetId="70eb-c264-a9cb-1bfe">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="beab-a037-c98d-f6d4" includeChildSelections="false"/>
-            <constraint type="min" value="1" field="selections" scope="force" shared="true" id="5b9c-e92e-4542-44bd" includeChildSelections="true"/>
-          </constraints>
-          <modifiers>
-            <modifier type="set" value="0" field="5b9c-e92e-4542-44bd">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="force" childId="e517-0471-12d3-3343" shared="true" includeChildSelections="true"/>
-              </conditions>
-            </modifier>
-            <modifier type="increment" value="1" field="beab-a037-c98d-f6d4">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="parent" childId="33a5-8b7e-49bb-c30d" shared="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="3743-e631-0685-3b76" targetId="33a5-8b7e-49bb-c30d">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="8751-b495-524f-c137"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="SPC Armor" hidden="false" id="da17-3405-b817-5a30" targetId="c650-aa93-b1ce-0970">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="dd77-3d7e-e6a2-8422"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="CORE Armor" hidden="false" id="6eed-d29d-0cfc-4d40" targetId="7950-f6f1-38c2-f2dd" primary="false">
-          <constraints>
-            <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="61af-eb8a-5621-2d51" includeChildSelections="false"/>
-            <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="c4b4-926c-3450-bd94" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="set" value="1" field="61af-eb8a-5621-2d51">
-              <conditions>
-                <condition type="greaterThan" value="0" field="selections" scope="force" childId="6f95-29a9-8d9a-a5fb" shared="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="AUX Armor" hidden="false" id="2bb1-941c-bc98-bcbe" targetId="8136-fed2-db8d-c7a0" primary="false">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="7139-b185-c779-7e9d" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-      </categoryLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </forceEntry>
-    <forceEntry name="Artillery Platoon" id="d61b-5a5c-9008-3c0b" hidden="false">
-      <categoryLinks>
-        <categoryLink name="Artillery Platoon Configuration" hidden="false" id="f772-61f7-8c62-52b6" targetId="a448-7c15-64c5-b50f" primary="false"/>
-        <categoryLink name="Command" hidden="false" id="88e8-dd88-670f-ca67" targetId="70eb-c264-a9cb-1bfe">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="force" shared="true" id="1a5e-3a41-33ef-0b84" includeChildSelections="true"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="7690-b39c-7e8a-30a4" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="set" value="0" field="1a5e-3a41-33ef-0b84">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="force" childId="e517-0471-12d3-3343" shared="true" includeChildSelections="true"/>
-              </conditions>
-            </modifier>
-            <modifier type="increment" value="1" field="7690-b39c-7e8a-30a4">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="parent" childId="33a5-8b7e-49bb-c30d" shared="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="d656-c8f5-c8aa-0237" targetId="33a5-8b7e-49bb-c30d">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="283a-2a05-a1d8-2eff"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="SPC Artillery" hidden="false" id="4bdd-15d5-43b5-643c" targetId="adc7-9c83-fa3a-e7da">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="f25d-b77c-27da-eeab"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="CORE Artillery" hidden="false" id="1ece-36c4-7a7d-dfa4" targetId="8679-d614-ae03-de2c" primary="false">
-          <constraints>
-            <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="d249-a21e-6882-50c4" includeChildSelections="false"/>
-            <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="632e-f737-c507-cb4f" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="set" value="1" field="d249-a21e-6882-50c4">
-              <conditions>
-                <condition type="greaterThan" value="0" field="selections" scope="force" childId="6f95-29a9-8d9a-a5fb" shared="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="AUX Artillery" hidden="false" id="4ea6-6da4-8cd4-4144" targetId="9565-ab3a-3c1b-b959" primary="false">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="0295-94da-a785-2e47" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="Transport" hidden="true" id="e711-0b0e-bca3-d7f2" targetId="d4be-5aad-8560-5720">
-          <constraints>
-            <constraint type="max" value="0" field="selections" scope="parent" shared="true" id="793c-42e1-8084-a3b9" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="increment" value="1" field="793c-42e1-8084-a3b9">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-            <modifier type="set" value="false" field="hidden">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-      </categoryLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </forceEntry>
-    <forceEntry name="Infantry Platoon" id="2250-4111-e2c2-bb10" hidden="false">
-      <categoryLinks>
-        <categoryLink name="Infantry Platoon Configuration" hidden="false" id="e852-1fd2-77ea-6fc3" targetId="85c7-9688-a121-1bdc" primary="false"/>
-        <categoryLink name="Command" hidden="false" id="e4c1-dc1e-d31f-7065" targetId="70eb-c264-a9cb-1bfe">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="force" shared="true" id="71be-21e1-b51a-cdcc" includeChildSelections="true"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b7e3-e9fc-2600-e754" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="set" value="0" field="71be-21e1-b51a-cdcc">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="force" childId="e517-0471-12d3-3343" shared="true" includeChildSelections="true"/>
-              </conditions>
-            </modifier>
-            <modifier type="increment" value="1" field="b7e3-e9fc-2600-e754">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="parent" childId="33a5-8b7e-49bb-c30d" shared="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="e9ab-289-2a22-9f66" targetId="33a5-8b7e-49bb-c30d">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="155a-4dbd-0cdb-52cc"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="SPC Infantry" hidden="false" id="8aaf-1ee2-beaa-4f41" targetId="eae9-4e17-22cb-4491">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="a530-1aeb-51e2-0e7a"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="CORE Infantry" hidden="false" id="e84a-3154-3391-7316" targetId="26a5-76cb-5d13-b4a7" primary="false">
-          <constraints>
-            <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="e12e-dfb1-d241-43fc" includeChildSelections="false"/>
-            <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="858d-72e7-6ab4-d909" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="AUX Infantry" hidden="false" id="b5c2-124e-68d9-f5ed" targetId="a74d-0d07-e5d9-0032" primary="false">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="7421-ba37-56dc-b535" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="increment" value="1" field="7421-ba37-56dc-b535">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="parent" childId="c361-52d6-40f6-2cee" shared="true" includeChildSelections="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="Transport" hidden="true" id="5e21-1453-8bf5-0af3" targetId="d4be-5aad-8560-5720">
-          <constraints>
-            <constraint type="max" value="0" field="selections" scope="parent" shared="true" id="abff-7223-f6ea-7adf" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="increment" value="1" field="abff-7223-f6ea-7adf">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-            <modifier type="set" value="false" field="hidden">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-      </categoryLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </forceEntry>
-    <forceEntry name="Mechanized Platoon" id="29bb-b3e2-3fbb-9ad5" hidden="false">
-      <categoryLinks>
-        <categoryLink name="Mechanized Platoon Configuration" hidden="false" id="b044-04a1-2e36-d6f3" targetId="e281-74c9-b00c-1884" primary="false"/>
-        <categoryLink name="Command" hidden="false" id="4924-42e4-59c7-a760" targetId="70eb-c264-a9cb-1bfe">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="force" shared="true" id="7650-e1e6-938e-7490" includeChildSelections="true"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="37e9-450b-ba63-3d6f" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="set" value="0" field="7650-e1e6-938e-7490">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="force" childId="e517-0471-12d3-3343" shared="true" includeChildSelections="true"/>
-              </conditions>
-            </modifier>
-            <modifier type="increment" value="1" field="37e9-450b-ba63-3d6f">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="parent" childId="33a5-8b7e-49bb-c30d" shared="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="1898-9002-611f-d2db" targetId="33a5-8b7e-49bb-c30d">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b5f3-8c3a-0f2c-6012"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="SPC Mechanized" hidden="false" id="958a-4fcf-e83a-a6f5" targetId="cf6f-f672-129a-1bfb">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="36ec-e3b9-607a-1e0b"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="CORE Mechanized" hidden="false" id="0a9c-4572-fdc3-8da3" targetId="7ce6-55a5-44aa-7258" primary="false">
-          <constraints>
-            <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="f5d6-ee93-6772-3ac6" includeChildSelections="false"/>
-            <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="b42c-1d50-26c5-3c90"/>
-          </constraints>
-          <modifiers>
-            <modifier type="increment" value="1" field="f5d6-ee93-6772-3ac6">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="force" childId="c361-52d6-40f6-2cee" shared="true" includeChildSelections="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="AUX Mechanized" hidden="false" id="931f-b95a-7068-3aa4" targetId="c87d-0c37-d91f-b4cd" primary="false">
-          <constraints>
-            <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="679a-2d-6b10-7e7b" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="Transport" hidden="true" id="c544-9294-5dcb-25c9" targetId="d4be-5aad-8560-5720">
-          <constraints>
-            <constraint type="max" value="0" field="selections" scope="parent" shared="true" id="a44d-e3ab-9d0f-9329" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="increment" value="1" field="a44d-e3ab-9d0f-9329">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-            <modifier type="set" value="false" field="hidden">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-      </categoryLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="1"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="1"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </forceEntry>
-    <forceEntry name="Recon Platoon" id="df9c-5241-555f-2018" hidden="false">
-      <categoryLinks>
-        <categoryLink name="Recon Platoon Configuration" hidden="false" id="67e4-f520-433b-c784" targetId="baba-9300-79c2-8556" primary="false"/>
-        <categoryLink name="Command" hidden="false" id="85ce-3a90-edf6-5152" targetId="70eb-c264-a9cb-1bfe">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="force" shared="true" id="4889-5867-3a08-7e9f" includeChildSelections="true"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a3e9-bad6-36ae-291c" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="set" value="0" field="4889-5867-3a08-7e9f">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="force" childId="e517-0471-12d3-3343" shared="true" includeChildSelections="true"/>
-              </conditions>
-            </modifier>
-            <modifier type="increment" value="1" field="a3e9-bad6-36ae-291c">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="parent" childId="33a5-8b7e-49bb-c30d" shared="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="7c5e-509d-4afa-375f" targetId="33a5-8b7e-49bb-c30d">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="2905-d55c-72c5-28a9"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="SPC Recon" hidden="false" id="ac56-00da-aa45-1569" targetId="893b-458b-4e03-6e5e">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="5809-5c32-3d1f-decf"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="CORE Recon" hidden="false" id="c950-a3cd-d372-f174" targetId="54db-5889-a382-77cb" primary="false">
-          <constraints>
-            <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="4f8-6ba7-7b4d-88c" includeChildSelections="false"/>
-            <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="cc57-25d0-a105-f341" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="set" value="1" field="cc57-25d0-a105-f341">
-              <conditions>
-                <condition type="greaterThan" value="0" field="selections" scope="force" childId="6f95-29a9-8d9a-a5fb" shared="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="AUX Recon" hidden="false" id="72c3-98ce-d99b-c489" targetId="dc85-2f8f-8f0d-4b19">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="418c-b4e9-fbe2-f1af" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="Transport" hidden="true" id="a3a7-bc60-b742-3060" targetId="d4be-5aad-8560-5720">
-          <constraints>
-            <constraint type="max" value="0" field="selections" scope="parent" shared="true" id="14c4-500d-55f8-b10f" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="increment" value="1" field="14c4-500d-55f8-b10f">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-            <modifier type="set" value="false" field="hidden">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-      </categoryLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="2"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </forceEntry>
-    <forceEntry name="Support Platoon" id="c571-bda4-1e0f-ed1f" hidden="false">
-      <categoryLinks>
-        <categoryLink name="Support Platoon Configuration" hidden="false" id="4f7e-1819-2fb1-7f22" targetId="3cff-c57c-6289-d24c" primary="false"/>
-        <categoryLink name="Command" hidden="false" id="fcfb-2bd5-36b0-c375" targetId="70eb-c264-a9cb-1bfe">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="force" shared="true" id="e399-8a37-db84-87a3" includeChildSelections="true"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="7823-156b-acd5-68c0" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="set" value="0" field="e399-8a37-db84-87a3">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="force" childId="e517-0471-12d3-3343" shared="true" includeChildSelections="true"/>
-              </conditions>
-            </modifier>
-            <modifier type="increment" value="1" field="7823-156b-acd5-68c0">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="parent" childId="33a5-8b7e-49bb-c30d" shared="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="f976-e1cd-f502-94b8" targetId="33a5-8b7e-49bb-c30d">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="5060-289c-cec0-8ae1"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="SPC Support" hidden="false" id="1635-4c0b-6ed5-0d6a" targetId="869c-51f1-d04f-a8ce">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="1dfc-105e-83a1-d600"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="CORE Support" hidden="false" id="a522-66b7-f6d9-edd1" targetId="7110-7fe8-80e2-5e81" primary="false">
-          <constraints>
-            <constraint type="min" value="2" field="selections" scope="parent" shared="true" id="4f28-f1a3-12bb-a1b" includeChildSelections="false"/>
-            <constraint type="max" value="4" field="selections" scope="parent" shared="true" id="8af2-3def-99a8-0424" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="AUX Support" hidden="false" id="a0ef-3c31-3647-9092" targetId="48f5-3131-be0b-5951" primary="false">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="9f03-7e78-6e9c-727a" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="Transport" hidden="true" id="5da9-f146-dfea-78b7" targetId="d4be-5aad-8560-5720">
-          <constraints>
-            <constraint type="max" value="0" field="selections" scope="parent" shared="true" id="6065-b29f-f473-d9d1" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="increment" value="1" field="6065-b29f-f473-d9d1">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-            <modifier type="set" value="false" field="hidden">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-      </categoryLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="2"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </forceEntry>
-    <forceEntry name="Combined Arms Platoon" id="e78b-876f-a197-77ad" hidden="false">
-      <categoryLinks>
-        <categoryLink name="Command" hidden="false" id="8d83-88f9-81c5-e167" targetId="70eb-c264-a9cb-1bfe">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="force" shared="true" id="c723-a9ef-7e38-fc07" includeChildSelections="true"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="d621-c177-7fcc-6a5d" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="set" value="0" field="c723-a9ef-7e38-fc07">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="force" childId="e517-0471-12d3-3343" shared="true" includeChildSelections="true"/>
-              </conditions>
-            </modifier>
-            <modifier type="increment" value="1" field="d621-c177-7fcc-6a5d">
-              <conditions>
-                <condition type="atLeast" value="1" field="selections" scope="parent" childId="33a5-8b7e-49bb-c30d" shared="true"/>
-              </conditions>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-        <categoryLink name="Hero" hidden="false" id="54f6-e749-30c5-aaaf" targetId="33a5-8b7e-49bb-c30d"/>
-        <categoryLink name="CORE Armor" hidden="false" id="5f24-2641-842a-57ec" targetId="7950-f6f1-38c2-f2dd" primary="false">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="6ad3-2275-216f-3fa1" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="CORE Artillery" hidden="false" id="8b49-47f6-93bd-1a85" targetId="8679-d614-ae03-de2c" primary="false">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="a1da-646e-c0a7-1a90" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="CORE Infantry" hidden="false" id="f29d-ce48-a901-60a7" targetId="26a5-76cb-5d13-b4a7" primary="false">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="4fdf-fa14-58b2-8977" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="CORE Mechanized" hidden="false" id="8f24-2c70-e195-9ee6" targetId="7ce6-55a5-44aa-7258" primary="false">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="806c-187f-79f9-e85e" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="CORE Recon" hidden="false" id="6f0f-508a-7433-1fa1" targetId="54db-5889-a382-77cb" primary="false">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="213d-16cd-4808-d57b" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="CORE Support" hidden="false" id="36d5-27d9-e6e8-4b29" targetId="7110-7fe8-80e2-5e81" primary="false">
-          <constraints>
-            <constraint type="max" value="2" field="selections" scope="parent" shared="true" id="5e73-14a5-0588-688e" includeChildSelections="false"/>
-          </constraints>
-        </categoryLink>
-        <categoryLink name="Transport" hidden="true" id="1465-3432-296a-09b5" targetId="d4be-5aad-8560-5720">
-          <constraints>
-            <constraint type="max" value="0" field="selections" scope="parent" shared="true" id="c24b-29fa-eb68-fe43" includeChildSelections="false"/>
-          </constraints>
-          <modifiers>
-            <modifier type="increment" value="1" field="c24b-29fa-eb68-fe43">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-            <modifier type="set" value="false" field="hidden">
-              <repeats>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="c2bc-81f4-b62b-dc46" shared="true" roundUp="false"/>
-                <repeat value="1" repeats="1" field="selections" scope="parent" childId="6dc4-41a4-7144-d10c" shared="true" roundUp="false"/>
-              </repeats>
-            </modifier>
-          </modifiers>
-        </categoryLink>
-      </categoryLinks>
-    </forceEntry>
-    <forceEntry name="Army Specialization" id="2e26-17bf-8119-1fdc" hidden="false">
-      <categoryLinks>
-        <categoryLink name="Army Specialization" hidden="false" id="5c42-63b0-1c59-f99f" targetId="b200-6914-09f3-4db0"/>
-      </categoryLinks>
-      <constraints>
-        <constraint type="min" value="1" field="forces" scope="roster" shared="true" id="5bc2-286b-7695-7cea"/>
-        <constraint type="max" value="1" field="forces" scope="roster" shared="true" id="a438-fbe7-9f1f-da9f"/>
-      </constraints>
-    </forceEntry>
-  </forceEntries>
-  <entryLinks>
-    <entryLink id="a6a1-638e-1183-e886" name="Infantry Platoon Abilities" hidden="false" collective="false" import="true" targetId="1238-8c88-8030-8d02" type="selectionEntry" defaultAmount="1">
-      <constraints>
-        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="16a8-cc17-4865-35-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="16a8-cc17-4865-35-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-      </constraints>
-      <categoryLinks>
-        <categoryLink id="1e55-d646-8958-934c" name="Infantry Platoon Configuration" hidden="false" targetId="85c7-9688-a121-1bdc" primary="true"/>
-      </categoryLinks>
-    </entryLink>
-    <entryLink id="1e34-f7f1-7553-27dc" name="Recon Platoon Abilities" hidden="false" collective="false" import="true" targetId="c1ca-082a-de8f-6bb5" type="selectionEntry">
-      <constraints>
-        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="832b-52f9-af4d-dd90-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="832b-52f9-af4d-dd90-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-      </constraints>
-      <categoryLinks>
-        <categoryLink id="e6ab-8806-f190-82bd" name="Recon Platoon Configuration" hidden="false" targetId="baba-9300-79c2-8556" primary="true"/>
-      </categoryLinks>
-    </entryLink>
-    <entryLink id="b174-5552-9be1-190a" name="Mechanized Platoon Abilities" hidden="false" collective="false" import="true" targetId="f751-4a6b-6442-3376" type="selectionEntry">
-      <constraints>
-        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="4589-b4cf-dc71-1e5f-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="4589-b4cf-dc71-1e5f-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-      </constraints>
-      <categoryLinks>
-        <categoryLink id="e058-84d7-b9db-8d25" name="Mechanized Platoon Configuration" hidden="false" targetId="e281-74c9-b00c-1884" primary="true"/>
-      </categoryLinks>
-    </entryLink>
-    <entryLink id="8a37-ddd8-12ee-54ef" name="Artillery Platoon Abilities" hidden="false" collective="false" import="true" targetId="6d9a-4874-8e9b-1268" type="selectionEntry">
-      <constraints>
-        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="bb63-a804-b949-6421-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="bb63-a804-b949-6421-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-      </constraints>
-      <categoryLinks>
-        <categoryLink id="0f1a-c80c-e47b-6f52" name="Artillery Platoon Configuration" hidden="false" targetId="a448-7c15-64c5-b50f" primary="true"/>
-      </categoryLinks>
-    </entryLink>
-    <entryLink id="f12c-1614-fdfd-99ca" name="Support Platoon Abilities" hidden="false" collective="false" import="true" targetId="3181-08f3-ad0b-84db" type="selectionEntry">
-      <constraints>
-        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="4ec7-c227-2b1a-9187-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="4ec7-c227-2b1a-9187-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-      </constraints>
-      <categoryLinks>
-        <categoryLink id="bf11-6ece-5429-df3a" name="Support Platoon Configuration" hidden="false" targetId="3cff-c57c-6289-d24c" primary="true"/>
-      </categoryLinks>
-    </entryLink>
-    <entryLink id="6476-1d95-0634-0e28" name="Armor Platoon Abilities" hidden="false" collective="false" import="true" targetId="86bb-e1be-717a-6587" type="selectionEntry">
-      <constraints>
-        <constraint field="selections" scope="parent" value="1" percentValue="false" shared="true" includeChildSelections="false" includeChildForces="false" id="c9f4-c0e0-f72a-a732-min" type="min"/>
-        <constraint field="selections" scope="parent" value="1" percentValue="false" shared="true" includeChildSelections="false" includeChildForces="false" id="c9f4-c0e0-f72a-a732-max" type="max"/>
-      </constraints>
-      <categoryLinks>
-        <categoryLink id="8b3d-2e4a-b1c5-ee77" name="Armor Platoon Configuration" hidden="false" targetId="8d88-522f-d086-d712" primary="true"/>
-      </categoryLinks>
-    </entryLink>
-  </entryLinks>
-  <sharedSelectionEntries>
-    <selectionEntry id="f709-8138-c84e-fb10" name="Battle Size" hidden="true" collective="false" import="true" type="upgrade">
-      <constraints>
-        <constraint type="min" value="1" field="selections" scope="roster" shared="true" id="a491-1c75-84ef-b6df-min" includeChildSelections="true"/>
-        <constraint type="max" value="1" field="selections" scope="roster" shared="true" id="a491-1c75-84ef-b6df-max" includeChildSelections="true"/>
-      </constraints>
-      <selectionEntryGroups>
-        <selectionEntryGroup id="5ba1-a78d-4f1c-7d96" name="Battle Size" hidden="false" collective="false" import="true" defaultSelectionEntryId="b3ae-ae45-b601-d7ae">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="a464-fcd7-76ae-9da8-min" includeChildSelections="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a464-fcd7-76ae-9da8-max" includeChildSelections="false"/>
-          </constraints>
-          <selectionEntries>
-            <selectionEntry id="dc08-2899-e6f6-89d7" name="1. Engagement (500 Points)" hidden="false" collective="false" import="true" type="upgrade">
-              <costs>
-                <cost name="Munitions" typeId="Points" value="0"/>
-                <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-                <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-              </costs>
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="6417-47ee-38b8-6199" includeChildSelections="false"/>
-              </constraints>
-            </selectionEntry>
-            <selectionEntry id="ed10-a1f7-9ced-2a56" name="2. Skirmish (1000 Points)" hidden="false" collective="false" import="true" type="upgrade">
-              <costs>
-                <cost name="Munitions" typeId="Points" value="0"/>
-                <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-                <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-              </costs>
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b942-39f4-26a7-2e59" includeChildSelections="false"/>
-              </constraints>
-            </selectionEntry>
-            <selectionEntry id="b3ae-ae45-b601-d7ae" name="4. Battle: (2000 Points)" hidden="false" collective="false" import="true" type="upgrade">
-              <costs>
-                <cost name="Munitions" typeId="Points" value="0"/>
-                <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-                <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-              </costs>
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="ef70-b212-1c51-9751" includeChildSelections="false"/>
-              </constraints>
-            </selectionEntry>
-            <selectionEntry id="6ed1-f3b3-69c7-0bac" name="5. Offensive: (2000+ Points)" hidden="false" collective="false" import="true" type="upgrade">
-              <costs>
-                <cost name="Munitions" typeId="Points" value="0"/>
-                <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-                <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-              </costs>
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="84d6-f5fc-8e5b-c55a" includeChildSelections="false"/>
-              </constraints>
-            </selectionEntry>
-            <selectionEntry id="dcb7-e594-59dc-f62b" name="3. Assault (1500 Points)" hidden="false" collective="false" import="true" type="upgrade">
-              <costs>
-                <cost name="Munitions" typeId="Points" value="0"/>
-                <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-                <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-              </costs>
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="fcf1-fb0b-c89f-a226" includeChildSelections="false"/>
-              </constraints>
-            </selectionEntry>
-          </selectionEntries>
-        </selectionEntryGroup>
-      </selectionEntryGroups>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry id="86bb-e1be-717a-6587" name="Armor Platoon Abilities" hidden="false" collective="false" import="true" type="upgrade">
-      <selectionEntries>
-        <selectionEntry id="d8f0-8db4-353b-6d68" name="On the Way!" hidden="false" collective="false" import="true" type="upgrade">
-          <constraints>
-            <constraint field="selections" scope="parent" value="1" percentValue="false" shared="true" includeChildSelections="false" includeChildForces="false" id="d7d9-c855-71a4-7e84-min" type="min"/>
-            <constraint field="selections" scope="parent" value="1" percentValue="false" shared="true" includeChildSelections="false" includeChildForces="false" id="d7d9-c855-71a4-7e84-max" type="max"/>
-          </constraints>
-          <infoLinks>
-            <infoLink id="8ebf-05e8-fca1-8b94" name="On the Way!" hidden="false" targetId="0d92-4ab7-f17c-0286" type="rule"/>
-          </infoLinks>
-          <costs>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Munitions" typeId="Points" value="0"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-          </costs>
-        </selectionEntry>
-        <selectionEntry id="dbad-5ccd-0c37-2e3d" name="Steel Fortress" hidden="false" collective="false" import="true" type="upgrade">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="e5cd-2bef-2814-99e5-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="e5cd-2bef-2814-99e5-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-          </constraints>
-          <infoLinks>
-            <infoLink id="130d-8cfa-2f2b-6739" name="Steel Fortress" hidden="false" targetId="56bd-18e3-04a1-3227" type="rule"/>
-          </infoLinks>
-          <costs>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Munitions" typeId="Points" value="0"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-          </costs>
-        </selectionEntry>
-      </selectionEntries>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry id="1238-8c88-8030-8d02" name="Infantry Platoon Abilities" hidden="false" collective="false" import="true" type="upgrade">
-      <categoryLinks>
-        <categoryLink id="dc32-f51b-c702-ad1c" name="Infantry Platoon Configuration" hidden="false" targetId="85c7-9688-a121-1bdc" primary="true"/>
-        <categoryLink id="852e-0745-593d-9c61" name="Infantry Platoon Configuration" hidden="false" targetId="85c7-9688-a121-1bdc" primary="false"/>
-      </categoryLinks>
-      <selectionEntries>
-        <selectionEntry id="e355-1035-2a08-355e" name="Coordinated Attack" hidden="false" collective="false" import="true" type="upgrade">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="ce4e-1057-cbb-d75f-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="ce4e-1057-cbb-d75f-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-          </constraints>
-          <infoLinks>
-            <infoLink id="90a2-934a-3cdf-b72d" name="Coordinated Attack" hidden="false" targetId="3897-33c2-b987-e81d" type="rule"/>
-          </infoLinks>
-          <costs>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Munitions" typeId="Points" value="0"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-          </costs>
-        </selectionEntry>
-        <selectionEntry id="617a-93c2-4358-1781" name="Flanking Maneuver" hidden="false" collective="false" import="true" type="upgrade">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="8223-ee1f-6972-1448-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="8223-ee1f-6972-1448-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-          </constraints>
-          <infoLinks>
-            <infoLink id="86d1-19b3-2434-2bf8" name="Flanking Maneuver" hidden="false" targetId="c461-b91e-f6c6-5dd8" type="rule"/>
-          </infoLinks>
-          <costs>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Munitions" typeId="Points" value="0"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-          </costs>
-        </selectionEntry>
-      </selectionEntries>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry id="6d9a-4874-8e9b-1268" name="Artillery Platoon Abilities" hidden="false" collective="false" import="true" type="upgrade">
-      <categoryLinks>
-        <categoryLink id="aee4-15ae-6ae9-68a4" name="Infantry Platoon Configuration" hidden="false" targetId="85c7-9688-a121-1bdc" primary="true"/>
-        <categoryLink id="4df2-54a4-c0ab-5a57" name="Infantry Platoon Configuration" hidden="false" targetId="85c7-9688-a121-1bdc" primary="false"/>
-      </categoryLinks>
-      <selectionEntries>
-        <selectionEntry id="33cd-48a7-8c3a-8bfa" name="Rounds on Target" hidden="false" collective="false" import="true" type="upgrade">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="dd8a-f1a1-a61-c352-min-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="dd8a-f1a1-a61-c352-min-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-          </constraints>
-          <infoLinks>
-            <infoLink id="a5d0-f99b-a2c2-31e8" name="Rounds on Target" hidden="false" targetId="9f61-2072-566a-5d02" type="rule"/>
-          </infoLinks>
-          <costs>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Munitions" typeId="Points" value="0"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-          </costs>
-        </selectionEntry>
-        <selectionEntry type="upgrade" import="true" name="Pre-Registered Targets" hidden="false" id="937c-73c6-b008-f7fb">
-          <infoLinks>
-            <infoLink name="Pre-Registered Targets" id="5f14-9502-12fc-de91" hidden="false" type="rule" targetId="b64b-4ada-29c0-088b"/>
-          </infoLinks>
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="10bc-44b7-660c-08e2-min" includeChildSelections="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="10bc-44b7-660c-08e2-max" includeChildSelections="false"/>
-          </constraints>
-        </selectionEntry>
-      </selectionEntries>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry id="f751-4a6b-6442-3376" name="Mechanized Platoon Abilities" hidden="false" collective="false" import="true" type="upgrade">
-      <categoryLinks>
-        <categoryLink id="9636-3364-140e-28f1" name="Infantry Platoon Configuration" hidden="false" targetId="85c7-9688-a121-1bdc" primary="true"/>
-        <categoryLink id="607c-0d72-084a-867c" name="Infantry Platoon Configuration" hidden="false" targetId="85c7-9688-a121-1bdc" primary="false"/>
-      </categoryLinks>
-      <selectionEntries>
-        <selectionEntry id="1642-3b94-5a95-75ae" name="Rolling Wall" hidden="false" collective="false" import="true" type="upgrade">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="f9ac-703c-dafe-6545-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="f9ac-703c-dafe-6545-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-          </constraints>
-          <infoLinks>
-            <infoLink id="c447-dcd0-5736-f31b" name="Rolling Wall" hidden="false" targetId="bc6a-e3fc-4eb5-a422" type="rule"/>
-          </infoLinks>
-          <costs>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Munitions" typeId="Points" value="0"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-          </costs>
-        </selectionEntry>
-        <selectionEntry type="upgrade" import="true" name="Infantry Escort" hidden="false" id="1b17-7d7c-bbce-0d87">
-          <infoLinks>
-            <infoLink name="Infantry Escort" id="d9c8-3856-3222-8537" hidden="false" type="rule" targetId="59e4-5ed8-7949-245c"/>
-          </infoLinks>
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="69c1-410e-a1f3-59c6-min" includeChildSelections="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="69c1-410e-a1f3-59c6-max" includeChildSelections="false"/>
-          </constraints>
-        </selectionEntry>
-      </selectionEntries>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry id="c1ca-082a-de8f-6bb5" name="Recon Platoon Abilities" hidden="false" collective="false" import="true" type="upgrade">
-      <categoryLinks>
-        <categoryLink id="911c-5363-860d-3b04" name="Infantry Platoon Configuration" hidden="false" targetId="85c7-9688-a121-1bdc" primary="true"/>
-        <categoryLink id="8afe-11fb-5dd9-d3bb" name="Infantry Platoon Configuration" hidden="false" targetId="85c7-9688-a121-1bdc" primary="false"/>
-      </categoryLinks>
-      <selectionEntries>
-        <selectionEntry id="0db9-8274-57c5-fa4c" name="Rapid Reconnaissance" hidden="false" collective="false" import="true" type="upgrade">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="63c5-f3c7-f476-27a8-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="63c5-f3c7-f476-27a8-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-          </constraints>
-          <infoLinks>
-            <infoLink id="a473-6239-97b3-f76c" name="Rapid Reconnaissance" hidden="false" targetId="3414-34d7-5dfe-51c3" type="rule"/>
-          </infoLinks>
-          <costs>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Munitions" typeId="Points" value="0"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-          </costs>
-        </selectionEntry>
-        <selectionEntry id="d06b-429d-43dc-d15b" name="Adaptive Control" hidden="false" collective="false" import="true" type="upgrade">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="cdac-fff7-ad20-852b-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="cdac-fff7-ad20-852b-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-          </constraints>
-          <infoLinks>
-            <infoLink id="2bf5-71c0-1fe2-6555" name="Adaptive Control" hidden="false" targetId="7e55-a03a-ffb6-e45a" type="rule"/>
-          </infoLinks>
-          <costs>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Munitions" typeId="Points" value="0"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-          </costs>
-        </selectionEntry>
-      </selectionEntries>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry id="3181-08f3-ad0b-84db" name="Support Platoon Abilities" hidden="false" collective="false" import="true" type="upgrade">
-      <categoryLinks>
-        <categoryLink id="939d-ebd0-3fd7-c6b5" name="Infantry Platoon Configuration" hidden="false" targetId="85c7-9688-a121-1bdc" primary="true"/>
-        <categoryLink id="9eaa-fad0-a1a1-6503" name="Infantry Platoon Configuration" hidden="false" targetId="85c7-9688-a121-1bdc" primary="false"/>
-      </categoryLinks>
-      <selectionEntries>
-        <selectionEntry id="191b-2898-f815-cf40" name="Rapid Fortification" hidden="false" collective="false" import="true" type="upgrade">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="b79-db15-5fa2-b98a-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b79-db15-5fa2-b98a-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-          </constraints>
-          <infoLinks>
-            <infoLink id="9ead-2ef8-ccf0-5e77" name="Rapid Fortification" hidden="false" targetId="9e55-f586-450d-8424" type="rule"/>
-          </infoLinks>
-          <costs>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Munitions" typeId="Points" value="0"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-          </costs>
-        </selectionEntry>
-        <selectionEntry id="31db-d470-d10d-dfc8" name="Tank Hunters" hidden="false" collective="false" import="true" type="upgrade">
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="d714-4e18-ddff-1d34-min" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="d714-4e18-ddff-1d34-max" percentValue="false" includeChildSelections="false" includeChildForces="false"/>
-          </constraints>
-          <infoLinks>
-            <infoLink id="70b9-a91c-9b22-c2c0" name="Tank Hunters" hidden="false" targetId="e24c-5c98-fc23-a3eb" type="rule"/>
-          </infoLinks>
-          <costs>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Munitions" typeId="Points" value="0"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-          </costs>
-        </selectionEntry>
-      </selectionEntries>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Nominate Field Commander" hidden="false" id="a8f2-8cd0-efc0-4a1b">
-      <constraints>
-        <constraint type="min" value="1" field="selections" scope="roster" shared="true" id="c29d-9d49-58c7-f962-min" includeChildSelections="true" includeChildForces="true"/>
-        <constraint type="max" value="1" field="selections" scope="roster" shared="true" id="c29d-9d49-58c7-f962-max" includeChildSelections="true" includeChildForces="true"/>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="25b3-36c8-91d4-d1c5"/>
-      </constraints>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Fragmentation Grenade" hidden="false" id="47ca-8cd6-8c1a-8b67" collective="true">
-      <infoLinks>
-        <infoLink name="Fragmentation Grenade" id="07b1-3d6e-4f9f-c440" hidden="false" targetId="7d4e-0ba3-86f7-ce2f" type="profile"/>
-        <infoLink name="Difficult to Use" id="0223-222b-ee35-b1d3" hidden="false" targetId="22ca-4520-b3df-c16d" type="rule"/>
-        <infoLink name="Close In" id="4463-e216-152d-485e" hidden="false" type="rule" targetId="6f53-dabe-1243-14cf"/>
-      </infoLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="5"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Anti-Tank Grenade" hidden="false" id="df31-4b9c-2573-ce31" collective="true">
-      <infoLinks>
-        <infoLink name="Anti-Tank Grenade" id="e97b-6a88-d497-6848" hidden="false" targetId="c0f6-4740-65bb-2819" type="profile"/>
-        <infoLink name="Critical Shot" id="4cc2-b695-a59f-cdd2" hidden="false" type="rule" targetId="a53f-6c4f-8514-7703"/>
-      </infoLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="20"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Satchel Charge" hidden="false" id="c9b6-4225-5278-d6b4" collective="true">
-      <infoLinks>
-        <infoLink name="Satchel Charge" id="d84d-0eee-efda-20df" hidden="false" targetId="6e0a-772a-e306-00f5" type="profile"/>
-        <infoLink name="Critical Shot" id="59dc-dcf4-d3bf-0d68" hidden="false" type="rule" targetId="a53f-6c4f-8514-7703"/>
-      </infoLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="15"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
+  <sharedInfoGroups>
+    <infoGroup name="Weapon Mounts" id="389e-d546-ccf5-64e2" hidden="false">
       <rules>
-        <rule name="Satchel Charge" id="e8aa-a5b9-5184-b3ab" hidden="false">
-          <description>Once per game you may perform the Demolish Action as a Free Action, or once per game you may Attack with the listed profile.</description>
+        <rule name="Coaxial" id="df90-d7be-6a7f-ad4e" hidden="false">
+          <description>This Weapon is mounted alongside another Weapon. If that Weapon is a Primary Weapon, and this Weapon selects the same Target as it, it may ignore the Inaccurate Special Rule.</description>
+        </rule>
+        <rule name="Linked" id="57e7-96d0-6806-d4d8" hidden="false">
+          <description>This Weapon is mounted alongside other identical Weapons, it must select the same Target as those Weapons. If one of these Weapons is a Primary Weapon, this one is considered to be one as well.</description>
+        </rule>
+        <rule name="Rear-Facing" id="7887-88c8-0f9b-ad00" hidden="false">
+          <description>This Weapon may not be selected as a Primary Weapon.</description>
+        </rule>
+        <rule name="Turret" id="88ba-77a2-4288-c6c0" hidden="false">
+          <description>When this Unit performs the Attack or Take Aim Action, this Weapon Mount may Pivot up to 45 Degrees.</description>
+        </rule>
+        <rule name="Pintle Mount" id="afb9-85ce-6367-ce57" hidden="false">
+          <description>Weapons equipped in Pintle Mounts gain the Point Blank Special Rule. When these Weapons are Selected to Attack, they are considered to have a 360 degree Firing Arc.</description>
+        </rule>
+        <rule name="Embarked Weapon" id="6016-4078-5d10-0461" hidden="false">
+          <description>If there are no Units Embarked within this Unit, Weapons equipped on this Mount may not be designated as Primary Weapons, and may not be selected to Attack. For each Unit Embarked in this Unit, you may select up to two Weapons in this type of Mount to be a Primary Weapon.</description>
         </rule>
       </rules>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Smoke Grenade" hidden="false" id="ef44-d791-e3da-0a08">
-      <rules>
-        <rule name="Pop Smoke" id="5f59-02a8-614b-4541" hidden="false">
-          <description>As a Free Action or Reaction, you may place a Smoke Token within 8” of this unit.</description>
-        </rule>
-        <rule name="Smoke Token" id="baf1-2628-0ec7-d886" hidden="false">
-          <description>25mm base; Units within 6” of this Token are considered to be Obscured. Attacks passing through this 6” radius are considered to be taken through Obscuring terrain. At the beginning of the Command Phase, this Token Drifts, if you roll a 1 to Drift this Token is removed. If this Token has Drifted before, instead, remove this Token.</description>
-        </rule>
-      </rules>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="15"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-      <infoLinks>
-        <infoLink name="Ammo" id="5ca2-3acd-0c22-71da" hidden="false" type="rule" targetId="2056-c454-be5c-ea02">
-          <modifiers>
-            <modifier type="append" value="1" field="name"/>
-          </modifiers>
-        </infoLink>
-      </infoLinks>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Smoke Launchers" hidden="false" id="cdfc-fb66-7530-44d8">
-      <rules>
-        <rule name="Pop Smoke" id="f052-2791-2fb1-4f75" hidden="false">
-          <description>As a Free Action or Reaction, you may place a Smoke Token within 8” of this unit.</description>
-        </rule>
-        <rule name="Smoke Token" id="e45e-bb0b-2398-40d3" hidden="false">
-          <description>25mm base; units within 6” of this token are considered to be in Obscuring terrain for the purposes of Attack actions taken by and against those units. Attacks passing through this 6” radius are considered to be taken through Obscuring terrain.</description>
-        </rule>
-      </rules>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="25"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-      <infoLinks>
-        <infoLink name="Ammo" id="2c1e-6e41-b397-2459" hidden="false" type="rule" targetId="2056-c454-be5c-ea02">
-          <modifiers>
-            <modifier type="append" value="2" field="name"/>
-          </modifiers>
-        </infoLink>
-      </infoLinks>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Camouflage Netting" hidden="false" id="0ae0-c2a3-03d0-5d2a">
-      <rules>
-        <rule name="Camouflage Netting" id="6943-a5cf-afb0-c160" hidden="false">
-          <description>Increase this Unit&apos;s Evasion Score by 1.</description>
-        </rule>
-      </rules>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="25"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Bayonet" hidden="false" id="66fd-b75b-f882-3404" collective="true">
-      <infoLinks>
-        <infoLink name="Bayonet" id="a992-b9bd-850f-7da4" hidden="false" type="profile" targetId="3137-3620-f900-f5b0"/>
-        <infoLink name="Charge!" id="9963-0d4b-75c7-df97" hidden="false" type="rule" targetId="6a90-de57-2154-3db3"/>
-      </infoLinks>
-      <constraints>
-        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="2858-2c85-b0d7-2143-min-min" includeChildSelections="false"/>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="2858-2c85-b0d7-2143-min-max" includeChildSelections="false"/>
-      </constraints>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="1"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Spotter&apos;s Scope" hidden="false" id="c8d9-2565-a399-59f9">
-      <infoLinks>
-        <infoLink name="Spotter&apos;s Scope" id="edc9-5baf-ec2e-a81d" hidden="false" type="profile" targetId="09ea-75e9-0221-377b"/>
-        <infoLink name="Battlefield Scanners" id="201c-089a-3109-997f" hidden="false" type="rule" targetId="987d-4b9f-03aa-1235"/>
-      </infoLinks>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Fuel Drums" hidden="false" id="721a-6dbd-31f6-b2b9">
-      <infoLinks>
-        <infoLink name="Fuel Drums" id="ef8c-c689-cbd4-4db0" hidden="false" type="rule" targetId="e6e0-df35-6dc6-fb12"/>
-      </infoLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="15"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-      <constraints>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="bec9-ecef-eb7a-7b79" includeChildSelections="false"/>
-      </constraints>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Binoculars" hidden="false" id="4881-4c15-cfc8-b00c">
-      <infoLinks>
-        <infoLink name="Intelligence" id="4951-d13d-f0f0-e71c" hidden="false" type="rule" targetId="dc7a-f7c9-a54a-9cbc"/>
-        <infoLink name="Intel Gathering" id="fcc0-75e8-8228-4a72" hidden="false" type="rule" targetId="5845-b3b2-62ef-1d40"/>
-      </infoLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="25"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-      <constraints>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a8cd-a3cc-489a-81aa" includeChildSelections="false"/>
-      </constraints>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Entrenching Tool" hidden="false" id="109e-cea5-0e25-727b" collective="true">
-      <infoLinks>
-        <infoLink name="Entrenching Tool" id="191c-8f4c-0552-4711" hidden="false" targetId="0b5d-250c-1a7d-1270" type="profile"/>
-      </infoLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="2"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Flexible Hero" hidden="false" id="6b7f-275e-7716-94b3">
-      <infoLinks>
-        <infoLink name="Flexible Hero" id="86ca-45a3-4d3b-4b71" hidden="false" type="rule" targetId="ba04-cce8-3db9-31d4"/>
-      </infoLinks>
-      <selectionEntryGroups>
-        <selectionEntryGroup name="Options" id="0d3a-bb88-f390-449e" hidden="false" defaultSelectionEntryId="174f-e958-5411-0477">
-          <selectionEntries>
-            <selectionEntry type="upgrade" import="true" name="Attached" hidden="false" id="174f-e958-5411-0477">
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="23ca-b0b8-0ee8-b150" includeChildSelections="false"/>
-              </constraints>
-            </selectionEntry>
-            <selectionEntry type="upgrade" import="true" name="Independent" hidden="false" id="1633-6860-58d3-737a">
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="1593-4856-c5bf-b250" includeChildSelections="false"/>
-              </constraints>
-              <costs>
-                <cost name="Munitions" typeId="Points" value="0"/>
-                <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-                <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-                <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
-              </costs>
-              <infoLinks>
-                <infoLink name="Low Profile" id="cfe0-8d97-5855-8067" hidden="false" type="rule" targetId="06ae-c996-2397-250a"/>
-              </infoLinks>
-            </selectionEntry>
-          </selectionEntries>
-          <constraints>
-            <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="2bfe-1e59-9a78-aa3d-min" includeChildSelections="false"/>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="2bfe-1e59-9a78-aa3d-max" includeChildSelections="false"/>
-          </constraints>
-        </selectionEntryGroup>
-      </selectionEntryGroups>
-      <constraints>
-        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="02d3-7730-e55a-87ce-min" includeChildSelections="false"/>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="02d3-7730-e55a-87ce-max" includeChildSelections="false"/>
-      </constraints>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Distributed Elements" hidden="false" id="c361-52d6-40f6-2cee">
-      <constraints>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="69ec-552b-2cf6-061d" includeChildSelections="false"/>
-      </constraints>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="0"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="-1"/>
-      </costs>
-      <infoLinks>
-        <infoLink name="Distributed Elements" id="47f9-bf17-ac55-3b03" hidden="false" type="rule" targetId="3a38-3263-bf73-12e0"/>
-      </infoLinks>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Designate Command Unit" hidden="true" id="4f50-ceb9-f07a-86c0">
-      <constraints>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="988f-c00e-3f08-ca51" includeChildSelections="false"/>
-        <constraint type="max" value="1" field="selections" scope="force" shared="true" id="3810-2361-0d9c-33e1" includeChildSelections="true"/>
-      </constraints>
-      <modifiers>
-        <modifier type="set" value="false" field="hidden">
-          <conditions>
-            <condition type="atLeast" value="1" field="selections" scope="force" childId="70eb-c264-a9cb-1bfe" shared="true" includeChildSelections="true"/>
-          </conditions>
-        </modifier>
-        <modifier type="set" value="true" field="hidden">
-          <repeats>
-            <repeat value="1" repeats="1" field="selections" scope="parent" childId="824b-bf81-ea20-17d4" shared="true" roundUp="false"/>
-          </repeats>
-        </modifier>
-      </modifiers>
-      <infoLinks>
-        <infoLink name="Attached Commander" id="48ba-e0e3-3f55-39e0" hidden="false" type="rule" targetId="0fed-696b-7352-68a8"/>
-      </infoLinks>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Mounted Officer" hidden="false" id="b6e2-dc80-3c48-1dc4">
-      <infoLinks>
-        <infoLink name="Mounted Attache" id="a6c3-20cc-de7c-7fe4" hidden="false" type="rule" targetId="421e-d2ba-263f-83f2"/>
-      </infoLinks>
-      <constraints>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="dfdf-5853-a7a5-5e7d" includeChildSelections="false"/>
-        <constraint type="min" value="1" field="selections" scope="parent" shared="true" id="68de-933b-6e88-3e74" includeChildSelections="false"/>
-      </constraints>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Jump Packs" hidden="false" id="f632-e702-4d46-59da" defaultAmount="1">
-      <infoLinks>
-        <infoLink name="Aerial Deployment" id="214f-7f8c-76db-dc21" hidden="false" type="rule" targetId="a61e-7e07-d7da-e915"/>
-        <infoLink name="Jump-Packs" id="ebbc-4f93-9719-7d13" hidden="false" targetId="fd2f-2557-0580-c397" type="rule"/>
-      </infoLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="20"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-      <constraints>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="f7bf-e431-f38a-7456" includeChildSelections="false"/>
-      </constraints>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Veteran" hidden="false" id="b068-de68-7a68-a938">
-      <rules>
-        <rule name="Veteran" id="b6c8-f73c-5ade-f649" hidden="false">
-          <description>During the Command Phase, if this Unit&apos;s original Leader Model has not been destroyed, it issues this Unit an Order. This Unit only loses one Action per two Suppression or Concussion Tokens.</description>
-        </rule>
-      </rules>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="25"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-      <constraints>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="daaa-b1b9-7d9e-b2a6" includeChildSelections="false"/>
-      </constraints>
-      <modifiers>
-        <modifier type="add" value="7cbc-7bcb-5750-df1d" field="category"/>
-      </modifiers>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Medical Bag" hidden="false" id="d619-a81c-0ed7-a998" collective="false">
-      <infoLinks>
-        <infoLink name="Patch-Up" id="da45-43ad-248d-f1e9" hidden="false" targetId="5c34-f6f8-aee6-439c" type="rule"/>
-      </infoLinks>
-      <costs>
-        <cost name="Munitions" typeId="Points" value="15"/>
-        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-      </costs>
-    </selectionEntry>
-    <selectionEntry type="upgrade" import="true" name="Specialist Command" hidden="false" id="e517-0471-12d3-3343">
-      <constraints>
-        <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="cbe3-4c25-c486-ce5e" includeChildSelections="false"/>
-      </constraints>
-      <rules>
-        <rule name="Specialist Command" id="0ac5-2e5f-1543-1fbe" hidden="false">
-          <description>This Specialist may be considered this Platoon&apos;s Commander.</description>
-        </rule>
-      </rules>
-      <modifiers>
-        <modifier type="add" value="70eb-c264-a9cb-1bfe" field="category"/>
-      </modifiers>
-    </selectionEntry>
-  </sharedSelectionEntries>
+    </infoGroup>
+  </sharedInfoGroups>
+  <sharedProfiles>
+    <profile name="Troop Actions" id="0936-84e8-76d0-501a" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Dig in, Move, Take Aim</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Capture</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Sentry, Shock</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback, Rally</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Vehicle Actions" id="ed5a-9492-6407-a9f1" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Move, Take Aim</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Shock</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Capture, Steady, Disengage, Overwatch</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Scout Vehicle Actions" id="e02c-5a58-9b36-5c37" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Capture, Dash, Move, Take Aim</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Shock</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Overwatch</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Siege Carriage Actions" id="8aaf-072f-5000-d2b9" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Take Aim, Adjust Coordinates, Detach</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Move, Steady, Disengage</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Fallback</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Engineer Troop Actions" id="335b-34df-c974-9c3b" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Dig in, Move, Take Aim, Demolish, Rally</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Capture, Build</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Sentry, Shock</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Carriage Actions" id="1761-68e7-b0e6-e086" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Overwatch</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Take Aim, Detach</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Capture, Move, Steady, Disengage</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Fallback</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Command Actions" id="237b-8d1e-014e-539d" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Inspire</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73"/>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503"/>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9"/>
+      </characteristics>
+    </profile>
+    <profile name="Siege Vehicle Actions" id="ad55-69e8-9339-6df7" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Move, Attack, Dash</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Take Aim, Adjust Coordinates</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Cavalry Actions" id="95c6-33a2-c463-50c9" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Capture, Move, Take Aim, Shock</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Dash</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Sentry</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Fallback, Rally</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Crewed Weapon Siege Troop Actions" id="a630-8180-c3b3-9f81" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Dig in</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Adjust Coordinates, Take Aim, Capture</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Move</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback, Rally</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Crewed Weapon Troop Actions" id="7959-03e6-fdc4-3adf" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Dig in, Overwatch</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Take Aim, Capture</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Move</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback, Rally</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Engineer Vehicle Actions" id="ba32-3e2e-765c-654b" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Move, Attack, Take Aim, Dash, Demolish</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Build, Shock</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Capture, Disengage, Overwatch</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Hero Actions" id="ca2a-7f10-72a9-2a56" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Dig in, Move, Take Aim, Inspire</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73"/>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Sentry</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback, Rally</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Command Vehicle Actions" id="8bc2-5843-ca96-b11b" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Move, Take Aim</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Rally, Shock</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Capture, Steady, Disengage, Overwatch</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Command Scout Vehicle Actions" id="48fa-5429-0e47-55af" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
+      <characteristics>
+        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Capture, Dash, Move, Take Aim</characteristic>
+        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Rally, Shock</characteristic>
+        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Overwatch</characteristic>
+        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback, Inspire</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Anti-Personnel Mine" id="4079-55bc-dbaf-716a" hidden="false" typeId="Weapon" typeName="Weapon">
+      <characteristics>
+        <characteristic name="Range Value" typeId="23fd-52ca-c658-ab9b">E</characteristic>
+        <characteristic name="Hits Value" typeId="60de-dad6-12a2-68b4">15</characteristic>
+        <characteristic name="Armor Penetration Value" typeId="a8b4-f834-f9e0-2df8">0</characteristic>
+        <characteristic name="Damage Value" typeId="92d5-d0e9-5e47-86ca">2</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1"/>
+        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Melee, Bomb, Explosive</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Anti-Tank Mine" id="a429-f9bd-a54a-8799" hidden="false" typeId="Weapon" typeName="Weapon">
+      <characteristics>
+        <characteristic name="Range Value" typeId="23fd-52ca-c658-ab9b">E</characteristic>
+        <characteristic name="Hits Value" typeId="60de-dad6-12a2-68b4">5</characteristic>
+        <characteristic name="Armor Penetration Value" typeId="a8b4-f834-f9e0-2df8">8</characteristic>
+        <characteristic name="Damage Value" typeId="92d5-d0e9-5e47-86ca">1D10</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1"/>
+        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Melee, Bomb, Explosive</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Air Strike" id="cfe0-5171-6329-48bb" hidden="false" typeId="Weapon" typeName="Weapon">
+      <characteristics>
+        <characteristic name="Range Value" typeId="23fd-52ca-c658-ab9b">-</characteristic>
+        <characteristic name="Hits Value" typeId="60de-dad6-12a2-68b4">10</characteristic>
+        <characteristic name="Armor Penetration Value" typeId="a8b4-f834-f9e0-2df8">1</characteristic>
+        <characteristic name="Damage Value" typeId="92d5-d0e9-5e47-86ca">2</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Suppressive, Ordnance 2</characteristic>
+        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Cannon, Explosive</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Embankment" id="f8cc-c944-4269-33fa" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+      <characteristics>
+        <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">N/A</characteristic>
+        <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">This Fortification may only be constructed by Vehicles with the Dozer Blade Equipment. Counts as Light Cover for Vehicles and Medium Cover for Troops and Cavalry.
+
+Area, Heavy Terrain, Rough</characteristic>
+        <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">5” x 3” x 2”</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Long-Range Artillery" id="018f-bc83-97b6-b713" hidden="false" typeId="Weapon" typeName="Weapon">
+      <characteristics>
+        <characteristic name="Range Value" typeId="23fd-52ca-c658-ab9b">-</characteristic>
+        <characteristic name="Hits Value" typeId="60de-dad6-12a2-68b4">8</characteristic>
+        <characteristic name="Armor Penetration Value" typeId="a8b4-f834-f9e0-2df8">5</characteristic>
+        <characteristic name="Damage Value" typeId="92d5-d0e9-5e47-86ca">5</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Ordnance 3, Bombard 3</characteristic>
+        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Howitzer, Explosive</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Poison Gas" id="016d-e75a-6168-c05e" hidden="false" typeId="Weapon" typeName="Weapon">
+      <characteristics>
+        <characteristic name="Range Value" typeId="23fd-52ca-c658-ab9b">E</characteristic>
+        <characteristic name="Hits Value" typeId="60de-dad6-12a2-68b4">6</characteristic>
+        <characteristic name="Armor Penetration Value" typeId="a8b4-f834-f9e0-2df8">N/A</characteristic>
+        <characteristic name="Damage Value" typeId="92d5-d0e9-5e47-86ca">1</characteristic>
+        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Gas!</characteristic>
+        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Melee, Gas</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Patch Up" id="fae7-318e-da76-3416" hidden="false" typeId="029d-f6a3-b018-ca50" typeName="Action">
+      <characteristics>
+        <characteristic name="Effect" typeId="9f82-6862-14ed-dd50">Select a friendly Non-Automaton, Non-Battlesuit Troop Unit within 3&quot; (including this unit). Restore 1D5 worth of HP to that Unit. Destroyed Models may be returned in this way, but all Models in the Unit must be at their maximum HP before another Model may be returned. This Unit may expend an additional Action, if it does, you may instead return 1D5+3 HP. 
+
+
+You may not return Attache or Automaton models with this Action.</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Retaliate" id="8434-6577-7814-d53d" hidden="false" typeId="1e78-f7f5-b081-afe4" typeName="Reaction">
+      <characteristics>
+        <characteristic name="Trigger" typeId="95ce-77b7-e0e4-3c1b">After the Resolution of a Ranged Attack targeting this Unit.</characteristic>
+        <characteristic name="Effect" typeId="84f0-157a-5005-b9a9">Immediately perform a Free Attack Action targeting the Unit that triggered this Reaction.</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="Grapple" id="fe67-09ef-f9a3-522e" hidden="false" typeId="029d-f6a3-b018-ca50" typeName="Action">
+      <characteristics>
+        <characteristic name="Effect" typeId="9f82-6862-14ed-dd50">Select an Enemy Unit within Engagement Range. That Unit is now Attached to this one as if it is being Towed. The Grappled Unit may escape the Grapple by performing the Disengage Action. 
+
+
+* When Grappled Units are to be moved, specify the point, according the Towing Rules, that they should be moved to, and then have your opponent move their models.</characteristic>
+      </characteristics>
+    </profile>
+    <profile name="M333 Heavy Howitzer Carriage" id="d022-cba3-e4ec-2f6e" hidden="false" typeId="d3fb-06f3-cc24-ab32" typeName="Vehicle/Carriage Model">
+      <characteristics>
+        <characteristic name="Movement Value" typeId="3e68-f430-0d7c-5747">4&quot;</characteristic>
+        <characteristic name="Evasion Value" typeId="c7f9-7a63-2269-6a82">3</characteristic>
+        <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">6</characteristic>
+        <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">10</characteristic>
+      </characteristics>
+    </profile>
+  </sharedProfiles>
   <sharedRules>
-    <rule id="2f38-62b3-ba2d-80c4" name="Officer" hidden="false">
-      <description>This Unit may issue X Orders per Activation to Units within their platoon or with the same CORE keyword.</description>
-    </rule>
-    <rule id="1fc3-97a8-e24a-a084" name="Crushing Treads" hidden="false">
-      <description>This Unit may pass through Light Fortifications when taking the move action, if it does so, remove those objects from the battlefield.</description>
-    </rule>
-    <rule id="a53f-6c4f-8514-7703" name="Critical Shot" hidden="false">
-      <description>For each unmodified 10 you roll when Attacking with this Weapon, score an additional Hit.</description>
-    </rule>
-    <rule id="4911-2380-864d-8b44" name="Suppressive" hidden="false">
-      <description>When a unit is attacked by weapon(s) with the &quot;Suppressive&quot; keyword, it receives a Suppression Token. (This effect is cumulative)</description>
-    </rule>
-    <rule id="5d4a-ecea-623a-a136" name="Blast" hidden="false">
-      <description>Blast tokens used by this Unit have a range of X” measured from the edge of the 25 mm Blast token. When performing an Attack Action with this weapon, select a Blast token within this weapon&apos;s range that matches their placed token’s Blast value. Roll Attack Action as normal. Remove the token after resolving the attack.
-
-
-*Blast tokens are represented by a 25 mm base.</description>
-    </rule>
-    <rule id="1e7a-7634-bb2b-1ff9" name="Point Blank" hidden="false">
-      <description>This weapon may be selected to fire even if this unit is Engaged.</description>
-    </rule>
-    <rule id="22ca-4520-b3df-c16d" name="Difficult to Use" hidden="false">
-      <description>If this Model selects this weapon to attack with. It may not attack with any other differently named weapons this activation.</description>
-    </rule>
-    <rule id="7235-63bc-0668-6ac4" name="Flames" hidden="false">
-      <description>When making an Attack with this weapon, all Hits succeed automatically. Apply the Burning condition to any Units attacked with this weapon. When a Model carrying a Weapon with this Special Rule is Destroyed, apply the Burning Condition to the Unit it was a part of, and any Units within 3&quot;.</description>
-    </rule>
-    <rule id="2056-c454-be5c-ea02" name="Ammo" hidden="false">
-      <description>This Weapon may only be selected to fire X times per Unit per Game.</description>
-    </rule>
-    <rule id="73c0-9282-d155-0b35" name="Transport" hidden="false">
-      <description>You may Embark X Troops Units in this Transport.</description>
-    </rule>
-    <rule id="c1ce-d022-923f-3147" name="Logistics" hidden="false">
-      <description>At the beginning of each Command phase gain a supply point (SP).</description>
-    </rule>
-    <rule id="7325-1a3f-26e7-5f1e" name="Shield Bash" hidden="false">
-      <description>When an attack is made with this weapon, you may, instead of dealing damage, choose to move one enemy unit that this unit is engaged with 2&quot; in a direction of your choice.</description>
-    </rule>
-    <rule id="9e88-6c38-3a57-c010" name="Towable" hidden="false">
-      <description>This Unit may towed as if it were a Carriage Unit.</description>
-    </rule>
-    <rule id="4c9f-32f0-9723-17cb" name="Cumbersome" hidden="false">
-      <description>Units with this keyword can not activate until all other units in your army have activated this round.</description>
-    </rule>
-    <rule id="987d-4b9f-03aa-1235" name="Battlefield Scanners" hidden="false">
-      <description>If this Weapon is in range when making an Attack Action this Unit gains an Aim Token.</description>
-    </rule>
-    <rule id="e5b9-60eb-5275-52a3" name="Shellshock" hidden="false">
-      <description>If a Unit moves within the Blast Value range or touches a Blast token this Unit has placed, it immediately gains one Suppression token. A Unit can only gain one Suppression from Blast tokens per turn.</description>
-    </rule>
-    <rule id="0648-3007-c58c-c884" name="Indirect" hidden="false">
-      <description>During the Command Phase, Artillery Units will place Blast X tokens anywhere on the battlefield in range of their weapons, regardless of Line Of Sight. Each model in a Unit with Indirect will place its own token. When the Unit is selected to use the Attack Action they can select any Blast token that matches their designated token’s Blast value within range.</description>
-    </rule>
-    <rule id="9375-d461-c135-9e66" name="High Explosive" hidden="false">
-      <description>When attacking a multi-model unit with this weapon, excess damage spills over to other models in that unit.</description>
-    </rule>
-    <rule id="56bd-18e3-04a1-3227" name="Steel Fortress" hidden="false">
-      <description>All Units in the selected Platoon can perform the Capture Action as a Free Action.</description>
-    </rule>
-    <rule id="0d92-4ab7-f17c-0286" name="On the Way!" hidden="false">
-      <description>All Weapons equipped to Units in the selected Platoon lose Difficult to Use for this round.</description>
-    </rule>
-    <rule id="3897-33c2-b987-e81d" name="Coordinated Attack" hidden="false">
-      <description>When you activate the selected Platoon’s Command Squad, you may also activate any other Units within 8” of it that also belong to this Platoon.</description>
-    </rule>
-    <rule id="c461-b91e-f6c6-5dd8" name="Flanking Maneuver" hidden="false">
-      <description>Each time an Enemy Unit is attacked by a Unit in this Platoon, reduce its max cover level by 1 for the round.</description>
-    </rule>
-    <rule id="9f61-2072-566a-5d02" name="Rounds on Target" hidden="false">
-      <description>Anytime you reduce a Dial In counter, move a Blast Token 1”</description>
-    </rule>
-    <rule id="3414-34d7-5dfe-51c3" name="Rapid Reconnaissance" hidden="false">
-      <description>All Units in the selected Platoon can take the Move Action more than once an activation, as a Standard Action.</description>
-    </rule>
-    <rule id="7e55-a03a-ffb6-e45a" name="Adaptive Control" hidden="false">
-      <description>All Units in the selected Platoon may make a Capture Action as a Free Action, whenever they make a Move Action. 
-*Units can use this Free Action at the end or beginning of a Move Action</description>
-    </rule>
-    <rule id="bc6a-e3fc-4eb5-a422" name="Rolling Wall" hidden="false">
-      <description>All Troop Units in the selected Platoon increase their Armor Value by 2 if they are within 6” of a Vehicle Unit.</description>
-    </rule>
-    <rule id="9e55-f586-450d-8424" name="Rapid Fortification" hidden="false">
-      <description>When a Unit in the platoon is selected to perform the Build action, Immediately gain 1 Supply Point.</description>
-    </rule>
-    <rule id="e24c-5c98-fc23-a3eb" name="Tank Hunters" hidden="false">
-      <description>Whenever a Unit in this Platoon makes an attack against a Unit with the Vehicle Keyword, they may reroll any failed Armor checks once.</description>
-    </rule>
-    <rule id="06f4-93c5-6f93-d4df" name="Flying" hidden="false">
-      <description>This Unit ignores all terrain. This Unit may not receive the benefit of Cover. This Unit may move through other Units. This Unit may not be engaged by other Units unless they also have the Flying keyword. Weapons with less than 12&quot; of Range cannot target this unit for an attack. All ranged attacks that target this Unit receive -1 to hit.</description>
-    </rule>
-    <rule id="6db2-42c0-b23d-3b14" name="Shield Generator" hidden="false">
-      <description>Once per Round, as a Reaction, you may Activate this Unit&apos;s Shield Generator. If you do, gain the following effects:
-
-Reduce the A.P. of all incoming Weapon Profiles by 2. 
-
-• If this Unit has not Activated this Round it may spend any number of it’s Actions for the turn to reduce the A.P. by an additional 1
-
-• Bulwark 3
-
-Hits, Range, and A.P. may be decreased only to a minimum of 1.
-These rules do not apply to Weapons with the Flames or Gas Special Rules.</description>
-    </rule>
-    <rule id="6f53-dabe-1243-14cf" name="Close In" hidden="false">
-      <description>When making an Attack with this weapon, Units targeted by this attack do not receive the benefit of cover.</description>
-    </rule>
-    <rule id="dc7a-f7c9-a54a-9cbc" name="Intelligence" hidden="false">
-      <description>At the beginning of each command phase gain an Intel point (IP).</description>
-    </rule>
-    <rule id="3a32-9522-280e-50ce" name="Sniper" hidden="false">
-      <description>This weapon ignores Cover and Units targeted with an attack by it do not gain the benefit of Cover. If you&apos;ve taken aim this turn, choose a model in the targeted unit and use its evasion and armor for the attack rolls, that model also takes the damage from the attack.</description>
-    </rule>
-    <rule id="fd2f-2557-0580-c397" name="Jump-Packs" hidden="false">
-      <description>Once per activation, this Unit may Move as a Free Action, if it does, it may gain the Flying Keyword until its next activation.</description>
-    </rule>
-    <rule id="8e52-a616-aab9-73b8" name="Designated Leader" hidden="false">
+    <rule name="Designated Leader" id="8e52-a616-aab9-73b8" hidden="false">
       <description>This Model must be attached to a non-Command Unit that it shares a CORE Keyword with in this Platoon before the Game starts. After this Model is attached it must be designated as the Leader of the combined Unit. A Unit may not have more than one additional Model attached to it in this way.</description>
-    </rule>
-    <rule name="Scattershot" id="20e-bfac-4fc9-44b9" hidden="false">
-      <description>While making an attack using a weapon with this special rule, if within half range of the target, double your Hits and AP Profile.</description>
-    </rule>
-    <rule name="Slag" id="aaa4-8ad4-e93e-7ead" hidden="false">
-      <description>When a unit is hit by weapon(s) with the &quot;Slag&quot; keyword, its armor value is reduced by 1 until the end of the round. (This effect is cumulative)</description>
-    </rule>
-    <rule name="Heat Ray" id="56bf-a271-a758-6f38" hidden="false">
-      <description>Apply the Burning Condition to Units attacked by this Weapon. When making an Attack with this weapon, you may choose to Modulate. If you do, half this weapon&apos;s Hits profile and double its Armor Penetration until this Attack is resolved.</description>
-    </rule>
-    <rule name="Burrowing" id="ed5f-b19a-332-fe86" hidden="false">
-      <description>Instead of deploying this Unit at the start of the game, you may declare that this model is in En Route. During any Setup Phase after the first Round, you may deploy this unit anywhere on the battlefield no closer than 8&quot; from an Enemy Unit.</description>
-    </rule>
-    <rule name="Not My Job" id="824b-bf81-ea20-17d4" hidden="false">
-      <description>This Unit may not take the Capture Action. This Unit may not have Attaches attached to it.</description>
-    </rule>
-    <rule name="Aerial Deployment" id="a61e-7e07-d7da-e915" hidden="false">
-      <description>Instead of deploying this Unit at the start of the game, you may declare that this model is in En Route. During any Setup Phase after the first Round you may deploy this unit anywhere on the battlefield no closer than 8&quot; from an Enemy Unit.</description>
-    </rule>
-    <rule name="Light on their Feet" id="f708-1439-cbbe-6850" hidden="false">
-      <description>This Unit may take the Fallback Reaction while losing only a single Action during its following Activation.</description>
-    </rule>
-    <rule name="Hunter" id="c061-5561-8d2a-8ab3" hidden="false">
-      <description>When this Unit destroys the Leader Model of an Enemy Command Unit, gain 1 Intel point.</description>
-    </rule>
-    <rule name="Big Game Hunter" id="22ef-ed51-bdad-4ad4" hidden="false">
-      <description>Attacks from this Unit reroll failed Hits against Enemy Units with the Vehicle Keyword.</description>
-    </rule>
-    <rule name="Dangerous Bailout" id="544-9133-e670-6e0c" hidden="false">
-      <description>If this model is destroyed while transporting units, roll 1D10 for each model it was transporting. For each roll of 5 or less, destroy one model before placing the embarked unit within 3” of the destroyed transport”</description>
-    </rule>
-    <rule name="Safe Bailout" id="40dd-ac7-61eb-eaf6" hidden="false">
-      <description>If this model is destroyed while transporting units, roll 1D10 for each model it was transporting. for each roll of 1, destroy one model before placing the unit within 3&quot; of this unit.</description>
-    </rule>
-    <rule name="Bailout" id="4f87-d052-cf5f-ceec" hidden="false">
-      <description>If this Model is destroyed while transporting Units, roll 1D10 for each Model it was transporting. For each roll of 3 or less, destroy one Model before placing the Unit within 3&quot; of this unit.</description>
-    </rule>
-    <rule name="Stable Firing Position" id="21b3-c7af-2fb8-5ab6" hidden="false">
-      <description>If this Unit begins its activation in contact with terrain it gains an Aim Token.</description>
-    </rule>
-    <rule name="Forward Positions" id="239f-191a-232-4894" hidden="false">
-      <description>This Unit may be Deployed outside of your Deployment Zone as long as it is more than 8” away from the Enemy Deployment Zone or any Enemy Unit.</description>
-    </rule>
-    <rule name="Patch-Up" id="5c34-f6f8-aee6-439c" hidden="false">
-      <description>As an action, select a friendly Troop Unit within 3&quot; (including this unit). That Unit either restores all hitpoints lost by one of its models or revives a destroyed model, returning it to the Unit with 1 hitpoint remaining.</description>
-    </rule>
-    <rule name="Battlefield Preparation" id="ea06-55d8-62e2-4f31" hidden="false">
-      <description>At the beginning of the first Action Phase, this Unit may immediately take the Build or Destroy Action once.</description>
-    </rule>
-    <rule name="Open Topped " id="6beb-7c97-fe80-09a9" hidden="false">
-      <description>Units inside this Transport may be activated as normal and may take Ranged Attack Actions while Embarked. They may be selected as the target of a Ranged Attack. These Units receive X levels of cover.</description>
-    </rule>
-    <rule name="Nominate Field Commander" id="653b-4795-0602-9a08" hidden="false">
-      <description>Nominate this unit as your field commander. (This unit must have the highest officer rank in your army).</description>
-    </rule>
-    <rule name="Up-Armored" id="1f7c-515a-0ef2-8614" hidden="false">
-      <description>This Model&apos;s Armor Profile is increased by 1</description>
-    </rule>
-    <rule name="Flexible Hero" id="ba04-cce8-3db9-31d4" hidden="false">
-      <description>This Unit may attach to a Unit in this Platoon as though it has the Designated Leader Special Rule, or be taken as a separate Unit.</description>
-    </rule>
-    <rule name="Fortification Reference" id="b938-f36f-8234-0a26" hidden="false">
-      <description>Hedgehog Tank Trap (1 SP)
-
-
-Deploy three of these per Build Action. Vehicles that touch this
-Fortification must immediately end their Movement Action.
-
-
-Heavy Terrain. 1.5” x 1.5” x 1.5”
-
-
-Barbed Wire (1 SP)
-
-
-Deploy three of these per Build Action within 1” of
-each other. Troops that touch this Fortification must
-immediately end their Movement Action.
-
-
-Obscuring, Rough, Light Terrain. 3” x 1” x 1”
-
-
-Sandbag Wall (1 SP)
-
-
-Units touching this Fortification gain the benefit of Light Cover.
-Considered Rough and Light Terrain.
-Units touching this Fortification can take a Reaction even if they have
-already activated this round. Next time that Unit activates, it only
-loses one Action for doing so. 
-
-
-Rough, Medium Terrain. 5” x 1” x 1”
-
-
-Sandbag Bunker (2 SP)
-
-
-Units touching this Fortification can take a
-Reaction even if they have already activated this
-round. Next time that Unit activates, it only loses
-one Action for doing so.
-
-
-This fortification can be removed by Units with the
-Tracked Keyword or Crashing Footfalls special
-rule.
-
-
-Rough, Heavy Terrain 5” x 3” x 2”
-
-
-Anti - Personnel Minefield (3 SP)
-
-When a Unit performs a Move Action, if at any
-point it touches this Fortification, perform an attack
-against it with the Anti-Personnel Mine Profile*.
-
-
-Rough, Light Terrain* Units do not gain cover for
-being within this terrain feature
-
-
-3” x 8”, Flat.
-
-
-Anti-Tank Minefield (3 SP)
-
-When a Unit performs a Move Action, if at any
-point it touches this Fortification, perform an attack
-against it with the Anti-Tank Mine Profile*.
-
-
-Considered Rough, Light Terrain* Units do not
-gain cover for being within this terrain feature
-
-
-3” x 8”, Flat.</description>
-    </rule>
-    <rule name="Suppressible" id="473a-370d-65e8-1c8d" hidden="false">
-      <description>This unit can gain suppression tokens as though it has the Troops Subtype and can be affected by the “Suppressed” and “Pinned down” conditions.</description>
-    </rule>
-    <rule name="Dual Wield" id="2082-d275-920b-519d" hidden="false">
-      <description>In Melee, this Weapon may be selected to Attack with in addition to another Weapon.</description>
-    </rule>
-    <rule name="Slippery" id="d4e3-7a13-502a-ecd5" hidden="false">
-      <description>If a Vehicle Mounted by this Unit is destroyed, place this Unit&apos;s Infantry Model in base-to-base contact with it at the end of the current activation. While not attached to another Unit, this Unit activates independently and gains the “Troop” Keyword.</description>
-    </rule>
-    <rule name="Hitch" id="320a-d3d0-cf35-7d83" hidden="false">
-      <description>This Unit has access to the free action “Tow”.</description>
-    </rule>
-    <rule name="Command Squad" id="7a39-d162-eaaa-f019" hidden="false">
-      <description>This Model may only Attach to the Units with the Names and Keywords listed.</description>
-    </rule>
-    <rule name="Direct Fire" id="371b-f82b-1fef-54a5" hidden="false">
-      <description>Blast Tokens for this Weapon are placed when this Weapon is selected to Attack rather than in the Command Phase. Blast Tokens placed by this Weapon do not Drift.</description>
-    </rule>
-    <rule name="Ablation Beam" id="a397-8716-ab3d-2773" hidden="false">
-      <description>For each successful Hit Check made by this Weapon, score an additional Hit and increase this Weapon&apos;s AP Profile by 1 for the rest of this Attack.</description>
-    </rule>
-    <rule name="Radio" id="97d3-d9ed-af71-d4d6" hidden="false">
-      <description>This Unit may send or receive orders to or from any other units with the Radio Special Rule regardless of Range.</description>
-    </rule>
-    <rule name="Veteran Crew" id="fe62-95d4-4af0-7a99" hidden="false">
-      <description>This Unit ignore the Difficult to Use Special Rule.</description>
-    </rule>
-    <rule name="Heavy Carriage" id="4d43-378e-5e18-f124" hidden="false">
-      <description>This Unit may only be Towed by Models with more than 10 starting HP.</description>
-    </rule>
-    <rule name="Radio Pack" id="9e5e-ab69-3f3f-545f" hidden="false">
-      <description>Designate one Model in this Unit as a Radioman, if that Model is destroyed, this Unit loses the Radio Special Rule.</description>
-    </rule>
-    <rule name="Gas!" id="988c-e404-230a-1ee2" hidden="false">
-      <description>Attacks with this weapon automatically pass all Armor Checks.</description>
-    </rule>
-    <rule name="Charge!" id="6a90-de57-2154-3db3" hidden="false">
-      <description>When a Unit equipped with this weapon ends a Movement Action within Engagement Range of an Enemy Unit, it may Immediately perform a Free Melee Attack Action with this weapon against that Unit.</description>
-    </rule>
-    <rule name="Gas Token" id="a88e-c569-29b0-f610" hidden="false">
-      <description>25mm base; Units within 3” of this token are considered to be in Obscuring terrain for the purposes of Attack actions taken by and against those units. Attacks passing through this 3” radius are considered to be taken through Obscuring terrain. Units that perform a move within 6” or finish a move within 3” of the token are attacked with the Poison Gas Profile. At the beginning of the Command Phase, this Token Drifts, if you roll a 1 to Drift this Token is removed. If this Token has Drifted before, instead, remove this Token.</description>
-    </rule>
-    <rule name="Gas Projector" id="2196-346b-deab-9dce" hidden="false">
-      <description>When making an attack with this weapon, place a Gas Token within range, it automatically attacks all units within 3&quot; with the Poison Gas Profile.</description>
-    </rule>
-    <rule name="Crushing Footfalls" id="e2e6-8a2b-ce84-8cb4" hidden="false">
-      <description>When this Model moves through Light or Medium terrain, remove it from the battlefield. When this model is set up onto the battlefield you may remove one piece of Light or Medium terrain that falls under its base’s footprint.</description>
-    </rule>
-    <rule name="Pre-Registered Targets" id="b64b-4ada-29c0-088b" hidden="false">
-      <description>Each time you select a Unit in this platoon to reduce a Dial In counter reduce it by 2 instead. You may instead reduce a counter by 1 from two
-Units.</description>
-    </rule>
-    <rule name="Infantry Escort" id="59e4-5ed8-7949-245c" hidden="false">
-      <description>All Vehicle Units in the selected Platoon increase their Evasion Value by 2 if they are within 6” of a Troop Unit.</description>
-    </rule>
-    <rule name="Flak Shells" id="57bd-6e01-9873-bd79" hidden="false">
-      <description>Attacks from this Weapon against Units with the Flying Keyword ignore the Range penalty from Flying. pass Evasion Checks on 5s or greater, regardless of the target&apos;s Evasion.</description>
-    </rule>
-    <rule name="Fuel Drums" id="e6e0-df35-6dc6-fb12" hidden="false">
-      <description>Perfom a free Dash Action once per game.</description>
-    </rule>
-    <rule name="Spray" id="b609-fbd4-d0a3-6927" hidden="false">
-      <description>Units with the Troop keyword attacked by this weapon gain the “Under Fire” Condition.
-
-
-Under Fire: Units with this Condition may not take the Move Action. (They may still take the Dash Action). This condition is lost at the end of this Unit&apos;s Activation</description>
-    </rule>
-    <rule name="Forward Observer" id="75bb-9390-ced5-4e8e" hidden="false">
-      <description>This Unit gains &quot;Adjust Coordinates&quot; as a Standard Action. When it uses this Action it may select any Blast tokens within Line of Sight and 18&quot; of itself.</description>
-    </rule>
-    <rule name="Pintle Mount" id="afb9-85ce-6367-ce57" hidden="false">
-      <description>Weapons equipped in Pintle Mounts gain the Point Blank Special Rule.</description>
     </rule>
     <rule name="Sponson Mount" id="4e9c-f896-e0f4-6729" hidden="false">
       <description>Weapons equipped in a Sponson Mount may select targets for their attacks independently of other weapons.</description>
     </rule>
-    <rule name="Catastrophic Detonation" id="ed65-6e21-b743-aab2" hidden="false">
-      <description>When this Unit is destroyed, roll a D10, on a roll of 6+, perform an Attack Action (Profile:H5, AP5, D5) against all Units within 3&quot;. If this Attack is performed, this Model does not leave Wreckage on the Battlefield.</description>
-    </rule>
-    <rule name="Cook Off" id="218f-bd27-8f75-09f4" hidden="false">
-      <description>When this Unit is destroyed, roll a D10, on a roll of 8+, perform an Attack Action (Profile:H4, AP4, D4) against all Units within 3&quot;. If this Attack is performed, this Model does not leave Wreckage on the Battlefield.</description>
-    </rule>
-    <rule name="Armored Recovery Vehicle" id="3731-64c9-4653-d0bb" hidden="false">
-      <description>As an Action, this Unit may select a piece of Vehicle Wreckage Terrain that it is within 1&quot; of, remove that model. If it does, gain 5 Supply Points.</description>
-    </rule>
-    <rule name="Prototype" id="b4c0-7c13-2254-8ad1" hidden="false">
-      <description>This Unit does not presently have an official model from Golden Dragon Games</description>
-    </rule>
-    <rule name="Rupture" id="b184-aad8-f891-5e36" hidden="false">
-      <description>When this Unit is destroyed, place a Gas Token on top of it. This token remains for the rest of the game.</description>
-    </rule>
-    <rule name="(CORE) Flex" id="05cc-45cd-4600-22d8" hidden="false">
-      <description>This Officer is considered to have all CORE types. If this Officer attaches to a Unit, it gains the CORE type of the Unit it attached to and loses all others.</description>
-    </rule>
-    <rule name="Binoculars" id="d8aa-96b2-fd3d-8958" hidden="false">
-      <description>This Unit may take the Intel Gatheriu as a Standard Action</description>
-    </rule>
-    <rule name="Mounted Attache" id="421e-d2ba-263f-83f2" hidden="false">
-      <description>This Selection does not have a Model, it must Mount a Vehicle or Carriage Unit within its Platoon.</description>
-    </rule>
-    <rule name="Distributed Elements" id="3a38-3263-bf73-12e0" hidden="false">
-      <description>Each Model in this Selection must Attach to a different Unit in this Platoon.</description>
-    </rule>
-    <rule name="Ordnance" id="11d9-c53a-4538-6b97" hidden="false">
-      <description>At the beginning of the Command Phase, Units with the Ordnance keyword will place one Blast token per Model in the Unit anywhere on the Battlefield in the Range of their weapons, regardless of Line Of Sight. Blast tokens used by this Unit have a range of X” measured from the edge of the 25 mm Blast token, where X is its Ordnance X value. When the Unit is selected to use the Attack Action it may select any Blast tokens within range; each Model in the Unit must select a different Blast token and make its own separate Attack. When Attacking a multi-model Unit with this Weapon, excess Damage spills over to other Models in that Unit. When an Attack is made using a Blast Token, that Token Drifts, then you must perform an Attack action against all Units within range of that token regardless of if the Units are friendly. When an Attack is made by this weapon, all Units attacked by it gain a Suppression Token. Remove the token after resolving the Attack.</description>
-    </rule>
-    <rule name="Dial In" id="1cc7-7e82-f9f9-df65" hidden="false">
-      <description>This Unit begins the game with a Dial In Counter set to X. When this Counter reaches 0, this Unit loses Cumbersome. Each time a Unit activates, select one Unit with Dial In in your army, tick down one Counter. If a Unit performs 3 or more Actions or uses a Difficult Action, tick this Counter down an additional time. 
-
-
-*This effect is not cumulative, regardless of how many Units with Dial In
-are in your army only one counter is ticked down at a time.</description>
-    </rule>
-    <rule name="Coaxial Mount" id="df90-d7be-6a7f-ad4e" hidden="false">
-      <description>Weapons equipped in Coaxial Mounts may be selected to fire alongside a Difficult to Use Weapon, so long as they select the same target.</description>
-    </rule>
-    <rule name="Warding" id="f86d-acd5-05b1-927c" hidden="false">
-      <description>When an Enemy Unit enters engagement range with a Unit equipped with this Weapon, immediately perform a Free Attack Action with this weapon against that Unit. This Attack occurs before all others are resolved.</description>
-    </rule>
-    <rule name="Reliable" id="6859-e990-52c3-68cb" hidden="false">
-      <description>When you make an Attack with this Weapon, for each failed Hit Check, reroll that Check. This may only be done once per Check.</description>
-    </rule>
-    <rule name="Trailer" id="7a67-4ab9-90c2-ed3d" hidden="false">
-      <description>This Unit does not Activate as normal and may not perform Actions. This Unit may not take Upgrades. It may be detached from a Unit towing it on that Unit&apos;s turn as a free action.</description>
-    </rule>
-    <rule name="On Assignment" id="e2b8-2d66-35a1-c0c3" hidden="false">
-      <description>This Unit has a base of three Actions.</description>
-    </rule>
-    <rule name="Bulwark" id="4946-e1a2-4529-60dc" hidden="false">
-      <description>Attacks made against this Unit lower their damage profile by X to a minimum of 1.</description>
-    </rule>
-    <rule name="Protector" id="0791-8292-e0cd-26c1" hidden="false">
-      <description>Damage dealt to Friendly Troop or Cavalry Units within 6&quot; of this Unit may instead be applied to this Unit&apos;s Models.</description>
-    </rule>
     <rule name="Rear Turret Mount" id="aba1-049d-c59a-7c9e" hidden="false">
       <description>Weapons Equipped in a Rear Turret Mount may select targets for Attacks independently of other Weapons.</description>
     </rule>
-    <rule name="Supply Gathering" id="5b95-9cb8-8f48-e3ed" hidden="false">
-      <description>As a Standard Action, gain a Supply Point (SP)</description>
+    <rule name="Tracked" id="cbf4-6809-bd49-d38c" hidden="false">
+      <description>- Moves taken by Tracked Units may pass over Light or Medium Terrain, but those pieces of terrain are removed from the battlefield when this is done if the unit fully passed over it (either the entire piece of terrain was covered by the vehicle or the entire vehicle passed over the terrain). 
+- When deploying a Unit with this Keyword, you may remove Light or Medium terrain that would overlap the footprint of this model.
+- Tracked Units ignore Rough Terrain when taking Movement Actions.</description>
     </rule>
-    <rule name="Intel Gathering" id="5845-b3b2-62ef-1d40" hidden="false">
-      <description>As a Standard Action, gain an Intel Point (IP)</description>
+    <rule name="Flying" id="0c92-2b75-4b21-de63" hidden="false">
+      <description>- This Unit may not receive any benefits from Terrain Features.
+- When performing a Movement Action this Unit ignores all Terrain Features and other Units. 
+- Unless this Unit has the Troops Keyword, it may not end its movement with its base on top of Terrain features.
+- This Unit may not Engage or be Engaged by other Units unless they also have the Flying keyword. 
+- When determining LOS to or from this Unit, this Unit is considered to be 12&quot; tall. 
+- All Attacks targeting to or from this Unit, are measured using its base.
+- Line of Sight can be drawn through these Units to other Units as if not present on the Battlefield. 
+- This Unit benefits from the Multi-Level Terrain rule giving +1 to hit for the purposes of ranged attacks.
+- Units Embarked within this Unit are considered to have the Flying Keyword.
+- This Unit may not be targeted by Attacks with the Flames, Gas, or Indirect Fire Special Rules.</description>
     </rule>
-    <rule name="Low Profile" id="06ae-c996-2397-250a" hidden="false">
-      <description>This Unit may only be selected as the target of an Attack if it is the closest Enemy Unit to the Attacker.</description>
+    <rule name="Radio" id="97d3-d9ed-af71-d4d6" hidden="false">
+      <description>This Unit, and all Units within 6&quot; of this Unit, are within the Radio Network.</description>
     </rule>
-    <rule name="Hero" id="6113-1992-c13f-9ef1" hidden="false">
-      <description>This Unit counts as one of your Command Selections. This Unit is always considered to be Ordered.</description>
+    <rule name="Forward Observer" id="75bb-9390-ced5-4e8e" hidden="false">
+      <description>This Unit gains &quot;Adjust Coordinates&quot; as a Standard Action. When it uses this Action it may select any Friendly Blast tokens within Line of Sight and 18&quot; of itself. Any Aim Tokens this Unit has may be spent by Friendly Siege Units within 12&quot; of itself.</description>
     </rule>
-    <rule name="Independent Hero" id="87d1-b519-3107-ac0d" hidden="false">
-      <description>This Hero may not attach to other Units.</description>
+    <rule name="Radio Network" id="e66d-a852-920c-d985" hidden="false">
+      <description>Units within the Radio Network benefit from the following rules:
+* They may receive Order Tokens from Command Units within the Radio Network, regardless of Range. 
+* Units with the Forward Observer Special Rule may share Aim tokens with any Siege Units within the Radio Network, regardless of Range.
+* Any any point during their Activation, they may choose to transfer one of their Order Tokens to another Unit within the Radio Network.</description>
     </rule>
-    <rule name="Motorized" id="f132-fc42-e5e5-451e" hidden="false">
-      <description>This Commander may be attached to any Non-Command Vehicle Unit.</description>
+    <rule name="Cavalry" id="5ae2-35e0-e677-e057" hidden="false">
+      <description>When a Cavalry Unit performs a Movement Action, they may temporarily interrupt their Movement with other Actions. After this interruption, they may continue to resolve their movement Action.</description>
     </rule>
-    <rule name="Silenced" id="7bc9-bfc2-1e2e-ca13" hidden="false">
-      <description>Reactions cannot be taken in response to Attacks from this Weapon.</description>
-    </rule>
-    <rule name="Overwatch" id="4693-38cf-194e-db7d" hidden="false">
-      <description>As a Difficult Action, this Unit may Overwatch. If it does, until this Unit&apos;s next Activation, if an Enemy Unit moves within half-Range and Firing Arc of this Unit&apos;s primary weapon, it may immediately perform a Free Attack Action with one of its equipped Weapons. It may only perform one Free Attack in this way.</description>
-    </rule>
-    <rule name="Emplaced Unit" id="2a7d-25c4-050d-de07" hidden="false">
-      <description>This Unit must be deployed as if it were a Fortification with Supply Cost X.</description>
-    </rule>
-    <rule name="Dishonorable Conduct" id="bc57-9a28-d90d-c8b6" hidden="false">
-      <description>If this Unit is destroyed, the Player who selected it as the target of an Attack loses 1 Victory Point. 
-
-
-(If this Unit is selected as the target unintentionally, such as due to the Cook Off Special Rule, no points are deducted. If this Unit is intentionally moved into danger, such as through a minefield or into range of a Blast token, and is destroyed as a result, no points are deducted.)</description>
-    </rule>
-    <rule name="Hippocratic Oath" id="14f0-63cf-f0f4-79b4" hidden="false">
-      <description>This Unit may not take the Attack Action. This Unit may not Move into Engagement with another Unit.</description>
-    </rule>
-    <rule name="Bombard" id="0091-17ea-a67a-1ae9" hidden="false">
-      <description>Whenever a Unit makes an Attack with this Weapon, after the Attack has been resolved, you may apply a Bombard Token to all Terrain Features within the zone of this Weapon&apos;s Blast Token. Tokens may only be applied to Terrain Features with a Cover Score of X or less. For each Bombard Token a Terrain Feature has, its Cover Score is reduced by one. If a Terrain Feature&apos;s Cover Score is lowered to 0, it is removed from the Battlefield.</description>
-    </rule>
-    <rule name="Concussive" id="2535-84fb-dcc0-f3ac" hidden="false">
-      <description>After resolving an Attack with Concussive Weapons, you may roll a Concussion Check. To roll a Concussion Check, roll 1D10 for each Weapon with Concussive in the Attack Pool, then add the amount of damage dealt by these weapons this round to the results. If this sum is equal to or greater than the current HP of the Unit Targeted by the Attack, apply a Concussion Token. When a Unit activates with one or more Concussion Tokens, it must spend one Action per Token to discard them.</description>
-    </rule>
-    <rule name="Headshot" id="9d6c-a49e-e767-123d" hidden="false">
-      <description>When resolving an Attack with this Weapon against a Unit with the Troops Keywords, for each Hit which is an unmodified 10, automatically pass the following Armor Check.</description>
-    </rule>
-    <rule name="Command Car" id="1cbf-8529-3a35-86c6" hidden="false">
-      <description>This Unit issues Orders at 12&quot; instead of 8&quot;. When this Unit issues an Order, choose an unordered Unit within 8&quot; of that one, that Unit is also Ordered.</description>
-    </rule>
-    <rule name="Arc-Lightning" id="38d0-e689-0a64-8c94" hidden="false">
-      <description>After resolving an Attack with this Weapon, you may roll a X+ check to see if the lightning jumps. On a success, select the nearest non-Flying Unit that is no more than 8&quot; away from any Model in the previously Attacked Unit and that has not been targeted by this Weapon this Activation. Roll an Attack with this Weapon against that Unit as well. This may be done multiple times. Each time the lightning jumps, increase the Check requirement by +1.</description>
-    </rule>
-    <rule name="Embarkable" id="0f77-5a99-6029-38d0" hidden="false">
-      <description>This Unit may be Embarked in a Transport. Taking this Unit adds a Transport slot to this platoon.</description>
-    </rule>
-    <rule name="Distributed Command" id="71be-d9b3-dff9-cc7e" hidden="false">
-      <description>Before the Game Starts, the Models in this Unit separate and individually Attach to different Units. That Unit gains all Special Rules associated with that Model. A Unit may not have more than one Model from a Distributed Command Unit attached to it.</description>
-    </rule>
-    <rule name="Inaccurate" id="3da9-a39d-1d0c-5ea1" hidden="false">
-      <description>When making an Attack with this Weapon, -2 to Hit.</description>
-    </rule>
-    <rule name="Automated Kill-Zone" id="1c50-6813-1996-73d9" hidden="false">
-      <description>This Unit is always considered to be Overwatching. This Unit may make multiple Overwatch Attacks per round. This Unit may not make multiple Attacks per round against the same target.</description>
-    </rule>
-    <rule name="Unmanageable" id="a09d-3ff7-60ce-ef92" hidden="false">
-      <description>No other Units or Commanders may be attached to this one.</description>
-    </rule>
-    <rule name="Rapid Deployment" id="9776-f4fe-ef62-3956" hidden="false">
-      <description>At the start of the first Action Phase, this Unit may immediately take a Free Move action. They may not end this movement within Engagement Range of an Enemy Unit.</description>
-    </rule>
-    <rule name="All-Terrain-Vehicle" id="38b4-ccd9-b38d-a70c" hidden="false">
-      <description>When this Unit enters Rough Terrain, roll a die, on a 5+, ignore the effect of Rough Terrain for the rest of the Round.</description>
-    </rule>
-    <rule name="Attached Commander" id="0fed-696b-7352-68a8" hidden="false">
-      <description>This Unit has a Command Attache attached to it. If this Unit has the Troop or Cavalry keyword and does not have the Crewed Weapon or Battlesuit Keyword, its minimum Model Count may be reduced by 1.</description>
-    </rule>
-    <rule name="Tank Destroyer" id="c8ab-8177-6dc3-df26" hidden="false">
-      <description>This Unit may take the Overwatch Action as a Standard Action.</description>
-    </rule>
-    <rule name="Gun Shield" id="0d14-3728-df78-5f74" hidden="false">
-      <description>When an Attack targets this Unit from within its Firing Arc, increase its Armor Value by 2 until the Attack is resolved.</description>
-    </rule>
-    <rule name="Rally &apos;round the Flag" id="75c3-fdd5-ba8e-0baa" hidden="false">
-      <description>This Unit may take the &quot;Rally&quot; Action as a standard Action.</description>
-    </rule>
-    <rule name="Cleave" id="039c-7032-df73-62bf" hidden="false">
-      <description>Damage from this Weapon may spill over to one additional Model.</description>
+    <rule name="Gunner! Target X!" id="c244-6d3c-9aad-4dc3" hidden="false">
+      <description>When this Unit performs an Attack, it may designate X additional Unit(s) as Primary Targets.</description>
     </rule>
   </sharedRules>
-  <sharedProfiles>
-    <profile id="0936-84e8-76d0-501a" name="Troop Actions" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Dig in, Move, Take Aim</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Sentry</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Capture</characteristic>
-      </characteristics>
-    </profile>
-    <profile id="ed5a-9492-6407-a9f1" name="Vehicle Actions" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Move, Take Aim</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Capture, Steady, Disengage, Overwatch</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73"/>
-      </characteristics>
-    </profile>
-    <profile id="e02c-5a58-9b36-5c37" name="Scout Vehicle Actions" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Capture, Dash, Move, Take Aim</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Overwatch</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73"/>
-      </characteristics>
-    </profile>
-    <profile id="8aaf-072f-5000-d2b9" name="Siege Carriage Actions" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Take Aim, Dash</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Move, Steady, Disengage, Overwatch</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Adjust Coordinates</characteristic>
-      </characteristics>
-    </profile>
-    <profile id="335b-34df-c974-9c3b" name="Engineer Troop Actions" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Dig in, Move, Take Aim, Demolish</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Sentry</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Capture, Build</characteristic>
-      </characteristics>
-    </profile>
-    <profile id="1761-68e7-b0e6-e086" name="Carriage Actions" hidden="false" typeId="5a0c-9677-ca87-9509" typeName="Action List">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Take Aim, Dash, Overwatch</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Capture, Move, Steady, Disengage</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73"/>
-      </characteristics>
-    </profile>
-    <profile name="Command Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="237b-8d1e-014e-539d">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757"/>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9"/>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503"/>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Rally</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Bayonet" typeId="Weapon" typeName="Weapon" hidden="false" id="3137-3620-f900-f5b0">
-      <characteristics>
-        <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">E</characteristic>
-        <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">2</characteristic>
-        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">1</characteristic>
-        <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">1</characteristic>
-        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Charge!</characteristic>
-        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Melee, Kinetic, Bladed</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Fragmentation Grenade" typeId="Weapon" typeName="Weapon" hidden="false" id="7d4e-0ba3-86f7-ce2f">
-      <characteristics>
-        <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">8&quot;</characteristic>
-        <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">2</characteristic>
-        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">0</characteristic>
-        <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">4</characteristic>
-        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">High Explosive, Close in</characteristic>
-        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged, Grenade, Kinetic</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Siege Vehicle Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="ad55-69e8-9339-6df7">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Move, Attack, Take Aim</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Overwatch</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Adjust Coordinates</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Anti-Tank Grenade" typeId="Weapon" typeName="Weapon" hidden="false" id="c0f6-4740-65bb-2819">
-      <characteristics>
-        <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">4&quot;</characteristic>
-        <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">2</characteristic>
-        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">8</characteristic>
-        <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">6</characteristic>
-        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Critical Shot</characteristic>
-        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Grenade</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Satchel Charge" typeId="Weapon" typeName="Weapon" hidden="false" id="6e0a-772a-e306-00f5">
-      <characteristics>
-        <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">6&quot;</characteristic>
-        <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">2</characteristic>
-        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">5</characteristic>
-        <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">1D10</characteristic>
-        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Critical Shot</characteristic>
-        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Grenade</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Spotter&apos;s Scope" typeId="Weapon" typeName="Weapon" hidden="false" id="09ea-75e9-0221-377b">
-      <characteristics>
-        <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">60&quot;</characteristic>
-        <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">N/A</characteristic>
-        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">N/A</characteristic>
-        <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">N/A</characteristic>
-        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1">Battlefield Scanners</characteristic>
-        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Ranged</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Cavalry Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="95c6-33a2-c463-50c9">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Capture, Dash, Move, Take Aim</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Sentry</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73"/>
-      </characteristics>
-    </profile>
-    <profile name="Crewed Weapon Siege Troop Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="a630-8180-c3b3-9f81">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Dig in, Take Aim, Overwatch</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Move</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Adjust Coordinates, Capture</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Crewed Weapon Troop Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="7959-03e6-fdc4-3adf">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Dig in, Take Aim, Overwatch</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Move</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Capture</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Engineer Vehicle Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="ba32-3e2e-765c-654b">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Move, Attack, Take Aim, Dash, Demolish</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Capture, Disengage, Overwatch</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Build</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Entrenching Tool" typeId="Weapon" typeName="Weapon" hidden="false" id="0b5d-250c-1a7d-1270">
-      <characteristics>
-        <characteristic name="Range" typeId="23fd-52ca-c658-ab9b">E</characteristic>
-        <characteristic name="Hits" typeId="60de-dad6-12a2-68b4">2</characteristic>
-        <characteristic name="Armor Penetration" typeId="a8b4-f834-f9e0-2df8">2</characteristic>
-        <characteristic name="Damage" typeId="92d5-d0e9-5e47-86ca">2</characteristic>
-        <characteristic name="Special Rules" typeId="d007-3244-18f1-86d1"/>
-        <characteristic name="Keywords" typeId="bd5a-5880-4285-ad9f">Melee, Bladed, Kinetic</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Hero Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="ca2a-7f10-72a9-2a56">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Dig in, Move, Take Aim</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Brace, Dig In, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Sentry</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Rally</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Command Vehicle Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="8bc2-5843-ca96-b11b">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Dash, Move, Take Aim</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Capture, Steady, Disengage, Overwatch</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Rally</characteristic>
-      </characteristics>
-    </profile>
-    <profile name="Command Scout Vehicle Actions" typeId="5a0c-9677-ca87-9509" typeName="Action List" hidden="false" id="48fa-5429-0e47-55af">
-      <characteristics>
-        <characteristic name="Standard Actions" typeId="71f8-64d2-a32a-0757">Attack, Capture, Dash, Move, Take Aim</characteristic>
-        <characteristic name="Reactions" typeId="6cfc-1528-37ea-2ff9">Button Up, Fallback</characteristic>
-        <characteristic name="Difficult Actions" typeId="cf1b-a84e-f943-d503">Steady, Disengage, Overwatch</characteristic>
-        <characteristic name="Free Actions" typeId="4c52-f227-0038-1b73">Rally</characteristic>
-      </characteristics>
-    </profile>
-  </sharedProfiles>
+  <sharedSelectionEntries>
+    <selectionEntry name="Specialist Command" id="e517-0471-12d3-3343" hidden="false" import="true" type="upgrade">
+      <constraints>
+        <constraint id="cbe3-4c25-c486-ce5e" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
+      <modifiers>
+        <modifier field="category" type="add" value="70eb-c264-a9cb-1bfe"/>
+      </modifiers>
+      <rules>
+        <rule name="Specialist Command" id="0ac5-2e5f-1543-1fbe" hidden="false">
+          <description>This Specialist may be considered this Platoon&apos;s Commander.</description>
+          <modifierGroups>
+            <modifierGroup type="and">
+              <conditions>
+                <condition childId="239b-db47-17c9-4f36" childName="Automaton" field="selections" scope="unit" shared="true" type="instanceOf" value="1"/>
+              </conditions>
+              <modifiers>
+                <modifier field="name" type="set" value="Autonomous Command"/>
+                <modifier arg="Specialist" field="description" type="replace" value="Unit"/>
+              </modifiers>
+            </modifierGroup>
+          </modifierGroups>
+        </rule>
+      </rules>
+    </selectionEntry>
+    <selectionEntry name="Fortification Reference" id="0aea-85e9-a44d-1c1f" hidden="false" import="true" type="upgrade">
+      <constraints>
+        <constraint id="ce19-c686-cf09-d332" automatic="false" field="selections" includeChildSelections="false" percentValue="false" scope="unit" shared="true" type="max" value="1"/>
+      </constraints>
+      <infoGroups>
+        <infoGroup name="Fortifications" id="c7b3-66e0-c948-eef2" hidden="false">
+          <profiles>
+            <profile name="Hedgehog Tank Trap" id="2781-f86f-154f-0a0c" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">1</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">Deploy three of these per Build Action within 1” of each other. Non-Walker Vehicles that touch this Fortification must immediately end their Movement Action, Cannot be removed via the Tracked keyword. All elements of this Fortification within 1&quot; of each other count as a single terrain feature for the purposes of Obscuration.
+
+
+Units do not gain the benefit of Cover for touching this Fortification.
+
+
+Linear, Obscuring, Heavy Terrain</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">1.5&quot; x 1.5&quot; x 1.5&quot;</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Barbed Wire " id="5a68-bd29-2957-0e88" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">1</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">Deploy three of these per Build Action within 1” of each other. Troops and Cavalry Units that touch this Fortification must immediately end their Movement Action. All elements of this Fortification within 1&quot; of each other count as a single terrain feature for the purposes of Obscuration.
+
+
+Units do not gain the benefit of Cover for touching this Fortification.
+
+Linear, Light Terrain, Obscuring, Rough,</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">3” x 1” x 1”</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Sandbag  Wall" id="41ef-14ed-ba50-cba0" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">1</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">Linear , Medium Terrain, Rough</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">5” x 1” x 1”</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Sandbag Bunker" id="6148-9b26-dc0a-1b51" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">2</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">This Fortification counts as Medium Terrain for the purposes of the Tracked Keyword or Crushing Footfalls Special Rule.
+
+
+Area, Heavy Terrain, Rough</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">5” x 3” x 2”</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Anti-Personnel Minefield " id="0280-b3ff-530d-c2d7" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">2</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">When a Unit performs a Move Action, if at any point it touches this Fortification, perform an attack against it with the Anti-Personnel Mine Profile*. 
+
+Area, Light Terrain, Subterranean, Rough</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">3” x 8”, Flat.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Anti-Tank Minefield" id="1abf-5213-77c6-617f" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">2</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">When a Unit performs a Move Action, if at any point it touches this Fortification, perform an attack against it with the Anti-Tank Mine Profile*. 
+
+Area, Light Terrain, Subterranean, Rough</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">3” x 8”, Flat.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Supply Depot Tent (USA)" id="b4e1-5e93-5f9a-a15c" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">2</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">At the start of each Command Phase gain a Supply Point. Friendly Units within 3&quot; of this Fortification may perform the Supply Gathering Action as a Standard Action. Friendly Fortifications within 12&quot; gain the Supply Line keyword.
+
+
+Area, Light Terrain, Impassable</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">2.5” x 2.5” x 2”</characteristic>
+              </characteristics>
+              <modifiers>
+                <modifier field="hidden" type="set" value="true">
+                  <conditions>
+                    <condition childId="d372-9028-aa84-9c11" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </profile>
+            <profile name="Secret Tunnel (NFR)" id="2fac-3ad1-caee-bd63" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <alias>Taupe</alias>
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">2</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">Troop Units in your Army within 3&quot; of a Taupe Token may travel through the Secret Tunnel. If they do, select another Taupe Token within Range, and set the Unit up within 3&quot; of that Token. The Range of this ability is 15&quot; per Action spent to travel. A Unit may not travel in this way more than once per Round.
+
+Area, Light Terrain, Subterranean</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">40mm Circular</characteristic>
+              </characteristics>
+              <modifiers>
+                <modifier field="hidden" type="set" value="true">
+                  <conditions>
+                    <condition childId="4fc5-7684-3b46-838d" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </profile>
+            <profile name="Novaya Zemlya Cloud Engine (RUS)" id="de89-f2db-5d59-41a4" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">3</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">Units within 10&quot; of this model are subject to the effects of one additional category level of the Blizzard.
+
+
+Once per Round, a Friendly Unit within 3&quot; of this one may choose to Activate the Cloud Engine, if it does, immediately perform a free Freeze Action.
+
+Units do not gain the benefit of Cover for touching this Fortification.
+
+Linear, Medium Terrain, Rough</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">5&quot; x 4&quot; x 3&quot;</characteristic>
+              </characteristics>
+              <modifiers>
+                <modifier field="hidden" type="set" value="true">
+                  <conditions>
+                    <condition childId="dd1d-4e84-685a-d547" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </profile>
+            <profile name="Ori-Tate (EOJ)" id="9c44-288c-161e-5ad8" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">1</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">When a Unit touching this Terrain feature takes a Movement Action they may move the
+Ori-Tate with them. To do this, after a Troop Unit touching this Terrain feature
+takes a Movement Action, remove the Ori-Tate from the battlefield, then redeploy it
+within 1” of the unit.
+
+Linear, Light Terrain</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">5&quot; x 1&quot; x 1&quot;</characteristic>
+              </characteristics>
+              <modifiers>
+                <modifier field="hidden" type="set" value="true">
+                  <conditions>
+                    <condition childId="5850-c931-4187-f520" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </profile>
+            <profile name="Schanze (HRE)" id="94f7-3e00-ceaa-52f6" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">2</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">Carriage Units touching this Terrain Feature may receive the Benefits of Cover as
+if they were Troops Units.
+
+Linear, Medium Terrain, Rough</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">5&quot; x 3&quot; x 2&quot;</characteristic>
+              </characteristics>
+              <modifiers>
+                <modifier field="hidden" type="set" value="true">
+                  <conditions>
+                    <condition childId="83f3-eeee-b9fd-f78b" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </profile>
+            <profile name="G.R.A.I.L Relay (BRE)" id="05d1-a43a-77c9-aaac" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">3</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">While on the board, the roll to gain new G.R.A.I.L dice is reduced by 1.
+
+
+Units do not gain the benefit of Cover for touching this Fortification.
+
+Area, Medium Terrain, Rough</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">3&quot; x 3&quot; x 3&quot;</characteristic>
+              </characteristics>
+              <modifiers>
+                <modifier field="hidden" type="set" value="true">
+                  <conditions>
+                    <condition childId="381c-41bb-e273-4cf0" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </profile>
+          </profiles>
+        </infoGroup>
+      </infoGroups>
+    </selectionEntry>
+    <selectionEntry name="Special Requisition Reference" id="0085-fb8b-223e-246b" hidden="false" import="true" type="upgrade">
+      <constraints>
+        <constraint id="0b2c-00a9-f90f-6cea" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
+      <infoGroups>
+        <infoGroup name="Special Requisitions" id="91f0-9b8a-9056-e727" hidden="false">
+          <profiles>
+            <profile name="Assess" id="beb8-5797-bb69-9343" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">1 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">When you would select a Unit to Activate or Deploy.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Skip this Activation/Deployment, and pass to your Opponent.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Deployed in Advance" id="2d0a-26b0-8ef6-f9ff" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">X SP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">During the first Setup Phase, before any Units have been placed onto the Battlefield.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Choose a Fortification from the Fortifications table and spend Supply Points equal to its standard costs +1 S.P. to place it anywhere on the battlefield outside of your Opponent&apos;s Deployment Zone.
+
+
+You may instead do this at the end of the Setup Phase by spending +2 S.P. in addition to the Fortification’s standard cost instead.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Reinforcement" id="af69-8514-c9f1-d766" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">4 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">During the Setup Phase.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Choose a Troop Unit from your Army that has been destroyed, redeploy them at half strength* within your Deployment Zone and more than 8” away from any enemy Unit.
+
+
+*Half the models rounded up, no Attaches return with this Unit, but any equipment or weapons that this Unit started with will.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Re-Deploy" id="ee44-f8da-346c-6fec" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">2 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">At the end of the first Setup Phase.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Choose one of your Units. Remove it from the Battlefield and Deploy it again anywhere within your Deployment Zone.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Long-Range Artillery Bombardment" id="03cc-ea94-b004-30b3" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">4 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">This Special Requisition must be purchased during the Command Phase. Any time it is your turn to Activate a Unit, if half or more of the Units in your Army have Activated, you may instead resolve the Long-Range Artillery.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Place a Blast token anywhere on the battlefield, then resolve an Attack using it and the “Long-Range Artillery Profile.” Blast Tokens Placed this way follow normal Drift Rules.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Air Strike" id="f496-68f9-ed43-6d30" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">4 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">This Special Requisition must be purchased during the Command Phase. Any time it is your turn to Activate a Unit, you may instead resolve the Air Strike.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Place three Blast Tokens anywhere on the Battlefield in a straight line. Each Token must be within 5” of another Blast Token. Then resolve an Attack using these tokens and the “Air Strike Profile.”</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Well Informed" id="2ef6-9ac6-3e3c-33b2" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">1 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">Any time you roll dice.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Reroll any one dice roll you have made. It cannot be a die that has already been re- rolled. This Special Requisition may be purchased once per Activation.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Well Stocked" id="db8c-b260-3f15-abb3" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">1 SP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">Any time you roll dice.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Add +1 to any one dice roll you made. It cannot be a die that has already been increased by this ability. his Special Requisition may be purchased once per Activation.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Reallocation" id="beea-b3b0-7bd9-65d6" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">2 SP or IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">Any time.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Spend 2 Supply or 2 Intel: Gain 1 Supply or Intel.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="By the Skin of your Teeth" id="e8a4-7a54-93f9-c7e7" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">1 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7"/>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Select a Unit that has already activated and/or performed a reaction this round. This Unit may take a reaction as normal. A Unit that performs a reaction this way skips its activation in the next battle round.
+
+
+*This Unit is still considered towards your total activations left on the battlefield when determining priority.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Aerial Spotters" id="2e48-cda7-13af-550e" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">1 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">Any time a Dial In Counter is ticked down to an even number.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">Select a Friendly Blast Token, move it up to 1D5&quot;.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Eyes on the Prize" id="4871-e398-7e28-d79d" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">1/2 IP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">At any point during a Friendly Unit&apos;s Activation.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">This Unit gains Capture as a Standard Action until the end of this Activation. If 2 IP was spent to activate this Special Requisition, it instead gains Capture as a Free Action.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Armor-Piercing Ammunition" id="2cd5-92fc-0ffa-32c2" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">1 SP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">While a Friendly Unit is performing an Attack Action, after AP Checks are rolled.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">All AP Check rolls of 10 that would fail due to Armor instead may move to Armor Confirmation.
+
+
+Armor Confirmation:
+For each die roll an X+ Armor Confirmation Check where X is equal to the Attacked Unit&apos;s AV -10.
+
+
+This may be purchased any number of times each Round.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Wire Cutters" id="7cbb-557b-cb8f-d14d" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">2 SP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">Any time during a Friendly Troop Unit&apos;s Activation.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">This Unit gains the Demolish Action as a Standard Action until the end of this Activation.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Pioneer Kit" id="08bf-dab8-d5cf-e9e7" hidden="false" typeId="60a8-a233-a953-97f1" typeName="Special Requisition">
+              <characteristics>
+                <characteristic name="Cost" typeId="fdc2-ccd7-0950-5670">2 SP</characteristic>
+                <characteristic name="Timing" typeId="5cf2-1890-3217-2dc7">Any time during a Friendly Troop Unit&apos;s Activation.</characteristic>
+                <characteristic name="Effects" typeId="8280-2b12-dd95-5313">This Unit gains the Build Action as a Standard Action until the end of this Activation.</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+        </infoGroup>
+      </infoGroups>
+    </selectionEntry>
+  </sharedSelectionEntries>
   <sharedSelectionEntryGroups>
-    <selectionEntryGroup name="Troops Upgrades" id="c42e-5415-a1c5-e2d8" hidden="false">
+    <selectionEntryGroup name="Specialists" id="2dfd-485a-88be-916d" hidden="false">
       <selectionEntries>
-        <selectionEntry type="upgrade" import="true" name="Radio Pack" hidden="false" id="42ab-cb82-c83d-d2e4">
+        <selectionEntry name="Mechanic Element" id="c83f-dbb2-06ab-6120" hidden="false" import="true" type="upgrade">
           <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="6537-beac-b145-86ec" includeChildSelections="false"/>
+            <constraint id="3249-642b-3c64-2cf8" field="selections" includeChildForces="false" includeChildSelections="true" percentValue="false" scope="force" shared="true" type="max" value="1"/>
           </constraints>
-          <infoLinks>
-            <infoLink name="Radio" id="13c5-940b-9389-f2c8" hidden="false" type="rule" targetId="97d3-d9ed-af71-d4d6"/>
-            <infoLink name="Radio Pack" id="2a69-a20c-660c-500b" hidden="false" type="rule" targetId="9e5e-ab69-3f3f-545f"/>
-            <infoLink name="Forward Observer" id="2c87-64a0-18b1-6bb0" hidden="false" type="rule" targetId="75bb-9390-ced5-4e8e"/>
-          </infoLinks>
+          <profiles>
+            <profile name="Mechanic Element" id="01b3-0dc2-cfc4-1698" hidden="false" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">FAC, (SPC) Armor, (SPC) Mechanized, (SPC) Recon, (SPC) Support, Attache (Vehicle)</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">N/A</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">4</characteristic>
+              </characteristics>
+              <modifiers>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="USA">
+                  <conditions>
+                    <condition childId="d372-9028-aa84-9c11" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="HRE">
+                  <conditions>
+                    <condition childId="83f3-eeee-b9fd-f78b" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="NFR">
+                  <conditions>
+                    <condition childId="4fc5-7684-3b46-838d" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="RUS">
+                  <conditions>
+                    <condition childId="dd1d-4e84-685a-d547" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="BRE">
+                  <conditions>
+                    <condition childId="381c-41bb-e273-4cf0" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="EOJ">
+                  <conditions>
+                    <condition childId="5850-c931-4187-f520" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </profile>
+          </profiles>
+          <selectionEntryGroups>
+            <selectionEntryGroup name="Mechanics" id="587f-b6e4-8e85-5526" hidden="false">
+              <constraints>
+                <constraint id="f62c-cdaf-56d3-2015" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+                <constraint id="9e12-97b6-0c1c-e005" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+              </constraints>
+              <selectionEntries>
+                <selectionEntry name="Mechanic" id="0400-848a-01aa-ae0c" hidden="false" import="true" type="upgrade">
+                  <constraints>
+                    <constraint id="f371-f39d-5cf9-f461" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+                    <constraint id="e6c1-f0b1-642a-031e" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+                  </constraints>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="25"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <rules>
+                    <rule name="Onboard Mechanic" id="65d3-9dcb-74e3-457e" hidden="false">
+                      <description>This Unit has one additional Upgrade Slot. Once per Round, as a Free Action, this Unit may Repair. If it does, recover 3 HP.</description>
+                    </rule>
+                  </rules>
+                </selectionEntry>
+              </selectionEntries>
+            </selectionEntryGroup>
+          </selectionEntryGroups>
+        </selectionEntry>
+        <selectionEntry name="Rangefinder Element" id="4bb0-8db4-26d4-91e1" hidden="false" import="true" type="upgrade">
+          <constraints>
+            <constraint id="bccd-2cdd-3206-2f19" field="selections" includeChildForces="false" includeChildSelections="true" percentValue="false" scope="force" shared="true" type="max" value="1"/>
+          </constraints>
+          <profiles>
+            <profile name="Rangefinder Element" id="c218-dabf-80d8-73f0" hidden="false" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">FAC, (SPC) Artillery, (SPC) Support, Attache (Carriage)</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">N/A</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">4</characteristic>
+              </characteristics>
+              <modifiers>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="USA">
+                  <conditions>
+                    <condition childId="d372-9028-aa84-9c11" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="HRE">
+                  <conditions>
+                    <condition childId="83f3-eeee-b9fd-f78b" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="NFR">
+                  <conditions>
+                    <condition childId="4fc5-7684-3b46-838d" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="RUS">
+                  <conditions>
+                    <condition childId="dd1d-4e84-685a-d547" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="BRE">
+                  <conditions>
+                    <condition childId="381c-41bb-e273-4cf0" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="EOJ">
+                  <conditions>
+                    <condition childId="5850-c931-4187-f520" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </profile>
+          </profiles>
+          <selectionEntryGroups>
+            <selectionEntryGroup name="Elements" id="637b-1f2f-5104-d259" hidden="false">
+              <constraints>
+                <constraint id="70bf-e577-9157-e09e" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+                <constraint id="d04e-6fb2-6245-e7c3" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+              </constraints>
+              <selectionEntries>
+                <selectionEntry name="Rangefinder" id="402e-119e-beff-d225" hidden="false" import="true" type="upgrade">
+                  <constraints>
+                    <constraint id="4e31-4781-20bb-8160" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+                    <constraint id="caca-42aa-9bcf-87f0" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+                  </constraints>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="25"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <rules>
+                    <rule name="Rangefinder" id="c6e8-f68d-8135-f2d9" hidden="false">
+                      <description>When this Unit spends Aim Tokens while Drifting Blast Tokens, for each Token spent, the result may be altered by 2 instead of 1.</description>
+                    </rule>
+                  </rules>
+                </selectionEntry>
+              </selectionEntries>
+            </selectionEntryGroup>
+          </selectionEntryGroups>
+        </selectionEntry>
+        <selectionEntry name="Tank Ace" id="354d-3410-a359-a68c" hidden="false" import="true" type="upgrade">
+          <constraints>
+            <constraint id="ff22-2d03-f7e2-4a91" field="selections" includeChildForces="true" includeChildSelections="true" percentValue="false" scope="roster" shared="true" type="max" value="1"/>
+          </constraints>
           <costs>
-            <cost name="Munitions" typeId="Points" value="10"/>
+            <cost name="Munitions" typeId="Points" value="15"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
           </costs>
-        </selectionEntry>
-        <selectionEntry type="upgrade" import="true" name="Fresh Wool Socks" hidden="false" id="9f80-6b28-06f9-a20a">
+          <infoLinks>
+            <infoLink name="Gunner! Target X!" id="522f-029a-8bca-ae43" hidden="false" targetId="c244-6d3c-9aad-4dc3" type="rule">
+              <modifiers>
+                <modifier arg="X" field="name" type="replace" value="2"/>
+                <modifier arg="X" field="description" type="replace" value="2"/>
+              </modifiers>
+            </infoLink>
+          </infoLinks>
+          <modifiers>
+            <modifier field="error" type="add" value="This Element must be Mounted in a Veteran Vehicle Unit">
+              <conditions>
+                <condition childId="2c6d-f1f1-2806-f533" field="selections" includeChildForces="true" includeChildSelections="true" scope="force" shared="true" type="lessThan" value="1"/>
+              </conditions>
+            </modifier>
+          </modifiers>
+          <profiles>
+            <profile name="Tank Ace" id="4efe-0ac7-5926-cf20" hidden="false" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">FAC, (SPC) Armor, (SPC) Support, Attache (Vehicle)</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">N/A</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">1</characteristic>
+              </characteristics>
+              <modifiers>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="USA">
+                  <conditions>
+                    <condition childId="d372-9028-aa84-9c11" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="HRE">
+                  <conditions>
+                    <condition childId="83f3-eeee-b9fd-f78b" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="NFR">
+                  <conditions>
+                    <condition childId="4fc5-7684-3b46-838d" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="RUS">
+                  <conditions>
+                    <condition childId="dd1d-4e84-685a-d547" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="BRE">
+                  <conditions>
+                    <condition childId="381c-41bb-e273-4cf0" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="EOJ">
+                  <conditions>
+                    <condition childId="5850-c931-4187-f520" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </profile>
+          </profiles>
           <rules>
-            <rule name="Fresh Wool Socks" id="6823-e999-b097-91b7" hidden="false">
-              <description>Your troops are nice and cozy and your list looks neat and tidy.</description>
+            <rule name="Lone Element" id="78f7-bc4a-a5a8-fef9" hidden="false">
+              <description>Other Attaches may not be attached to the same Unit as this one.</description>
+            </rule>
+            <rule name="Tank Ace" id="00c3-a4d9-a885-0d0d" hidden="false">
+              <description>You may only have one of this Element in your Army. This Unit must be be mounted in a Veteran Vehicle Unit.</description>
             </rule>
           </rules>
-          <costs>
-            <cost name="Munitions" typeId="Points" value="1"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-          </costs>
+          <selectionEntryGroups>
+            <selectionEntryGroup name="Tank Ace Skills" id="0c06-2cb2-de07-546f" hidden="false">
+              <constraints>
+                <constraint id="f16f-eaed-ab9a-5b24" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="3"/>
+                <constraint id="d920-c886-5f94-794d" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+              </constraints>
+              <selectionEntryGroups>
+                <selectionEntryGroup name="Fighting Skills" id="84f3-0c64-9be4-1687" hidden="false">
+                  <constraints>
+                    <constraint id="08a7-5c1b-a1df-f799" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+                  </constraints>
+                  <selectionEntries>
+                    <selectionEntry name="Trained Eye" id="1362-7757-082b-b7db" hidden="false" import="true" sortIndex="1" type="upgrade">
+                      <costs>
+                        <cost name="Munitions" typeId="Points" value="10"/>
+                        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                      </costs>
+                      <rules>
+                        <rule name="Trained Eye" id="0fcb-1a86-aeb7-5b1d" hidden="false">
+                          <description>Once per Round, this Unit may take a Free Aim Action.</description>
+                        </rule>
+                      </rules>
+                    </selectionEntry>
+                    <selectionEntry name="Quickdraw" id="7bde-01c2-36a8-ce2d" hidden="false" import="true" sortIndex="3" type="upgrade">
+                      <costs>
+                        <cost name="Munitions" typeId="Points" value="30"/>
+                        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                      </costs>
+                      <rules>
+                        <rule name="Quickdraw" id="2790-6657-cd18-7af7" hidden="false">
+                          <description>Once per round, when this Unit is targeted by an Attack Action from a Vehicle Unit, before resolving that Attack, this Unit may immediately make an Attack Action with a single Weapon Profile against the Unit that has targeted it.</description>
+                        </rule>
+                      </rules>
+                    </selectionEntry>
+                    <selectionEntry name="On My Mark" id="0e27-db09-aec3-c305" hidden="false" import="true" sortIndex="2" type="upgrade">
+                      <costs>
+                        <cost name="Munitions" typeId="Points" value="20"/>
+                        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                      </costs>
+                      <rules>
+                        <rule name="On My Mark" id="19c3-a244-e7e9-44b0" hidden="false">
+                          <description>When this Unit performs an Attack Action, you may choose a Coaxial, Pintle, or Sponson mounted Weapon to not Attack with. If you do, select a friendly non-Cumbersome Vehicle that has not been activated within 6&quot; this one. It may immediately perform a Free Attack Action with one Weapon Profile against the same target.</description>
+                        </rule>
+                      </rules>
+                    </selectionEntry>
+                  </selectionEntries>
+                </selectionEntryGroup>
+                <selectionEntryGroup name="Mobility Skills" id="8e67-f31d-de95-94da" hidden="false">
+                  <constraints>
+                    <constraint id="1fb3-22c4-4235-6c1a" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+                  </constraints>
+                  <selectionEntries>
+                    <selectionEntry name="Reflexive Driving" id="d279-4048-d1c3-a481" hidden="false" import="true" sortIndex="2" type="upgrade">
+                      <costs>
+                        <cost name="Munitions" typeId="Points" value="20"/>
+                        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                      </costs>
+                      <rules>
+                        <rule name="Reflexive Driving" id="57cb-d99e-4a12-bba0" hidden="false">
+                          <description>Once per Round, as a Free Reaction, this Unit may make a Free Dash Action. If this Reaction makes the Unit ineligible as a target for the attacking Unit, then the Unit that is shooting may reselect targets of any weapon that was attacking the unit that fell back.</description>
+                        </rule>
+                      </rules>
+                    </selectionEntry>
+                    <selectionEntry name="Fine Control" id="1d62-8883-affa-d2b1" hidden="false" import="true" sortIndex="1" type="upgrade">
+                      <costs>
+                        <cost name="Munitions" typeId="Points" value="10"/>
+                        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                      </costs>
+                      <rules>
+                        <rule name="Fine Control" id="1a9c-8640-e531-c2c8" hidden="false">
+                          <description>Whenever this Unit takes an Action, it may choose to Pivot this Model or a Turret on this Model up to 45 degrees.</description>
+                        </rule>
+                      </rules>
+                    </selectionEntry>
+                    <selectionEntry name="Rolling Fire" id="b4a6-b6cf-ab52-b694" hidden="false" import="true" sortIndex="3" type="upgrade">
+                      <costs>
+                        <cost name="Munitions" typeId="Points" value="30"/>
+                        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                      </costs>
+                      <rules>
+                        <rule name="Rolling Fire" id="d5c4-d0bd-08a8-ab64" hidden="false">
+                          <description>This Unit may interrupt any Movement Actions it takes at any point with other Actions, and complete the Movement after resolving them.</description>
+                        </rule>
+                      </rules>
+                    </selectionEntry>
+                  </selectionEntries>
+                </selectionEntryGroup>
+                <selectionEntryGroup name="Utility Skills" id="0d8b-1ace-e31a-3738" hidden="false">
+                  <constraints>
+                    <constraint id="0261-5270-a4fb-bde3" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+                  </constraints>
+                  <selectionEntries>
+                    <selectionEntry name="Wingmen" id="bdd2-9980-1dbc-8645" hidden="false" import="true" sortIndex="1" type="upgrade">
+                      <costs>
+                        <cost name="Munitions" typeId="Points" value="10"/>
+                        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                      </costs>
+                      <rules>
+                        <rule name="Wingmen" id="66dc-f679-5adb-8b9c" hidden="false">
+                          <description>Once per round, when this Unit is selected as the target of an Attack, you may choose for a friendly Unit within 6&quot; of it to gain two Concussion Tokens, if you do, this Unit may perform a Free Reaction.</description>
+                        </rule>
+                      </rules>
+                    </selectionEntry>
+                    <selectionEntry name="Firefighting" id="98c2-75c3-4aa9-c480" hidden="false" import="true" sortIndex="2" type="upgrade">
+                      <costs>
+                        <cost name="Munitions" typeId="Points" value="20"/>
+                        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                      </costs>
+                      <rules>
+                        <rule name="Firefighting" id="d907-f20e-c331-15c1" hidden="false">
+                          <description>Once Per Round, this Unit may choose to shed any Tokens applied to it.</description>
+                        </rule>
+                      </rules>
+                    </selectionEntry>
+                    <selectionEntry name="Lay of the Land" id="662f-491c-01a2-ac50" hidden="false" import="true" sortIndex="3" type="upgrade">
+                      <costs>
+                        <cost name="Munitions" typeId="Points" value="30"/>
+                        <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                        <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                        <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                      </costs>
+                      <rules>
+                        <rule name="Lay of the Land" id="68cc-d140-2853-4877" hidden="false">
+                          <description>During the Command Phase, you may choose for this Unit to take a Free Overwatch Action.</description>
+                        </rule>
+                      </rules>
+                    </selectionEntry>
+                  </selectionEntries>
+                </selectionEntryGroup>
+              </selectionEntryGroups>
+            </selectionEntryGroup>
+          </selectionEntryGroups>
+        </selectionEntry>
+        <selectionEntry name="Radio Operator Element" id="f0e5-9034-3e69-68c4" hidden="false" import="true" type="upgrade">
           <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="d514-51b5-f213-0b68" includeChildSelections="false"/>
+            <constraint id="fc40-9bf0-9b5d-1168" field="selections" includeChildForces="false" includeChildSelections="true" percentValue="false" scope="force" shared="true" type="max" value="1"/>
           </constraints>
+          <profiles>
+            <profile name="Radio Operator Element" id="dc93-7f5b-7f2e-5b7d" hidden="false" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">FAC, (SPC) Armor, (SPC) Mechanized, (SPC) Recon, (SPC) Support, (SPC) Artillery, Attache (Vehicle), Attache (Carriage)</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">N/A</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">4</characteristic>
+              </characteristics>
+              <modifiers>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="USA">
+                  <conditions>
+                    <condition childId="d372-9028-aa84-9c11" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="HRE">
+                  <conditions>
+                    <condition childId="83f3-eeee-b9fd-f78b" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="NFR">
+                  <conditions>
+                    <condition childId="4fc5-7684-3b46-838d" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="RUS">
+                  <conditions>
+                    <condition childId="dd1d-4e84-685a-d547" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="BRE">
+                  <conditions>
+                    <condition childId="381c-41bb-e273-4cf0" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+                <modifier arg="FAC" field="d6ab-192f-515b-f06b" type="replace" value="EOJ">
+                  <conditions>
+                    <condition childId="5850-c931-4187-f520" field="selections" includeChildForces="true" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </profile>
+          </profiles>
+          <selectionEntryGroups>
+            <selectionEntryGroup name="Elements" id="d34e-6617-ee3d-58f5" hidden="false">
+              <constraints>
+                <constraint id="754b-0fc8-2f44-65bc" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+                <constraint id="bc77-e78e-8262-a21e" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+              </constraints>
+              <selectionEntries>
+                <selectionEntry name="Radio Operator" id="f9d2-b450-bf3a-f05e" hidden="false" import="true" type="upgrade">
+                  <constraints>
+                    <constraint id="9912-b661-046b-7f93" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+                    <constraint id="5ad4-eac7-99a0-7411" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+                  </constraints>
+                  <costs>
+                    <cost name="Munitions" typeId="Points" value="10"/>
+                    <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                    <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                    <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+                  </costs>
+                  <infoLinks>
+                    <infoLink name="Radio" id="1434-7c39-c4f2-b3fd" hidden="false" targetId="97d3-d9ed-af71-d4d6" type="rule"/>
+                    <infoLink name="Forward Observer" id="bbc1-9e0a-e65b-d939" hidden="false" targetId="75bb-9390-ced5-4e8e" type="rule"/>
+                  </infoLinks>
+                </selectionEntry>
+              </selectionEntries>
+            </selectionEntryGroup>
+          </selectionEntryGroups>
+        </selectionEntry>
+        <selectionEntry name="Autonomous Operating System Network" id="5799-2d43-9ea2-bf07" hidden="false" import="true" type="upgrade">
+          <profiles>
+            <profile name="Autonomous Operating System Network" id="e639-842f-df20-d1d8" hidden="false" typeId="312c-13ed-50aa-27a6" typeName="Attache Composition">
+              <characteristics>
+                <characteristic name="Keywords" typeId="d6ab-192f-515b-f06b">BRE, (SPC) Armor, (SPC) Mechanized, Attache (Vehicle)</characteristic>
+                <characteristic name="Base Size" typeId="7451-1f52-67d5-01a8">N/A</characteristic>
+                <characteristic name="Maximum Number in Platoon" typeId="d3f4-a3f4-2fe1-5fee">4</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+          <selectionEntries>
+            <selectionEntry name="Autonomous Operating System" id="2922-0bc2-2899-3b72" hidden="false" import="true" type="upgrade">
+              <constraints>
+                <constraint id="37c0-6cdb-b392-b7a9" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
+                <constraint id="0df2-d0a9-155b-57b6" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+              </constraints>
+              <costs>
+                <cost name="Munitions" typeId="Points" value="-15"/>
+                <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
+                <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
+                <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
+              </costs>
+            </selectionEntry>
+          </selectionEntries>
         </selectionEntry>
       </selectionEntries>
-      <selectionEntryGroups>
-        <selectionEntryGroup name="Grenades" id="2d2a-fa81-14c0-bb10" hidden="false" defaultSelectionEntryId="none">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="f270-b7a0-8c20-a834" includeChildSelections="false"/>
-          </constraints>
-          <entryLinks>
-            <entryLink import="true" name="Anti-Tank Grenade" hidden="false" id="c5e2-308f-ac34-5d94" type="selectionEntry" targetId="df31-4b9c-2573-ce31">
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="94e5-121d-6fcb-5b73" includeChildSelections="false"/>
-              </constraints>
-            </entryLink>
-            <entryLink import="true" name="Fragmentation Grenade" hidden="false" id="649a-add5-d1d6-d3ef" type="selectionEntry" targetId="47ca-8cd6-8c1a-8b67">
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="6554-67e8-bbd6-81e7" includeChildSelections="false"/>
-              </constraints>
-            </entryLink>
-            <entryLink import="true" name="Satchel Charge" hidden="false" id="fd3b-2fb0-007f-d52c" type="selectionEntry" targetId="c9b6-4225-5278-d6b4">
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="2835-747c-bc0f-6724" includeChildSelections="false"/>
-              </constraints>
-            </entryLink>
-            <entryLink import="true" name="Smoke Grenade" hidden="false" id="d977-fefb-8805-634e" type="selectionEntry" targetId="ef44-d791-e3da-0a08">
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a656-3ec2-40fa-b65b" includeChildSelections="false"/>
-              </constraints>
-            </entryLink>
-          </entryLinks>
-        </selectionEntryGroup>
-      </selectionEntryGroups>
-      <entryLinks>
-        <entryLink import="true" name="Veteran" hidden="false" id="4c03-8695-48b6-ab33" type="selectionEntry" targetId="b068-de68-7a68-a938"/>
-        <entryLink import="true" name="Designate Command Unit" hidden="false" id="4ce5-261f-b158-a429" type="selectionEntry" targetId="4f50-ceb9-f07a-86c0"/>
-      </entryLinks>
     </selectionEntryGroup>
-    <selectionEntryGroup name="Vehicle Upgrades" id="d75c-a162-bc8f-60f9" hidden="false">
+    <selectionEntryGroup name="Designations" id="0701-9ba9-2fc4-9d73" hidden="false">
       <selectionEntries>
-        <selectionEntry type="upgrade" import="true" name="Radio" hidden="false" id="a930-c1d6-5218-81ec">
+        <selectionEntry name="Ace Vehicle" id="2c6d-f1f1-2806-f533" hidden="false" import="true" type="upgrade">
           <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="60f0-144f-2678-1805" includeChildSelections="false"/>
+            <constraint id="c9b5-7ece-2bd5-d17f" field="selections" includeChildForces="true" includeChildSelections="true" scope="roster" shared="true" type="max" value="0"/>
           </constraints>
-          <infoLinks>
-            <infoLink name="Radio" id="6747-2057-3681-5623" hidden="false" type="rule" targetId="97d3-d9ed-af71-d4d6"/>
-          </infoLinks>
-          <costs>
-            <cost name="Munitions" typeId="Points" value="10"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-          </costs>
+          <modifiers>
+            <modifier field="c9b5-7ece-2bd5-d17f" type="set" value="1">
+              <conditions>
+                <condition childId="354d-3410-a359-a68c" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+              </conditions>
+            </modifier>
+            <modifier field="name" scope="parent" type="prepend" value="Ace"/>
+            <modifier field="error" type="add" value="This Vehicle must be Veteran to have an Ace mounted in it.">
+              <conditionGroups>
+                <conditionGroup type="and">
+                  <conditions>
+                    <condition childId="b068-de68-7a68-a938" field="selections" scope="parent" shared="true" type="lessThan" value="1"/>
+                    <condition childId="2c6d-f1f1-2806-f533" field="selections" includeChildSelections="true" scope="parent" shared="true" type="greaterThan" value="0"/>
+                  </conditions>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="error" type="add" value="This Vehicle may not have any other Attaches attached to it">
+              <conditionGroups>
+                <conditionGroup type="and">
+                  <conditionGroups>
+                    <conditionGroup type="or">
+                      <conditions>
+                        <condition childId="4f50-ceb9-f07a-86c0" field="selections" includeChildSelections="true" scope="parent" shared="true" type="greaterThan" value="0"/>
+                        <condition childId="de04-b576-5388-e592" field="selections" includeChildSelections="true" scope="parent" shared="true" type="greaterThan" value="0"/>
+                      </conditions>
+                    </conditionGroup>
+                  </conditionGroups>
+                  <conditions>
+                    <condition childId="2c6d-f1f1-2806-f533" field="selections" includeChildSelections="true" scope="parent" shared="true" type="greaterThan" value="0"/>
+                  </conditions>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+          </modifiers>
         </selectionEntry>
-        <selectionEntry type="upgrade" import="true" name="Up-Armored" hidden="false" id="5e78-6c92-e6bf-bf7d">
-          <infoLinks>
-            <infoLink name="Up-Armored" id="1dfa-6b37-f5a3-67c5" hidden="false" type="rule" targetId="1f7c-515a-0ef2-8614"/>
-          </infoLinks>
-          <costs>
-            <cost name="Munitions" typeId="Points" value="25"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-          </costs>
+        <selectionEntry name="Designate Command Unit" id="4f50-ceb9-f07a-86c0" hidden="true" import="true" type="upgrade">
           <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="b017-1c64-0fcb-61bc" includeChildSelections="false"/>
+            <constraint id="988f-c00e-3f08-ca51" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+            <constraint id="3810-2361-0d9c-33e1" field="selections" includeChildSelections="true" scope="force" shared="true" type="max" value="1"/>
           </constraints>
+          <modifiers>
+            <modifier field="hidden" type="set" value="false">
+              <conditionGroups>
+                <conditionGroup type="and">
+                  <conditions>
+                    <condition childId="70eb-c264-a9cb-1bfe" field="selections" includeChildSelections="true" scope="force" shared="true" type="atLeast" value="1"/>
+                    <condition childId="70eb-c264-a9cb-1bfe" field="selections" includeChildSelections="true" scope="unit" shared="true" type="notInstanceOf" value="1"/>
+                    <condition childId="31ae-ff65-b3d1-e277" field="selections" includeChildSelections="true" scope="force" shared="true" type="lessThan" value="1"/>
+                  </conditions>
+                </conditionGroup>
+              </conditionGroups>
+            </modifier>
+            <modifier field="hidden" type="set" value="true">
+              <repeats>
+                <repeat childId="8a0d-4c81-fae8-ea39" field="selections" repeats="1" roundUp="false" scope="parent" shared="true" value="1"/>
+              </repeats>
+            </modifier>
+            <modifier field="name" scope="parent" type="prepend" value="Command"/>
+          </modifiers>
+          <rules>
+            <rule name="Attached Commander" id="0fed-696b-7352-68a8" hidden="false">
+              <description>This Unit must have a Command Attache attached to it. If this Unit has the Troop or Cavalry keyword and does not have the Crewed Weapon or Battlesuit Keyword, its minimum Model Count may be reduced by 1.</description>
+            </rule>
+          </rules>
         </selectionEntry>
-        <selectionEntry type="upgrade" import="true" name="Veteran Crew" hidden="false" id="8b80-6e33-be5d-9f9a">
+        <selectionEntry name="Veteran" id="b068-de68-7a68-a938" hidden="false" import="true" type="upgrade">
           <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="8565-813b-c0a6-cae4" includeChildSelections="false"/>
+            <constraint id="daaa-b1b9-7d9e-b2a6" field="selections" includeChildSelections="false" scope="unit" shared="true" type="max" value="1"/>
           </constraints>
           <costs>
             <cost name="Munitions" typeId="Points" value="30"/>
@@ -2074,173 +2810,135 @@ are in your army only one counter is ticked down at a time.</description>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
           </costs>
-          <infoLinks>
-            <infoLink name="Veteran Crew" id="4cc8-098d-d289-db95" hidden="false" type="rule" targetId="fe62-95d4-4af0-7a99"/>
-          </infoLinks>
-        </selectionEntry>
-        <selectionEntry type="upgrade" import="true" name="Fresh Paint Job" hidden="false" id="b267-74fb-a3e8-93a2">
+          <modifiers>
+            <modifier field="category" type="add" value="7cbc-7bcb-5750-df1d"/>
+            <modifier field="name" scope="parent" type="prepend" value="Veteran"/>
+          </modifiers>
           <rules>
-            <rule name="Fresh Paint Job" id="5878-219b-323c-6733" hidden="false">
-              <description>The paint on this vehicle is well applied and your list looks neat and tidy.</description>
+            <rule name="Veteran" id="b6c8-f73c-5ade-f649" hidden="false">
+              <description>During the Command Phase, if this Unit&apos;s original Leader Model has not been destroyed, it issues this Unit an Order.</description>
             </rule>
           </rules>
+        </selectionEntry>
+        <selectionEntry name="Not My Job" id="8a0d-4c81-fae8-ea39" hidden="false" import="true" type="upgrade">
+          <constraints>
+            <constraint id="d552-0fe1-d1e4-7197" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+            <constraint id="7a45-c1ef-a4bd-9aec" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+          </constraints>
           <costs>
-            <cost name="Munitions" typeId="Points" value="1"/>
+            <cost name="Munitions" typeId="Points" value="-15"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
           </costs>
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="5265-f3b7-2f15-9d74" includeChildSelections="false"/>
-          </constraints>
-        </selectionEntry>
-      </selectionEntries>
-      <entryLinks>
-        <entryLink import="true" name="Smoke Launchers" hidden="false" id="8617-347f-f1b5-c98c" type="selectionEntry" targetId="cdfc-fb66-7530-44d8">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="2d15-d9b3-51da-8537" includeChildSelections="false"/>
-          </constraints>
-        </entryLink>
-        <entryLink import="true" name="Camouflage Netting" hidden="false" id="ab0c-1b07-42dd-dd9d" type="selectionEntry" targetId="0ae0-c2a3-03d0-5d2a">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="9524-f8b6-978b-0d86" includeChildSelections="false"/>
-          </constraints>
-        </entryLink>
-        <entryLink import="true" name="Fuel Drums" hidden="false" id="6fea-7eca-7dc7-49b1" type="selectionEntry" targetId="721a-6dbd-31f6-b2b9"/>
-        <entryLink import="true" name="Veteran" hidden="false" id="7dbe-5e87-8976-05cc" type="selectionEntry" targetId="b068-de68-7a68-a938"/>
-        <entryLink import="true" name="Designate Command Unit" hidden="false" id="b380-448e-91f6-5339" type="selectionEntry" targetId="4f50-ceb9-f07a-86c0"/>
-      </entryLinks>
-    </selectionEntryGroup>
-    <selectionEntryGroup name="Cavalry Upgrades" id="09bd-0e27-0bcc-e66a" hidden="false">
-      <entryLinks>
-        <entryLink import="true" name="Fuel Drums" hidden="false" id="144f-69cd-a545-2ec6" type="selectionEntry" targetId="721a-6dbd-31f6-b2b9"/>
-        <entryLink import="true" name="Veteran" hidden="false" id="9296-ef8f-4a87-f8ec" type="selectionEntry" targetId="b068-de68-7a68-a938"/>
-        <entryLink import="true" name="Designate Command Unit" hidden="false" id="6784-1d92-6bf9-4026" type="selectionEntry" targetId="4f50-ceb9-f07a-86c0"/>
-      </entryLinks>
-      <selectionEntries>
-        <selectionEntry type="upgrade" import="true" name="Radio Pack" hidden="false" id="bcda-d2d7-cc05-272c">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="6387-a9a6-9e36-f256" includeChildSelections="false"/>
-          </constraints>
-          <infoLinks>
-            <infoLink name="Radio" id="e03c-26b3-3a2b-87be" hidden="false" type="rule" targetId="97d3-d9ed-af71-d4d6"/>
-            <infoLink name="Radio Pack" id="a041-f5f7-5cf3-53f6" hidden="false" type="rule" targetId="9e5e-ab69-3f3f-545f"/>
-            <infoLink name="Forward Observer" id="abc2-8b22-8961-a993" hidden="false" type="rule" targetId="75bb-9390-ced5-4e8e"/>
-          </infoLinks>
-          <costs>
-            <cost name="Munitions" typeId="Points" value="10"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-          </costs>
-        </selectionEntry>
-        <selectionEntry type="upgrade" import="true" name="Well-Stocked Saddlebags" hidden="false" id="3d72-9380-b9df-ff8d">
           <rules>
-            <rule name="Well-Stocked Saddlebags" id="9ee3-0244-445d-2577" hidden="false">
-              <description>These saddlebags are stocked with some nice treats and your list looks neat and tidy.</description>
+            <rule name="Not My Job" id="73e7-2d87-d2c8-d55d" hidden="false">
+              <description>This Unit may not take the Capture Action. This Unit may not have Attaches attached to it.</description>
             </rule>
           </rules>
+        </selectionEntry>
+        <selectionEntry name="Mounted Mechanic" id="de04-b576-5388-e592" hidden="false" import="true" type="upgrade">
+          <constraints>
+            <constraint id="5fa4-83e4-604b-4e05-min" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="0"/>
+            <constraint id="5fa4-83e4-604b-4e05-max" field="selections" includeChildSelections="true" scope="force" shared="true" type="max" value="0"/>
+          </constraints>
+          <modifiers>
+            <modifier field="5fa4-83e4-604b-4e05-min" type="increment" value="1">
+              <repeats>
+                <repeat childId="0400-848a-01aa-ae0c" field="selections" includeChildSelections="true" repeats="1" roundUp="false" scope="force" shared="true" value="1"/>
+              </repeats>
+            </modifier>
+            <modifier field="5fa4-83e4-604b-4e05-max" type="increment" value="1">
+              <repeats>
+                <repeat childId="0400-848a-01aa-ae0c" field="selections" includeChildSelections="true" repeats="1" roundUp="false" scope="force" shared="true" value="1"/>
+              </repeats>
+            </modifier>
+          </modifiers>
+        </selectionEntry>
+        <selectionEntry name="Battle Hardened" id="72a2-3ebd-6239-c7df" hidden="false" import="true" type="upgrade">
+          <constraints>
+            <constraint id="c1f9-13b0-ca38-415b" field="selections" includeChildSelections="false" scope="unit" shared="true" type="max" value="1"/>
+          </constraints>
           <costs>
-            <cost name="Munitions" typeId="Points" value="1"/>
+            <cost name="Munitions" typeId="Points" value="15"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
           </costs>
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="e1f8-5098-5e12-f502" includeChildSelections="false"/>
-          </constraints>
-        </selectionEntry>
-      </selectionEntries>
-      <selectionEntryGroups>
-        <selectionEntryGroup name="Grenades" id="eea8-69d6-1142-ff1c" hidden="false" defaultSelectionEntryId="none">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="4d0a-a68b-985b-10e4" includeChildSelections="false"/>
-          </constraints>
-          <entryLinks>
-            <entryLink import="true" name="Anti-Tank Grenade" hidden="false" id="ec8c-c26f-e00a-ca43" type="selectionEntry" targetId="df31-4b9c-2573-ce31">
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="4fae-2aa7-9364-a87a" includeChildSelections="false"/>
-              </constraints>
-            </entryLink>
-            <entryLink import="true" name="Fragmentation Grenade" hidden="false" id="4dd9-5ab3-c9c2-ddef" type="selectionEntry" targetId="47ca-8cd6-8c1a-8b67">
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="db44-4d39-4448-040e" includeChildSelections="false"/>
-              </constraints>
-            </entryLink>
-            <entryLink import="true" name="Satchel Charge" hidden="false" id="585c-11f8-3dd9-2c40" type="selectionEntry" targetId="c9b6-4225-5278-d6b4">
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a5e0-95ea-3aba-c6c3" includeChildSelections="false"/>
-              </constraints>
-            </entryLink>
-            <entryLink import="true" name="Smoke Grenade" hidden="false" id="37cf-e1dc-4da7-7009" type="selectionEntry" targetId="ef44-d791-e3da-0a08">
-              <constraints>
-                <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="a144-3e9e-1053-676a" includeChildSelections="false"/>
-              </constraints>
-            </entryLink>
-          </entryLinks>
-        </selectionEntryGroup>
-      </selectionEntryGroups>
-    </selectionEntryGroup>
-    <selectionEntryGroup name="Carriage Upgrades" id="d2d4-2fae-45fa-6796" hidden="false">
-      <selectionEntries>
-        <selectionEntry type="upgrade" import="true" name="Radio" hidden="false" id="0b9b-dacd-99a9-dc42">
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="908c-993a-4137-cbd8" includeChildSelections="false"/>
-          </constraints>
-          <infoLinks>
-            <infoLink name="Radio" id="9a2d-5a89-fb7d-9ac9" hidden="false" type="rule" targetId="97d3-d9ed-af71-d4d6"/>
-          </infoLinks>
-          <costs>
-            <cost name="Munitions" typeId="Points" value="10"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
-          </costs>
-        </selectionEntry>
-        <selectionEntry type="upgrade" import="true" name="Hot Cup of Coffee" hidden="false" id="c9ee-f6a4-4c1b-418b">
+          <modifiers>
+            <modifier field="name" scope="parent" type="prepend" value="Hardened"/>
+          </modifiers>
           <rules>
-            <rule name="Hot Cup of Coffee" id="9d85-af77-0e95-ea34" hidden="false">
-              <description>This coffee is steaming and your list looks neat and tidy.</description>
-              <modifierGroups>
-                <modifierGroup type="and">
-                  <modifiers>
-                    <modifier type="set" value="Hot Cup of Tea" field="name">
-                      <conditions>
-                        <condition type="instanceOf" value="1" field="selections" scope="primary-catalogue" childId="381c-41bb-e273-4cf0" shared="true"/>
-                      </conditions>
-                    </modifier>
-                  </modifiers>
-                </modifierGroup>
-              </modifierGroups>
+            <rule name="Battle Hardened" id="bc6d-0d48-0ca7-b525" hidden="false">
+              <description>This Unit&apos;s Bravery Bonus is improved by 1. When this Unit activates, it may roll a D10 for each Concussion Token Applied to it. On an 8+, that Token is shed without applying its effects.</description>
             </rule>
           </rules>
+        </selectionEntry>
+        <selectionEntry name="Attached Radio Operator" id="e2f4-188d-70ee-7a7d" hidden="false" import="true" type="upgrade">
+          <constraints>
+            <constraint id="9fc2-35e8-d844-54aa-min" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="0"/>
+            <constraint id="9fc2-35e8-d844-54aa-max" field="selections" includeChildSelections="true" scope="force" shared="true" type="max" value="0"/>
+          </constraints>
+          <modifiers>
+            <modifier field="9fc2-35e8-d844-54aa-min" type="increment" value="1">
+              <repeats>
+                <repeat childId="f9d2-b450-bf3a-f05e" field="selections" includeChildSelections="true" repeats="1" roundUp="false" scope="force" shared="true" value="1"/>
+              </repeats>
+            </modifier>
+            <modifier field="9fc2-35e8-d844-54aa-max" type="increment" value="1">
+              <repeats>
+                <repeat childId="f9d2-b450-bf3a-f05e" field="selections" includeChildSelections="true" repeats="1" roundUp="false" scope="force" shared="true" value="1"/>
+              </repeats>
+            </modifier>
+          </modifiers>
+        </selectionEntry>
+        <selectionEntry name="Drilled" id="2030-023e-3a1f-ae74" hidden="false" import="true" type="upgrade">
+          <constraints>
+            <constraint id="fb88-b688-c3fb-d11d" field="selections" includeChildSelections="false" scope="unit" shared="true" type="max" value="1"/>
+          </constraints>
           <costs>
-            <cost name="Munitions" typeId="Points" value="1"/>
+            <cost name="Munitions" typeId="Points" value="15"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
           </costs>
-          <constraints>
-            <constraint type="max" value="1" field="selections" scope="parent" shared="true" id="749d-15eb-1bd9-deab" includeChildSelections="false"/>
-          </constraints>
-          <modifierGroups>
-            <modifierGroup type="and">
+          <infoLinks>
+            <infoLink name="Gunner! Target X!" id="8873-8c31-2ec9-a717" hidden="false" targetId="c244-6d3c-9aad-4dc3" type="rule">
               <modifiers>
-                <modifier type="set" value="Hot Cup of Tea" field="name">
-                  <conditions>
-                    <condition type="instanceOf" value="1" field="selections" scope="primary-catalogue" childId="381c-41bb-e273-4cf0" shared="true"/>
-                  </conditions>
-                </modifier>
+                <modifier arg="X" field="name" type="replace" value="1"/>
+                <modifier arg="X" field="description" type="replace" value="1"/>
               </modifiers>
-            </modifierGroup>
-          </modifierGroups>
+            </infoLink>
+          </infoLinks>
+          <modifiers>
+            <modifier field="name" scope="parent" type="prepend" value="Drilled"/>
+          </modifiers>
+          <rules>
+            <rule name="Drilled" id="fb00-987f-2fcb-3678" hidden="false">
+              <description>This Unit may expend Actions to increase its Gunner! Target X! Special Rule. For each Action it expends it may improve the Special Rule by 2 until the end of this Activation.</description>
+            </rule>
+          </rules>
+        </selectionEntry>
+        <selectionEntry name="Installed Operating System" id="1246-2ea8-a1ca-88ae" hidden="false" import="true" type="upgrade">
+          <constraints>
+            <constraint id="2f69-c4cd-051f-51c0" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="0"/>
+            <constraint id="d3b5-34f8-bdfd-5eb2" field="selections" includeChildSelections="true" scope="force" shared="true" type="max" value="0"/>
+            <constraint id="dce8-2361-6a8e-9502" field="selections" scope="unit" shared="true" type="max" value="1"/>
+          </constraints>
+          <modifiers>
+            <modifier field="2f69-c4cd-051f-51c0" type="increment" value="1">
+              <repeats>
+                <repeat childId="2922-0bc2-2899-3b72" childName="Autonomous Operating System" field="selections" includeChildSelections="true" repeats="1" roundUp="false" scope="force" shared="true" value="1"/>
+              </repeats>
+            </modifier>
+            <modifier field="d3b5-34f8-bdfd-5eb2" type="increment" value="1">
+              <repeats>
+                <repeat childId="2922-0bc2-2899-3b72" childName="Autonomous Operating System" field="selections" includeChildSelections="true" repeats="1" roundUp="false" scope="force" shared="true" value="1"/>
+              </repeats>
+            </modifier>
+          </modifiers>
         </selectionEntry>
       </selectionEntries>
-      <entryLinks>
-        <entryLink import="true" name="Veteran" hidden="false" id="fe9e-d33d-c242-46e7" type="selectionEntry" targetId="b068-de68-7a68-a938"/>
-        <entryLink import="true" name="Designate Command Unit" hidden="false" id="b78b-f949-789e-5f66" type="selectionEntry" targetId="4f50-ceb9-f07a-86c0"/>
-      </entryLinks>
     </selectionEntryGroup>
   </sharedSelectionEntryGroups>
-  <readme>Check out our stuff through http://linktr.ee/goldendragongames!</readme>
 </gameSystem>
