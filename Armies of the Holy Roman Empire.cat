@@ -1080,39 +1080,21 @@
       </categoryLinks>
     </entryLink>
   </entryLinks>
-  <infoLinks>
-    <infoLink name="Shield Generator" id="3168-28ed-e4e7-bad9" hidden="true" targetId="344f-2329-dd70-0840" type="rule">
-      <modifiers>
-        <modifier field="hidden" type="set" value="false">
-          <conditionGroups>
-            <conditionGroup type="and">
-              <conditions>
-                <condition childId="01ba-2120-7904-bce7" field="selections" includeChildSelections="true" scope="force" shared="true" type="instanceOf" value="1"/>
-                <condition childId="83f3-eeee-b9fd-f78b" field="selections" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
-              </conditions>
-            </conditionGroup>
-          </conditionGroups>
-        </modifier>
-      </modifiers>
-    </infoLink>
-  </infoLinks>
-  <rules>
-    <rule name="Gott Erhalte, Gott Beschütze" id="c7e0-f286-613c-77b8" hidden="true">
-      <description>All Units with the HRE Keyword have the Shield Generator Special Rule.</description>
-      <modifiers>
-        <modifier field="hidden" type="set" value="false">
-          <conditionGroups>
-            <conditionGroup type="and">
-              <conditions>
-                <condition childId="01ba-2120-7904-bce7" field="selections" includeChildSelections="true" scope="force" shared="true" type="instanceOf" value="1"/>
-                <condition childId="83f3-eeee-b9fd-f78b" field="selections" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
-              </conditions>
-            </conditionGroup>
-          </conditionGroups>
-        </modifier>
-      </modifiers>
-    </rule>
-  </rules>
+  <selectionEntries>
+    <selectionEntry name="Gott Erhalte, Gott Beschütze" id="51ad-0645-ef9a-fbcd" hidden="false" import="true" type="upgrade">
+      <categoryLinks>
+        <categoryLink name="National Idea" id="e29e-b4c3-4ad6-8fcb" hidden="false" primary="true" targetId="317a-c52d-f602-4bb5"/>
+      </categoryLinks>
+      <infoLinks>
+        <infoLink name="Shield Generator" id="3168-28ed-e4e7-bad9" hidden="false" targetId="344f-2329-dd70-0840" type="rule"/>
+      </infoLinks>
+      <rules>
+        <rule name="Gott Erhalte, Gott Beschütze" id="c7e0-f286-613c-77b8" hidden="false">
+          <description>All Units with the HRE Keyword have the Shield Generator Special Rule.</description>
+        </rule>
+      </rules>
+    </selectionEntry>
+  </selectionEntries>
   <sharedProfiles>
     <profile name="34M Leopold Outrider Tank" id="45fe-ff3f-b115-eda1" hidden="false" typeId="d3fb-06f3-cc24-ab32" typeName="Vehicle/Carriage Model">
       <comment>Medium, Normal</comment>
@@ -2837,7 +2819,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         <infoLink name="Landwehr Mortar Squad" id="a707-1d9c-6472-a703" hidden="false" targetId="4778-7ac0-b7cd-6ce1" type="profile"/>
       </infoLinks>
     </selectionEntry>
-    <selectionEntry name="Landwehr Schützer" id="be17-9a98-eded-4898" collective="false" hidden="false" import="true" sortIndex="3" type="model">
+    <selectionEntry name="Landwehr Schützer" id="be17-9a98-eded-4898" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="9"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -2891,7 +2873,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Landwehr Gefreiter" id="e99a-8c8e-4247-f535" collective="false" hidden="false" import="true" sortIndex="2" type="model">
+    <selectionEntry name="Landwehr Gefreiter" id="e99a-8c8e-4247-f535" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="9"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -2935,7 +2917,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Landwehr Unteroffizier" id="9ae9-fc64-ffa6-1e2f" collective="false" hidden="false" import="true" sortIndex="1" type="model">
+    <selectionEntry name="Landwehr Unteroffizier" id="9ae9-fc64-ffa6-1e2f" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="9"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -3019,7 +3001,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Honvéd" id="e940-1b1a-1b06-0002" collective="false" hidden="false" import="true" sortIndex="2" type="model">
+    <selectionEntry name="Honvéd" id="e940-1b1a-1b06-0002" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="5"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -3044,7 +3026,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         <infoLink name="Honvéd" id="8bc5-7dfb-4738-1984" hidden="false" targetId="4b09-15a3-a6cd-6398" type="profile"/>
       </infoLinks>
     </selectionEntry>
-    <selectionEntry name="Tizedes" id="03c5-a37d-be42-2236" collective="false" hidden="false" import="true" sortIndex="1" type="model">
+    <selectionEntry name="Tizedes" id="03c5-a37d-be42-2236" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="5"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -3064,26 +3046,16 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
             <constraint id="e4ed-2bf-a39d-ae6b" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="1"/>
           </constraints>
         </entryLink>
+        <entryLink name="M1922 Steyr-Roth" id="15de-2804-c04f-694c" hidden="false" import="true" sortIndex="2" targetId="f6b0-733b-4270-9164" type="selectionEntry">
+          <constraints>
+            <constraint id="1561-b126-7b72-90a8-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+            <constraint id="1561-b126-7b72-90a8-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+          </constraints>
+        </entryLink>
       </entryLinks>
       <infoLinks>
         <infoLink name="Tizedes" id="f968-a9d1-3752-3e24" hidden="false" targetId="26c7-d836-287c-9186" type="profile"/>
       </infoLinks>
-      <selectionEntries>
-        <selectionEntry name="Sidearm" id="aa42-352c-3bc4-c503" collective="false" hidden="false" import="true" sortIndex="2" type="upgrade">
-          <constraints>
-            <constraint id="7b1a-2094-191d-93d5" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="1"/>
-            <constraint id="b93e-cce2-3a40-8cf2" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="1"/>
-          </constraints>
-          <costs>
-            <cost name="Munitions" typeId="Points" value="0"/>
-            <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
-            <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-          </costs>
-          <infoLinks>
-            <infoLink name="M1922 Steyr-Roth" id="c589-aacd-9272-19b1" hidden="false" targetId="2765-fa71-22a0-550f" type="profile"/>
-          </infoLinks>
-        </selectionEntry>
-      </selectionEntries>
     </selectionEntry>
     <selectionEntry name="20M Ambulance" id="0de1-e9c2-e2e5-d233" hidden="false" import="true" type="model">
       <costs>
@@ -3326,7 +3298,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Knecht Feldweibel" id="5be3-5f69-0f56-9154" collective="false" hidden="false" import="true" sortIndex="1" type="model">
+    <selectionEntry name="Knecht Feldweibel" id="5be3-5f69-0f56-9154" collective="false" hidden="false" import="true" type="model">
       <comment>Small, Normal</comment>
       <costs>
         <cost name="Munitions" typeId="Points" value="50"/>
@@ -3402,7 +3374,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Knecht Doppelsöldner" id="2e86-3459-d0a9-be79" collective="false" hidden="false" import="true" sortIndex="2" type="model">
+    <selectionEntry name="Knecht Doppelsöldner" id="2e86-3459-d0a9-be79" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="50"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -3469,7 +3441,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Knecht Schützer" id="b747-810a-502a-a8c0" collective="false" hidden="false" import="true" sortIndex="3" type="model">
+    <selectionEntry name="Knecht Schützer" id="b747-810a-502a-a8c0" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="50"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -3518,7 +3490,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Knecht Cornet" id="eadb-96c3-9d96-d63c" collective="false" hidden="false" import="true" sortIndex="4" type="model">
+    <selectionEntry name="Knecht Cornet" id="eadb-96c3-9d96-d63c" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="50"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -3544,7 +3516,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         <infoLink name="Knecht Cornet" id="b74f-03dc-f10d-dd72" hidden="false" targetId="4de2-10b6-6f7a-71f9" type="profile"/>
       </infoLinks>
     </selectionEntry>
-    <selectionEntry name="Panzergrenadier Schützer" id="9a08-4843-8fff-5fca" collective="false" hidden="false" import="true" sortIndex="3" type="model">
+    <selectionEntry name="Panzergrenadier Schützer" id="9a08-4843-8fff-5fca" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="29"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -3594,7 +3566,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Panzergrenadier" id="0b33-0a8e-e979-fd21" collective="false" hidden="false" import="true" sortIndex="2" type="model">
+    <selectionEntry name="Panzergrenadier" id="0b33-0a8e-e979-fd21" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="29"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -3652,7 +3624,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Panzergrenadier Unteroffizier" id="29c7-bd81-c560-580c" collective="false" hidden="false" import="true" sortIndex="1" type="model">
+    <selectionEntry name="Panzergrenadier Unteroffizier" id="29c7-bd81-c560-580c" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="29"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -3861,7 +3833,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="22M Radetzky Armored Car" id="d47b-fc34-731d-5e54" hidden="false" import="true" sortIndex="1" type="model">
+    <selectionEntry name="22M Radetzky Armored Car" id="d47b-fc34-731d-5e54" collapsible="true" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="73"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -3972,7 +3944,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Landwehr Heavy Weapon Team" id="11c9-a189-57ba-c9b3" collective="false" hidden="false" import="true" sortIndex="1" type="model">
+    <selectionEntry name="Landwehr Heavy Weapon Team" id="11c9-a189-57ba-c9b3" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="15"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -4032,7 +4004,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Pionier Schützer" id="fcc1-a7c6-6786-9ba3" collective="false" hidden="false" import="true" sortIndex="3" type="model">
+    <selectionEntry name="Pionier Schützer" id="fcc1-a7c6-6786-9ba3" collapsible="true" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="18"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -4081,7 +4053,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Pionier" id="b491-1ff7-9b01-8abd" collective="false" hidden="false" import="true" sortIndex="2" type="model">
+    <selectionEntry name="Pionier" id="b491-1ff7-9b01-8abd" collapsible="true" collective="true" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="18"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -4120,7 +4092,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Pionier Unteroffizier" id="b969-6a2b-e910-cf00" collective="false" hidden="false" import="true" sortIndex="1" type="model">
+    <selectionEntry name="Pionier Unteroffizier" id="b969-6a2b-e910-cf00" collapsible="true" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="18"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -4174,7 +4146,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Pionier Korporal" id="b755-8bad-7ffe-3201" collective="false" hidden="false" import="true" type="model">
+    <selectionEntry name="Pionier Korporal" id="b755-8bad-7ffe-3201" collapsible="true" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="18"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -4193,7 +4165,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         <infoLink name="Pionier Korporal" id="44fe-6222-7551-e37c" hidden="false" targetId="ddae-4dea-13a1-e00d" type="profile"/>
       </infoLinks>
       <selectionEntryGroups>
-        <selectionEntryGroup name="Sidearm" id="ebd9-dd2b-91a5-18d1" defaultSelectionEntryId="9af2-8ccb-1d8a-4497" hidden="false" sortIndex="2">
+        <selectionEntryGroup name="Sidearm" id="ebd9-dd2b-91a5-18d1" defaultSelectionEntryId="c358-4ca0-2941-b365" hidden="false" sortIndex="2">
           <constraints>
             <constraint id="f6e4-4ec2-417f-4206" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
             <constraint id="c674-3245-0409-5957" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
@@ -4239,7 +4211,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         <infoLink name="Towable Shield Generator" id="fd40-726e-c0ba-2e65" hidden="false" targetId="b10b-bd46-e2cd-cdec" type="profile"/>
       </infoLinks>
     </selectionEntry>
-    <selectionEntry name="Ulan" id="4d7c-0c25-7008-82f1" hidden="false" import="true" sortIndex="2" type="model">
+    <selectionEntry name="Ulan" id="4d7c-0c25-7008-82f1" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="43"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -4296,7 +4268,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Ulan Wachtmeister" id="8c15-e312-751c-c5d7" hidden="false" import="true" sortIndex="1" type="model">
+    <selectionEntry name="Ulan Wachtmeister" id="8c15-e312-751c-c5d7" hidden="false" import="true" type="model">
       <constraints>
         <constraint id="f673-d94c-d506-556f-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
         <constraint id="f673-d94c-d506-556f-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
@@ -4427,7 +4399,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         <infoLink name="Jäger Scharfschützer Spotter" id="7608-0a26-b22f-e644" hidden="false" targetId="6f46-f2f3-9b21-b7d4" type="profile"/>
       </infoLinks>
     </selectionEntry>
-    <selectionEntry name="Jäger Schützer" id="430c-e9d3-2534-8fe0" collective="false" hidden="false" import="true" sortIndex="3" type="model">
+    <selectionEntry name="Jäger Schützer" id="430c-e9d3-2534-8fe0" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="11"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -4466,7 +4438,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Jäger" id="5032-1522-308d-d850" collective="true" hidden="false" import="true" sortIndex="2" type="model">
+    <selectionEntry name="Jäger" id="5032-1522-308d-d850" collective="true" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="11"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -4527,7 +4499,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         </selectionEntryGroup>
       </selectionEntryGroups>
     </selectionEntry>
-    <selectionEntry name="Jäger Unteroffizier" id="68fd-0fe6-18bd-8800" collective="false" hidden="false" import="true" sortIndex="1" type="model">
+    <selectionEntry name="Jäger Unteroffizier" id="68fd-0fe6-18bd-8800" collective="false" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="11"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -4709,7 +4681,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
         <infoLink name="Pinzgauer Utility Truck" id="814a-4733-19a1-55db" hidden="false" targetId="2368-9a04-3e36-73a8" type="profile"/>
       </infoLinks>
     </selectionEntry>
-    <selectionEntry name="Ritter Class Sturmzeppelin" id="47f3-c951-718d-d60a" hidden="false" import="true" sortIndex="1" type="model">
+    <selectionEntry name="Ritter Class Sturmzeppelin" id="47f3-c951-718d-d60a" hidden="false" import="true" type="model">
       <costs>
         <cost name="Munitions" typeId="Points" value="221"/>
         <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -5421,7 +5393,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
                 <constraint id="c080-1a04-f9e4-fbd8-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
               </constraints>
               <selectionEntryGroups>
-                <selectionEntryGroup name="Squad Members" id="cac4-b2ab-5bb5-bd5b" collective="false" defaultSelectionEntryId="03c5-a37d-be42-2236" hidden="false" import="true">
+                <selectionEntryGroup name="Squad Members" id="cac4-b2ab-5bb5-bd5b" collapsible="true" collective="false" defaultSelectionEntryId="03c5-a37d-be42-2236" hidden="false" import="true">
                   <constraints>
                     <constraint id="1fb6-dba5-0be6-2dbc" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="10"/>
                     <constraint id="3327-533d-1a76-ce44" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="10"/>
@@ -5470,7 +5442,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
           <entryLinks>
-            <entryLink name="Equipment, Upgrades, and Designations" id="c0e6-acb1-fcbc-09ee" hidden="false" import="true" targetId="f9bd-97ad-a621-5069" type="selectionEntryGroup"/>
+            <entryLink name="Equipment, Upgrades, and Designations" id="c0e6-acb1-fcbc-09ee" hidden="false" import="true" sortIndex="3" targetId="f9bd-97ad-a621-5069" type="selectionEntryGroup"/>
           </entryLinks>
           <infoLinks>
             <infoLink name="Troop Actions" id="6006-27fe-9d09-0a8a" hidden="false" targetId="0936-84e8-76d0-501a" type="profile"/>
@@ -5514,30 +5486,30 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
                 <constraint id="150e-3c51-b5cf-a58b-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Primus" id="fbfe-a012-6cb8-e49c" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Primus" id="fbfe-a012-6cb8-e49c" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="6c95-f8c1-f49a-6f78-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="6c95-f8c1-f49a-6f78-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="d9f9-4956-74aa-b6de" collective="false" defaultSelectionEntryId="e99a-8c8e-4247-f535" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="d9f9-4956-74aa-b6de" collapsible="true" collective="false" defaultSelectionEntryId="e99a-8c8e-4247-f535" hidden="false" import="true">
                       <constraints>
                         <constraint id="805f-9359-5116-4f13" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="eb78-27ff-51c3-ae7e" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
                       </constraints>
                       <entryLinks>
-                        <entryLink name="Landwehr Unteroffizier" id="0566-d761-d13c-ab50" collective="false" hidden="false" sortIndex="1" targetId="9ae9-fc64-ffa6-1e2f" type="selectionEntry">
+                        <entryLink name="Landwehr Unteroffizier" id="0566-d761-d13c-ab50" collapsible="true" collective="false" hidden="false" sortIndex="1" targetId="9ae9-fc64-ffa6-1e2f" type="selectionEntry">
                           <constraints>
                             <constraint id="1742-2d7c-bf94-bc55" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="1"/>
                             <constraint id="3afb-f9d0-a3a2-57ed" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="1"/>
                           </constraints>
                         </entryLink>
-                        <entryLink name="Landwehr Schützer" id="d423-d97a-ea11-d9c3" collective="false" hidden="false" sortIndex="3" targetId="be17-9a98-eded-4898" type="selectionEntry">
+                        <entryLink name="Landwehr Schützer" id="d423-d97a-ea11-d9c3" collapsible="true" collective="false" hidden="false" sortIndex="3" targetId="be17-9a98-eded-4898" type="selectionEntry">
                           <constraints>
                             <constraint id="a52a-6a0f-feaf-6e5e" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="1"/>
                           </constraints>
                         </entryLink>
-                        <entryLink name="Landwehr Gefreiter" id="87ae-c9dc-4c3b-6f02" collective="false" hidden="false" sortIndex="2" targetId="e99a-8c8e-4247-f535" type="selectionEntry">
+                        <entryLink name="Landwehr Gefreiter" id="87ae-c9dc-4c3b-6f02" collapsible="true" collective="false" hidden="false" sortIndex="2" targetId="e99a-8c8e-4247-f535" type="selectionEntry">
                           <constraints>
                             <constraint id="655c-0205-230b-1312" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
                             <constraint id="0d51-1a08-2d90-4f33" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="3"/>
@@ -5561,13 +5533,13 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Secundus" id="3592-6824-2931-f708" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Secundus" id="3592-6824-2931-f708" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="45e8-f991-6dd2-edea-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="45e8-f991-6dd2-edea-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="3968-885d-e8ee-98b6" collective="false" defaultSelectionEntryId="e99a-8c8e-4247-f535" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="3968-885d-e8ee-98b6" collapsible="true" defaultSelectionEntryId="e99a-8c8e-4247-f535" hidden="false" import="true">
                       <constraints>
                         <constraint id="8c76-1f71-0039-94b3" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="a563-2276-41af-44ed" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
@@ -5663,7 +5635,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
                     <constraint id="f588-dfd7-d2cc-716c-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="6c73-2a3e-19a5-8f83" collective="true" defaultSelectionEntryId="5032-1522-308d-d850" hidden="false" import="true">
+                    <selectionEntryGroup name="Squad Members" id="6c73-2a3e-19a5-8f83" collapsible="true" collective="true" defaultSelectionEntryId="5032-1522-308d-d850" hidden="false" import="true">
                       <constraints>
                         <constraint id="1236-5e10-dfb1-608b" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="b518-ed8f-a03f-1593" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="4"/>
@@ -5709,7 +5681,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
                     <constraint id="2bff-de12-5d5a-17b3" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="6f50-dc29-6ff2-4b88" collective="true" defaultSelectionEntryId="5032-1522-308d-d850" hidden="false" import="true">
+                    <selectionEntryGroup name="Squad Members" id="6f50-dc29-6ff2-4b88" collapsible="true" collective="true" defaultSelectionEntryId="5032-1522-308d-d850" hidden="false" import="true">
                       <constraints>
                         <constraint id="8d53-5d52-bc04-6c3c" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="a6b0-a7e5-5793-b953" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="4"/>
@@ -5741,7 +5713,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
                     <constraint id="b9c4-813c-0d44-ea47" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="0837-b99c-3176-3d24" collective="true" defaultSelectionEntryId="5032-1522-308d-d850" hidden="false" import="true">
+                    <selectionEntryGroup name="Squad Members" id="0837-b99c-3176-3d24" collapsible="true" collective="true" defaultSelectionEntryId="5032-1522-308d-d850" hidden="false" import="true">
                       <constraints>
                         <constraint id="b88d-6874-17a1-e04f" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="373f-5c2d-6754-9c58" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="4"/>
@@ -5918,7 +5890,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
           <entryLinks>
-            <entryLink name="22M Radetzky Armored Car" id="e975-e11a-6cb4-1fa1" hidden="false" sortIndex="1" targetId="d47b-fc34-731d-5e54" type="selectionEntry">
+            <entryLink name="22M Radetzky Armored Car" id="e975-e11a-6cb4-1fa1" collapsible="true" hidden="false" sortIndex="1" targetId="d47b-fc34-731d-5e54" type="selectionEntry">
               <constraints>
                 <constraint id="ebc7-38fb-f3e0-9e6f-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                 <constraint id="ebc7-38fb-f3e0-9e6f-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
@@ -7134,7 +7106,6 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
               </constraints>
               <entryLinks>
                 <entryLink name="Logistics" id="e306-17f1-7779-bc05" hidden="false" import="true" targetId="45b3-057e-82e3-152b" type="selectionEntry"/>
-                <entryLink name="Fortification Reference" id="60e8-87cd-84b3-2bb3" hidden="false" import="true" targetId="0aea-85e9-a44d-1c1f" type="selectionEntry"/>
                 <entryLink name="Battlefield Preparation" id="62b0-45e4-b4ca-e97b" hidden="false" import="true" targetId="e29a-356e-d59f-6017" type="selectionEntry"/>
                 <entryLink name="Rapid Deployment" id="ae99-fd36-ba5e-e542" hidden="false" import="true" targetId="fc04-d423-d161-6603" type="selectionEntry"/>
               </entryLinks>
@@ -7168,7 +7139,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
                     <constraint id="e20c-a454-9e74-a326-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="8d18-8cf9-447b-f036" collective="false" defaultSelectionEntryId="e79d-9a0b-1ce0-3f15" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="8d18-8cf9-447b-f036" collapsible="true" collective="false" defaultSelectionEntryId="e79d-9a0b-1ce0-3f15" hidden="false" import="true">
                       <constraints>
                         <constraint id="fb44-f9e9-fea8-f86d" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="6"/>
                         <constraint id="acba-a7ea-9d84-f26a" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="6"/>
@@ -7214,7 +7185,7 @@ These rules do not apply to Weapons with the Flames or Gas Special Rules.</descr
                     <constraint id="8649-0749-e1b4-23ae" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="6cf9-3152-e591-7674" collective="false" defaultSelectionEntryId="5839-1626-9852-8ffc" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="6cf9-3152-e591-7674" collapsible="true" collective="false" defaultSelectionEntryId="5839-1626-9852-8ffc" hidden="false" import="true">
                       <constraints>
                         <constraint id="b89b-cfdc-c4d9-5a43" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="6"/>
                         <constraint id="f389-d790-a756-4bd9" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="6"/>
@@ -8495,7 +8466,7 @@ In addition, if a Unit that Svejk is attached to attempts to perform a Reaction,
                     <constraint id="72a9-7f16-8cb0-3efc-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="e304-2555-5a6a-4434" collective="false" defaultSelectionEntryId="ce83-c847-887a-1b8b" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="e304-2555-5a6a-4434" collapsible="true" collective="false" defaultSelectionEntryId="ce83-c847-887a-1b8b" hidden="false" import="true">
                       <constraints>
                         <constraint id="1b0f-1159-9d8c-926e" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="46e3-55ed-0c7c-6b58" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="4"/>
@@ -8527,7 +8498,7 @@ In addition, if a Unit that Svejk is attached to attempts to perform a Reaction,
                     <constraint id="0546-4146-641e-eec9" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="a9ea-54fc-501e-a3ca" collective="false" defaultSelectionEntryId="4442-91d9-6dad-b9cd" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="a9ea-54fc-501e-a3ca" collapsible="true" collective="false" defaultSelectionEntryId="4442-91d9-6dad-b9cd" hidden="false" import="true">
                       <constraints>
                         <constraint id="7ad1-a245-529e-4199" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="e711-fedd-e4ef-7092" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="4"/>
@@ -8559,7 +8530,7 @@ In addition, if a Unit that Svejk is attached to attempts to perform a Reaction,
                     <constraint id="f476-31f7-c130-6735" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="6c11-d09d-94b0-9ede" collective="false" defaultSelectionEntryId="3d0b-cc14-8986-40f1" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="6c11-d09d-94b0-9ede" collapsible="true" collective="false" defaultSelectionEntryId="3d0b-cc14-8986-40f1" hidden="false" import="true">
                       <constraints>
                         <constraint id="be50-e539-fd8d-b337" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="2197-2719-ddea-236e" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="4"/>
@@ -9505,6 +9476,11 @@ Troop Units in this Army may shed one Suppression token when they activate their
               </characteristics>
             </profile>
           </profiles>
+          <rules>
+            <rule name="Battlesuit Medic" id="2b43-f0f6-1889-9e15" hidden="false">
+              <description>This Unit may target Battlesuit Units with the Patch Up Action.</description>
+            </rule>
+          </rules>
           <selectionEntryGroups>
             <selectionEntryGroup name="Elements" id="03b3-1eb0-4285-3e6a" hidden="false">
               <constraints>

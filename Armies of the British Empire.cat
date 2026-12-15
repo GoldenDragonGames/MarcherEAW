@@ -930,9 +930,18 @@
       </modifiers>
     </entryLink>
   </entryLinks>
-  <rules>
-    <rule name="G.R.A.I.L" id="7f42-fdfd-986e-fb59" hidden="true">
-      <description>During the first Command Phase, roll 5 dice, and then set them aside in a pool. Reroll any duplicates until all 5 are unique. These are your G.R.A.I.L dice.
+  <selectionEntries>
+    <selectionEntry name="G.R.A.I.L" id="9098-100e-776e-8854" hidden="false" import="true" type="upgrade">
+      <categoryLinks>
+        <categoryLink name="National Idea" id="3c90-1cb8-0da4-9b71" hidden="false" primary="true" targetId="317a-c52d-f602-4bb5"/>
+      </categoryLinks>
+      <constraints>
+        <constraint id="f7bd-d3bd-5d97-47a3-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+        <constraint id="f7bd-d3bd-5d97-47a3-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
+      <rules>
+        <rule name="G.R.A.I.L" id="7f42-fdfd-986e-fb59" hidden="false">
+          <description>During the first Command Phase, roll 5 dice, and then set them aside in a pool. Reroll any duplicates until all 5 are unique. These are your G.R.A.I.L dice.
 
 
 At any point during the game before you are to roll dice, a G.R.A.I.L die may be used to replace the result of one die. (This is considered to be an unmodified roll.)
@@ -945,20 +954,10 @@ You may not have more than 5 G.R.A.I.L dice at a time. If you would gain more th
 
 
 Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L die.</description>
-      <modifiers>
-        <modifier field="hidden" type="set" value="false">
-          <conditionGroups>
-            <conditionGroup type="and">
-              <conditions>
-                <condition childId="01ba-2120-7904-bce7" field="selections" includeChildSelections="true" scope="force" shared="true" type="instanceOf" value="1"/>
-                <condition childId="381c-41bb-e273-4cf0" field="selections" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
-              </conditions>
-            </conditionGroup>
-          </conditionGroups>
-        </modifier>
-      </modifiers>
-    </rule>
-  </rules>
+        </rule>
+      </rules>
+    </selectionEntry>
+  </selectionEntries>
   <sharedInfoGroups>
     <infoGroup name="1st Royal Marines Division" id="099d-0419-71d1-252f" hidden="false">
       <profiles>
@@ -1845,7 +1844,7 @@ The following Subroutines are active on this Unit:
                 <constraint id="24ab-954d-7873-852c-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Twin Pom-Pom Guns" id="c5c3-0b5a-4c47-fd23" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Twin Pom-Pom Guns" id="c5c3-0b5a-4c47-fd23" displayGroup="Anti-Infantry" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="11a6-7993-5ced-21b6" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
@@ -1858,7 +1857,7 @@ The following Subroutines are active on this Unit:
                     </entryLink>
                   </entryLinks>
                 </selectionEntry>
-                <selectionEntry name="Plasma Cannon and Coaxial Machine Gun" id="d02f-a622-c202-14ac" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Plasma Cannon and Coaxial Machine Gun" id="d02f-a622-c202-14ac" displayGroup="Anti-Tank" hidden="false" import="true" sortIndex="6" type="upgrade">
                   <constraints>
                     <constraint id="4b28-19e4-2979-2554" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
@@ -1877,7 +1876,7 @@ The following Subroutines are active on this Unit:
                     </entryLink>
                   </entryLinks>
                 </selectionEntry>
-                <selectionEntry name="High Velocity Cannon and Coaxial Machine Gun" id="ee28-fa75-61c8-a4f0" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="High Velocity Cannon and Coaxial Machine Gun" id="ee28-fa75-61c8-a4f0" displayGroup="Anti-Tank" hidden="false" import="true" sortIndex="5" type="upgrade">
                   <constraints>
                     <constraint id="d646-2937-852b-4265" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
@@ -1896,7 +1895,7 @@ The following Subroutines are active on this Unit:
                     </entryLink>
                   </entryLinks>
                 </selectionEntry>
-                <selectionEntry name="Battle Cannon and Coaxial Machine Gun" id="bc99-db56-5e3f-aa2d" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Battle Cannon and Coaxial Machine Gun" id="bc99-db56-5e3f-aa2d" displayGroup="Flexible" hidden="false" import="true" sortIndex="3" type="upgrade">
                   <constraints>
                     <constraint id="3334-9eaa-fd33-01ac" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
@@ -1915,7 +1914,7 @@ The following Subroutines are active on this Unit:
                     </entryLink>
                   </entryLinks>
                 </selectionEntry>
-                <selectionEntry name="Howitzer and Coaxial Machine Gun" id="0c08-5f12-1854-5eec" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Howitzer and Coaxial Machine Gun" id="0c08-5f12-1854-5eec" displayGroup="Flexible" hidden="false" import="true" sortIndex="4" type="upgrade">
                   <constraints>
                     <constraint id="85ed-d6d8-e5f9-f27d" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
@@ -1934,7 +1933,7 @@ The following Subroutines are active on this Unit:
                     </entryLink>
                   </entryLinks>
                 </selectionEntry>
-                <selectionEntry name="Arc Cannon and Coaxial Machine Gun" id="86e1-149e-692d-718b" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Arc Cannon and Coaxial Machine Gun" id="86e1-149e-692d-718b" displayGroup="Anti-Infantry" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="b468-d5a3-e7f9-52e9" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
@@ -2534,7 +2533,7 @@ The following Subroutines are active on this Unit:
         <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
       </costs>
       <entryLinks>
-        <entryLink name="Lewis LMG" id="5565-28e8-5257-56cd" hidden="false" import="true" targetId="d6f3-8432-f8ef-46f8" type="selectionEntry">
+        <entryLink name="Lewis LMG" id="5565-28e8-5257-56cd" hidden="false" import="true" sortIndex="1" targetId="d6f3-8432-f8ef-46f8" type="selectionEntry">
           <constraints>
             <constraint id="842f-f68b-b9c3-8f71-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
             <constraint id="842f-f68b-b9c3-8f71-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
@@ -2570,7 +2569,7 @@ The following Subroutines are active on this Unit:
         <infoLink name="Tommybot" id="005c-6c05-ea15-98d3" hidden="false" targetId="a027-f5d9-3a00-53f0" type="profile"/>
       </infoLinks>
       <selectionEntryGroups>
-        <selectionEntryGroup name="Weapon Options" id="e454-00fc-905e-6c09" defaultSelectionEntryId="ac33-a565-e643-59d1" hidden="false">
+        <selectionEntryGroup name="Weapon Options" id="e454-00fc-905e-6c09" defaultSelectionEntryId="ac33-a565-e643-59d1" hidden="false" sortIndex="1">
           <constraints>
             <constraint id="e091-bf62-a06e-2b3a-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
             <constraint id="e091-bf62-a06e-2b3a-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
@@ -2609,7 +2608,7 @@ The following Subroutines are active on this Unit:
         <infoLink name="Tommybot Section Leader" id="63bf-926b-c7a0-cb30" hidden="false" targetId="7fc5-d1d1-c88f-9831" type="profile"/>
       </infoLinks>
       <selectionEntryGroups>
-        <selectionEntryGroup name="Weapon Options" id="fb5a-511b-6927-d51a" defaultSelectionEntryId="a1d1-acd9-4a22-ad0d" hidden="false">
+        <selectionEntryGroup name="Weapon Options" id="fb5a-511b-6927-d51a" defaultSelectionEntryId="a1d1-acd9-4a22-ad0d" hidden="false" sortIndex="1">
           <constraints>
             <constraint id="b7d1-4bf8-c957-dae8-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
             <constraint id="b7d1-4bf8-c957-dae8-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
@@ -5638,12 +5637,13 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
                 </entryLink>
               </entryLinks>
               <profiles>
-                <profile name="Agent Mordred" id="1c87-148a-bf62-8894" hidden="false" typeId="d3fb-06f3-cc24-ab32" typeName="Vehicle/Carriage Model">
+                <profile name="Agent Mordred" id="1c87-148a-bf62-8894" hidden="false" typeId="693c-f415-e060-4206" typeName="Troop/Cavalry Model">
                   <characteristics>
-                    <characteristic name="Movement Value" typeId="3e68-f430-0d7c-5747">6&quot;</characteristic>
-                    <characteristic name="Evasion Value" typeId="c7f9-7a63-2269-6a82">9</characteristic>
-                    <characteristic name="Armor Value" typeId="af2e-1c49-9a61-0dba">3</characteristic>
-                    <characteristic name="Hit Points" typeId="190f-e5ac-64bb-efa8">3</characteristic>
+                    <characteristic name="Movement Value" typeId="6fed-4bc9-d4e7-3976">6&quot;</characteristic>
+                    <characteristic name="Evasion Value" typeId="2703-8fe7-b372-59df">9</characteristic>
+                    <characteristic name="Armor Value" typeId="fb5c-a278-652c-7566">3</characteristic>
+                    <characteristic name="Hit Points" typeId="9f0f-6776-59bd-fc20">3</characteristic>
+                    <characteristic name="Bravery Bonus" typeId="8380-51e1-15bd-f6c7">+3</characteristic>
                   </characteristics>
                 </profile>
               </profiles>
@@ -5718,7 +5718,7 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
             </selectionEntry>
           </selectionEntries>
           <selectionEntryGroups>
-            <selectionEntryGroup name="Section Members" id="1102-2cf4-2e64-1d83" defaultSelectionEntryId="1db3-dcea-18bb-084d" hidden="false" sortIndex="1">
+            <selectionEntryGroup name="Section Members" id="1102-2cf4-2e64-1d83" collapsible="true" defaultSelectionEntryId="1db3-dcea-18bb-084d" hidden="false" sortIndex="1">
               <constraints>
                 <constraint id="1499-1ac0-7c02-9388-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="10"/>
                 <constraint id="1499-1ac0-7c02-9388-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="10"/>
@@ -5814,13 +5814,13 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
                 <constraint id="cdef-b1b2-6a15-d70a-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Apples" id="f6de-67ad-4f4a-a33b" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Fire Team Apples" id="f6de-67ad-4f4a-a33b" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="e81a-6221-4482-33fd-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="e81a-6221-4482-33fd-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Section Members" id="b5a5-fc01-c2c5-58ac" defaultSelectionEntryId="ee6c-2af0-997d-12ca" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="b5a5-fc01-c2c5-58ac" collapsible="true" defaultSelectionEntryId="ee6c-2af0-997d-12ca" hidden="false">
                       <constraints>
                         <constraint id="3404-14ca-905b-1f62-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="3404-14ca-905b-1f62-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
@@ -5861,13 +5861,13 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Butter" id="8e23-61d0-3676-50bd" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Fire Team Butter" id="8e23-61d0-3676-50bd" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="430f-c815-8126-58b6-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="430f-c815-8126-58b6-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Section Members" id="e807-3714-82f0-032d" defaultSelectionEntryId="ee6c-2af0-997d-12ca" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="e807-3714-82f0-032d" collapsible="true" defaultSelectionEntryId="ee6c-2af0-997d-12ca" hidden="false">
                       <constraints>
                         <constraint id="74da-518a-2985-60a2" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="4f8c-7c89-55a9-33e3" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
@@ -5954,13 +5954,13 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
                 <constraint id="d5a7-094e-16a7-07f1-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Apples" id="e907-6de1-462b-304c" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Apples" id="e907-6de1-462b-304c" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="adc5-0ae9-1aeb-9933-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="adc5-0ae9-1aeb-9933-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Section Members" id="cbad-40db-4f80-582a" defaultSelectionEntryId="5ca0-f674-7fd3-17ee" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="cbad-40db-4f80-582a" collapsible="true" defaultSelectionEntryId="5ca0-f674-7fd3-17ee" hidden="false">
                       <constraints>
                         <constraint id="ee0f-878d-8218-1129-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="ee0f-878d-8218-1129-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
@@ -6006,13 +6006,13 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Butter" id="befc-b605-7af1-08bf" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Butter" id="befc-b605-7af1-08bf" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="e655-30e2-1c1b-642e-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="e655-30e2-1c1b-642e-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Section Members" id="98ee-5722-a16a-a450" defaultSelectionEntryId="5ca0-f674-7fd3-17ee" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="98ee-5722-a16a-a450" collapsible="true" defaultSelectionEntryId="5ca0-f674-7fd3-17ee" hidden="false">
                       <constraints>
                         <constraint id="668a-5f42-43cf-06d1" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="23b2-b0e6-c9e6-a43c" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
@@ -6422,13 +6422,13 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
                 <constraint id="8830-01ec-0c4f-adbb-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Apples" id="b5ae-09f4-6923-c829" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Apples" id="b5ae-09f4-6923-c829" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="eb48-c484-8758-0328-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="eb48-c484-8758-0328-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="690d-35ec-b64b-ab6b" defaultSelectionEntryId="3c02-a380-6724-4066" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="690d-35ec-b64b-ab6b" collapsible="true" defaultSelectionEntryId="3c02-a380-6724-4066" hidden="false">
                       <constraints>
                         <constraint id="53b3-360f-bc61-3af1" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="4"/>
                         <constraint id="f8c4-9c90-ec3d-2753" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
@@ -6469,13 +6469,13 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Butter" id="ef59-1039-80db-355c" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Butter" id="ef59-1039-80db-355c" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="e057-ac95-023e-7129-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="e057-ac95-023e-7129-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="09fb-9c4a-8ca3-5cc4" defaultSelectionEntryId="3c02-a380-6724-4066" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="09fb-9c4a-8ca3-5cc4" collapsible="true" defaultSelectionEntryId="3c02-a380-6724-4066" hidden="false">
                       <constraints>
                         <constraint id="c1c4-d830-e877-01cf" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="4"/>
                         <constraint id="acb9-2577-c4a7-d5ff" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
@@ -6831,7 +6831,6 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
                 <entryLink name="Automaton Technician" id="b99c-3503-c71e-67c2" hidden="false" targetId="97f0-e522-8742-0c43" type="selectionEntry"/>
                 <entryLink name="Battlefield Preparation" id="e6be-8a48-36d4-2a10" hidden="false" import="true" targetId="e29a-356e-d59f-6017" type="selectionEntry"/>
                 <entryLink name="Logistics" id="b73a-26d1-6a34-1728" hidden="false" import="true" targetId="45b3-057e-82e3-152b" type="selectionEntry"/>
-                <entryLink name="Fortification Reference" id="875a-aecc-b0e0-2cbc" hidden="false" import="true" targetId="0aea-85e9-a44d-1c1f" type="selectionEntry"/>
                 <entryLink name="Rapid Deployment" id="6275-9637-e266-f57e" hidden="false" import="true" targetId="fc04-d423-d161-6603" type="selectionEntry"/>
               </entryLinks>
             </selectionEntry>
@@ -6843,13 +6842,13 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
                 <constraint id="582f-f5aa-f7f8-98af-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Apples" id="2bda-8da4-77d2-2006" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Apples" id="2bda-8da4-77d2-2006" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="b7d9-3e73-218f-8e49-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="b7d9-3e73-218f-8e49-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="375c-a57f-08f9-f418" defaultSelectionEntryId="c30c-326f-ac45-79e8" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="375c-a57f-08f9-f418" collapsible="true" defaultSelectionEntryId="c30c-326f-ac45-79e8" hidden="false">
                       <constraints>
                         <constraint id="9d2c-3e20-6379-1d64-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="9d2c-3e20-6379-1d64-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
@@ -6895,12 +6894,12 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Butter" id="24a0-05ea-cebe-3d9a" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Butter" id="24a0-05ea-cebe-3d9a" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="0754-595e-1811-d60a-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="2755-7af8-e923-dca1" defaultSelectionEntryId="c30c-326f-ac45-79e8" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="2755-7af8-e923-dca1" collapsible="true" defaultSelectionEntryId="c30c-326f-ac45-79e8" hidden="false">
                       <constraints>
                         <constraint id="2be1-1efb-f8f3-0bfe" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="3ccc-a199-b2c0-5e01" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
@@ -8117,9 +8116,13 @@ Select a Non-Command Enemy Unit to attach Agent Mordred to. Agent Mordred&apos;s
         </entryLink>
       </entryLinks>
     </selectionEntryGroup>
-    <selectionEntryGroup name="Army Specializations" id="848d-aa7b-4c37-2e68" hidden="false">
+    <selectionEntryGroup name="Army Specialization" id="848d-aa7b-4c37-2e68" hidden="false">
+      <constraints>
+        <constraint id="df24-0e9b-c3e4-bd7c-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+        <constraint id="df24-0e9b-c3e4-bd7c-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
       <selectionEntries>
-        <selectionEntry name="50th (Northumbrian) Automated Infantry Division" id="be1a-7a79-438f-0e5d" hidden="false" import="true" sortIndex="1" type="upgrade">
+        <selectionEntry name="50th (Northumbrian) Automated Infantry Division" id="be1a-7a79-438f-0e5d" hidden="false" import="true" sortIndex="1" type="unit">
           <categoryLinks>
             <categoryLink name="50th (Northumbrian) Automated Infantry Division" id="75ec-ed28-8dbd-ebd7" primary="true" targetId="af8a-1a21-3380-77c4"/>
           </categoryLinks>

@@ -992,34 +992,25 @@
       </categoryLinks>
     </entryLink>
   </entryLinks>
-  <infoLinks>
-    <infoLink name="Japanese Faction Rules" id="8709-f90f-0f35-c41c" hidden="true" targetId="98f7-f462-1297-93de" type="infoGroup">
-      <modifiers>
-        <modifier field="hidden" type="set" value="false">
-          <conditionGroups>
-            <conditionGroup type="and">
-              <conditions>
-                <condition childId="01ba-2120-7904-bce7" field="selections" includeChildSelections="true" scope="force" shared="true" type="instanceOf" value="1"/>
-                <condition childId="5850-c931-4187-f520" field="selections" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
-              </conditions>
-            </conditionGroup>
-          </conditionGroups>
-        </modifier>
-      </modifiers>
-    </infoLink>
-  </infoLinks>
-  <sharedInfoGroups>
-    <infoGroup name="Japanese Faction Rules" id="98f7-f462-1297-93de" hidden="false">
+  <selectionEntries>
+    <selectionEntry name="Kimigayo and Trained Reflexes" id="2328-978c-6006-1a6d" hidden="false" import="true" sortIndex="1" type="upgrade">
+      <categoryLinks>
+        <categoryLink name="National Idea" id="e26d-f564-3aa2-7b88" hidden="false" primary="true" targetId="317a-c52d-f602-4bb5"/>
+      </categoryLinks>
+      <constraints>
+        <constraint id="8d37-d885-c951-0b20-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+        <constraint id="8d37-d885-c951-0b20-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
       <rules>
+        <rule name="Kimigayo" id="eea7-e6f1-2d93-4799" hidden="false">
+          <description>When a Unit with the EOJ Keyword performs the Dash Action, they may reroll all dice involved, keeping the higher results.</description>
+        </rule>
         <rule name="Trained Reflexes" id="5842-2d29-8809-2708" hidden="false">
           <description>When a Unit with the EOJ Keyword performs a Reaction, they may perform a Reflex Check. To do so, roll a die for each Action they would lose when performing the Reaction. On a 7+, they do not lose that Action.</description>
         </rule>
-        <rule name="Kimigayo" id="2048-f057-4388-76a7" hidden="false">
-          <description>When a Unit with the EOJ Keyword performs the Dash Action, they may reroll all dice involved, keeping the higher results.</description>
-        </rule>
       </rules>
-    </infoGroup>
-  </sharedInfoGroups>
+    </selectionEntry>
+  </selectionEntries>
   <sharedProfiles>
     <profile name="Type 89 Ke-Ni Gas Dispersion Vehicle" id="515b-24b0-04fb-44b2" hidden="false" typeId="d3fb-06f3-cc24-ab32" typeName="Vehicle/Carriage Model">
       <comment>Medium, Normal, +1</comment>
@@ -6760,13 +6751,13 @@ Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L d
                 <constraint id="e5e2-3cba-bb88-dc34" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="3"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Ten" id="187d-5cb3-04ec-806d" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Fire Team Ten" id="187d-5cb3-04ec-806d" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="ae2c-a498-2846-5c9c-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="ae2c-a498-2846-5c9c-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="2df1-ba28-fc16-53bc" defaultSelectionEntryId="13be-9e43-6473-8421" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="2df1-ba28-fc16-53bc" collapsible="true" defaultSelectionEntryId="13be-9e43-6473-8421" hidden="false">
                       <constraints>
                         <constraint id="45ae-97be-244b-d304" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="f58b-12c2-8063-12a9" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="4"/>
@@ -6807,12 +6798,12 @@ Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L d
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Jin" id="62ed-651c-acce-906b" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Fire Team Jin" id="62ed-651c-acce-906b" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="60cc-e3ec-f498-1312" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="d96d-04d7-9605-a9a1" defaultSelectionEntryId="13be-9e43-6473-8421" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="d96d-04d7-9605-a9a1" collapsible="true" defaultSelectionEntryId="13be-9e43-6473-8421" hidden="false">
                       <constraints>
                         <constraint id="a689-9a4c-4424-f302" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="c9fa-17d9-cff2-f050" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="4"/>
@@ -6839,12 +6830,12 @@ Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L d
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Do" id="092b-3b2c-7102-f8d7" hidden="false" import="true" sortIndex="3" type="upgrade">
+                <selectionEntry name="Fire Team Do" id="092b-3b2c-7102-f8d7" collapsible="true" hidden="false" import="true" sortIndex="3" type="upgrade">
                   <constraints>
                     <constraint id="edc3-4844-109a-e97f" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="33e5-5621-126b-7e5d" defaultSelectionEntryId="13be-9e43-6473-8421" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="33e5-5621-126b-7e5d" collapsible="true" defaultSelectionEntryId="13be-9e43-6473-8421" hidden="false">
                       <constraints>
                         <constraint id="c2c1-d53f-757d-65cd" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="c40f-bfcb-dbdb-a833" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="4"/>
@@ -7136,7 +7127,6 @@ Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L d
               </constraints>
               <entryLinks>
                 <entryLink name="Battlefield Preparation" id="7874-f67e-cca7-0765" hidden="false" import="true" targetId="e29a-356e-d59f-6017" type="selectionEntry"/>
-                <entryLink name="Fortification Reference" id="740f-1e08-8b8e-3085" hidden="false" import="true" targetId="0aea-85e9-a44d-1c1f" type="selectionEntry"/>
                 <entryLink name="Logistics" id="660e-5f79-a15a-40c2" hidden="false" import="true" targetId="45b3-057e-82e3-152b" type="selectionEntry"/>
                 <entryLink name="Rapid Deployment" id="702f-a3bd-dda0-221c" hidden="false" import="true" targetId="fc04-d423-d161-6603" type="selectionEntry"/>
                 <entryLink name="Sealed" id="395c-b69d-765e-9ca3" hidden="false" import="true" targetId="e0c5-8061-435d-80b1" type="selectionEntry"/>
@@ -7163,13 +7153,13 @@ Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L d
                 <constraint id="b382-f7d1-39f1-4eb2" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="3"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Ten" id="6509-240a-4dd6-4b07" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Fire Team Ten" id="6509-240a-4dd6-4b07" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="0a57-3d9c-b061-f0ea-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="0a57-3d9c-b061-f0ea-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="11a7-db1e-c8ba-8096" collective="false" defaultSelectionEntryId="12de-d454-2e50-175a" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="11a7-db1e-c8ba-8096" collapsible="true" collective="false" defaultSelectionEntryId="12de-d454-2e50-175a" hidden="false" import="true">
                       <constraints>
                         <constraint id="9821-b8cd-4ebd-c6a5" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="4"/>
                         <constraint id="518c-1c98-6d7b-b6ca" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
@@ -7210,12 +7200,12 @@ Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L d
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Jin" id="cc0f-8eb5-07ef-6319" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Fire Team Jin" id="cc0f-8eb5-07ef-6319" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="49fa-a94d-2b1d-0eb2" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="7701-50a4-60d5-1e8b" collective="false" defaultSelectionEntryId="12de-d454-2e50-175a" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="7701-50a4-60d5-1e8b" collapsible="true" collective="false" defaultSelectionEntryId="12de-d454-2e50-175a" hidden="false" import="true">
                       <constraints>
                         <constraint id="b212-45e9-89ee-5744" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="4"/>
                         <constraint id="8817-9f19-c7f0-f8f6" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
@@ -7242,12 +7232,12 @@ Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L d
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Do" id="49d3-38dc-82c9-6817" hidden="false" import="true" sortIndex="3" type="upgrade">
+                <selectionEntry name="Fire Team Do" id="49d3-38dc-82c9-6817" collapsible="true" hidden="false" import="true" sortIndex="3" type="upgrade">
                   <constraints>
                     <constraint id="6667-a630-662f-9e60" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="f7d4-3c66-d47c-04bd" collective="false" defaultSelectionEntryId="12de-d454-2e50-175a" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="f7d4-3c66-d47c-04bd" collapsible="true" collective="false" defaultSelectionEntryId="12de-d454-2e50-175a" hidden="false" import="true">
                       <constraints>
                         <constraint id="3c50-5ef1-d2e7-112e" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="4"/>
                         <constraint id="b91e-6f13-fcbc-8ecf" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
@@ -7495,7 +7485,6 @@ Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L d
               </constraints>
               <entryLinks>
                 <entryLink name="Catastrophic Detonation" id="e144-c2f3-1454-dbe1" hidden="false" import="true" targetId="6361-ef6f-71fb-f939" type="selectionEntry"/>
-                <entryLink name="Fortification Reference" id="18e7-8030-6ea8-8946" hidden="false" import="true" targetId="0aea-85e9-a44d-1c1f" type="selectionEntry"/>
               </entryLinks>
             </selectionEntry>
           </selectionEntries>
@@ -7535,7 +7524,6 @@ Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L d
               </constraints>
               <entryLinks>
                 <entryLink name="Battlefield Preparation" id="c3a9-1d5d-9926-0a68" hidden="false" import="true" targetId="e29a-356e-d59f-6017" type="selectionEntry"/>
-                <entryLink name="Fortification Reference" id="8d56-42ce-7833-fe61" hidden="false" import="true" targetId="0aea-85e9-a44d-1c1f" type="selectionEntry"/>
                 <entryLink name="Logistics" id="5631-64f7-a3ed-8bde" hidden="false" import="true" targetId="45b3-057e-82e3-152b" type="selectionEntry"/>
                 <entryLink name="Rapid Deployment" id="dfa7-6d06-6e76-0dde" hidden="false" import="true" targetId="fc04-d423-d161-6603" type="selectionEntry"/>
               </entryLinks>
@@ -7561,13 +7549,13 @@ Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L d
                 <constraint id="e259-fc5c-53b7-714c" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Ten" id="ff73-13bb-a5df-b074" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Fire Team Ten" id="ff73-13bb-a5df-b074" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="2b13-fbc1-3a1f-3804-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="2b13-fbc1-3a1f-3804-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="20d9-ea3b-c779-e9da" defaultSelectionEntryId="ce2c-e8c9-9d30-a29b" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="20d9-ea3b-c779-e9da" collapsible="true" defaultSelectionEntryId="ce2c-e8c9-9d30-a29b" hidden="false">
                       <constraints>
                         <constraint id="23df-47a5-8be1-4f28" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="6"/>
                         <constraint id="d9d3-1c98-3ef4-9179" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="6"/>
@@ -7608,12 +7596,12 @@ Whenever you spend an Intel Point, you may roll a 7+ check to gain a G.R.A.I.L d
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Jin" id="d839-b4ea-fd62-8006" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Fire Team Jin" id="d839-b4ea-fd62-8006" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="ceef-a1f9-08f8-8a81" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="930e-490e-395b-b20b" defaultSelectionEntryId="ce2c-e8c9-9d30-a29b" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="930e-490e-395b-b20b" collapsible="true" defaultSelectionEntryId="ce2c-e8c9-9d30-a29b" hidden="false">
                       <constraints>
                         <constraint id="a1eb-5554-ff85-26b0" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="6"/>
                         <constraint id="e141-ca9b-84fe-ee81" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="6"/>
@@ -8565,13 +8553,13 @@ If this Unit is destroyed, you lose 3 VP.</description>
                 <constraint id="55fb-327a-1f3a-76ce-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Ten" id="434f-8607-5dbc-7bfb" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Fire Team Ten" id="434f-8607-5dbc-7bfb" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="6d17-a2b6-2194-bb43-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="6d17-a2b6-2194-bb43-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="2a89-4fa6-dbd5-1ccb" collective="false" defaultSelectionEntryId="9e33-b404-e788-291e" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="2a89-4fa6-dbd5-1ccb" collapsible="true" collective="false" defaultSelectionEntryId="9e33-b404-e788-291e" hidden="false" import="true">
                       <constraints>
                         <constraint id="e0df-8419-bedb-2b0a" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="5891-b4f4-53b1-bf7c" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
@@ -8612,13 +8600,13 @@ If this Unit is destroyed, you lose 3 VP.</description>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Jin" id="dcc7-656c-d2cf-c468" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Fire Team Jin" id="dcc7-656c-d2cf-c468" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="e502-25ba-17cd-4d11-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="e502-25ba-17cd-4d11-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="268f-b4db-bcbf-4ab9" collective="false" defaultSelectionEntryId="9e33-b404-e788-291e" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="268f-b4db-bcbf-4ab9" collapsible="true" collective="false" defaultSelectionEntryId="9e33-b404-e788-291e" hidden="false" import="true">
                       <constraints>
                         <constraint id="3631-3f8f-dec5-7ca2" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="5c79-8597-3f76-bb5d" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
@@ -8704,13 +8692,13 @@ If this Unit is destroyed, you lose 3 VP.</description>
                 <constraint id="8082-df52-fbd6-b2c6-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fireteam Ten" id="544a-6bec-23a5-52e3" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Fireteam Ten" id="544a-6bec-23a5-52e3" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="2424-9f77-7e22-ad28-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="2424-9f77-7e22-ad28-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="ab5e-52c4-933e-d4c" collective="false" defaultSelectionEntryId="19c-db1c-b8ed-a2e" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="ab5e-52c4-933e-d4c" collapsible="true" collective="false" defaultSelectionEntryId="19c-db1c-b8ed-a2e" hidden="false" import="true">
                       <constraints>
                         <constraint id="6a63-1942-72ef-3392-min" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="6a63-1942-72ef-3392-max" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
@@ -8751,13 +8739,13 @@ If this Unit is destroyed, you lose 3 VP.</description>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fireteam Jin" id="d3cd-4c22-4afc-946d" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Fireteam Jin" id="d3cd-4c22-4afc-946d" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="28de-0750-1a78-e102-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="28de-0750-1a78-e102-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="700f-7b92-e23a-cb1f" collective="false" defaultSelectionEntryId="19c-db1c-b8ed-a2e" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="700f-7b92-e23a-cb1f" collapsible="true" collective="false" defaultSelectionEntryId="19c-db1c-b8ed-a2e" hidden="false" import="true">
                       <constraints>
                         <constraint id="8feb-2045-3caa-fb88" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="76f7-c59a-eb0c-0dc6" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
@@ -9188,13 +9176,13 @@ If this Unit is destroyed, you lose 3 VP.</description>
                 <constraint id="98df-b45b-7d01-8943" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Ten" id="d88d-ec09-2581-3fff" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Fire Team Ten" id="d88d-ec09-2581-3fff" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="1e9a-9bdc-219c-76bf-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="1e9a-9bdc-219c-76bf-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Section Members" id="b40e-91e1-e5a2-90bd" defaultSelectionEntryId="7769-068f-e39b-a00d" hidden="false">
+                    <selectionEntryGroup name="Section Members" id="b40e-91e1-e5a2-90bd" collapsible="true" defaultSelectionEntryId="7769-068f-e39b-a00d" hidden="false">
                       <constraints>
                         <constraint id="e322-5c34-9962-18ce" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="6"/>
                         <constraint id="ce06-4582-b0bd-761a" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="6"/>
@@ -9231,12 +9219,12 @@ If this Unit is destroyed, you lose 3 VP.</description>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Jin" id="7b39-1c84-53c3-09bc" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Fire Team Jin" id="7b39-1c84-53c3-09bc" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="3888-8259-929d-6379" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Section Members" id="1b26-9a89-8dd2-990a" defaultSelectionEntryId="7769-068f-e39b-a00d" hidden="false">
+                    <selectionEntryGroup name="Section Members" id="1b26-9a89-8dd2-990a" collapsible="true" defaultSelectionEntryId="7769-068f-e39b-a00d" hidden="false">
                       <constraints>
                         <constraint id="052f-c6d8-8f94-0573" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="6"/>
                         <constraint id="01a9-e0e8-f274-b1ef" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="6"/>
@@ -9647,7 +9635,7 @@ All Non-Troop Units gain the “Logistics” keyword.</description>
 ◆ All Troops Units in your army may take the Demolish Action as a Difficult Action. 
 
 
-◆ Engineer Units May take the Demolish Action as a Free Action. </description>
+◆ Engineer Units May take the Demolish Action as a Free Action.</description>
                 </rule>
               </rules>
             </selectionEntry>
@@ -9661,7 +9649,7 @@ All Non-Troop Units gain the “Logistics” keyword.</description>
                   <description>You may purchase the Well Informed and Well Stocked Special Requisitions any number of times each Round.
 
 
-You may spend Intel and Supply points interchangeably. </description>
+You may spend Intel and Supply points interchangeably.</description>
                 </rule>
               </rules>
             </selectionEntry>
@@ -9741,7 +9729,7 @@ Attacks made against Units in this Army by Minefields must re-roll successful Hi
               </constraints>
               <rules>
                 <rule name="Coordinated Assault" id="b022-8660-a5cb-4ed7" hidden="false">
-                  <description>Once per round, when a Tracked Vehicle Unit in this Army makes an Attack Action, you may select another Tracked Vehicle Unit within 8’’of the attacking Unit. This Unit may make a free Attack Action against the same target with one weapon profile even if it has already activated. This Free Attack Action may only be made if the selected weapon is within range and line of sight. Both Attacking Units gain an Aim token. </description>
+                  <description>Once per round, when a Tracked Vehicle Unit in this Army makes an Attack Action, you may select another Tracked Vehicle Unit within 8’’of the attacking Unit. This Unit may make a free Attack Action against the same target with one weapon profile even if it has already activated. This Free Attack Action may only be made if the selected weapon is within range and line of sight. Both Attacking Units gain an Aim token.</description>
                 </rule>
               </rules>
             </selectionEntry>

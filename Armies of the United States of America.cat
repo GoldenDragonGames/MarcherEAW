@@ -1123,26 +1123,27 @@
       </categoryLinks>
     </entryLink>
   </entryLinks>
-  <rules>
-    <rule name="Fire and Maneuver" id="1046-71bc-6291-4abd" hidden="true">
-      <description>All Units with the USA Keyword may be issued orders regardless of range from a Command Unit.
+  <selectionEntries>
+    <selectionEntry name="Fire and Maneuver" id="0942-cf58-76ac-e025" hidden="false" import="true" type="upgrade">
+      <categoryLinks>
+        <categoryLink name="National Idea" id="8159-97c5-110b-70df" hidden="false" primary="true" targetId="317a-c52d-f602-4bb5"/>
+      </categoryLinks>
+      <constraints>
+        <constraint id="c411-41a1-3007-bbe9-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+        <constraint id="c411-41a1-3007-bbe9-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
+      <profiles>
+        <profile name="Fire and Maneuver" id="6118-5b11-6eb4-682e" hidden="false" typeId="0348-a338-8510-b42f" typeName="National Idea">
+          <characteristics>
+            <characteristic name="Rules" typeId="f709-ea55-879d-ec15">Command Units with the USA keyword may Issue Orders regardless of range.
 
 
-Units with the USA Keyword may receive two Orders each Round.</description>
-      <modifiers>
-        <modifier field="hidden" type="set" value="false">
-          <conditionGroups>
-            <conditionGroup type="and">
-              <conditions>
-                <condition childId="01ba-2120-7904-bce7" field="selections" includeChildSelections="true" scope="force" shared="true" type="instanceOf" value="1"/>
-                <condition childId="d372-9028-aa84-9c11" field="selections" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
-              </conditions>
-            </conditionGroup>
-          </conditionGroups>
-        </modifier>
-      </modifiers>
-    </rule>
-  </rules>
+Units with the USA Keyword may receive up to two Order Tokens each Round.</characteristic>
+          </characteristics>
+        </profile>
+      </profiles>
+    </selectionEntry>
+  </selectionEntries>
   <sharedProfiles>
     <profile name="M30 Jackrabbit Light Tank" id="53c7-cef0-0995-596a" hidden="false" typeId="d3fb-06f3-cc24-ab32" typeName="Vehicle/Carriage Model">
       <characteristics>
@@ -2976,14 +2977,13 @@ If this Unit has the Flying Keyword, you may deploy them without resolving the T
         <infoLink name="Drop Trooper Staff Sergeant" id="2a23-4a9a-65da-3719" hidden="false" targetId="7181-9251-43e0-bd8b" type="profile"/>
       </infoLinks>
       <selectionEntryGroups>
-        <selectionEntryGroup name="Weapon" id="42db-9b50-15dc-694b" collective="false" defaultSelectionEntryId="2f4b-ba67-a770-d85f" hidden="false" import="true" sortIndex="1">
+        <selectionEntryGroup name="Weapon" id="42db-9b50-15dc-694b" collective="false" defaultSelectionEntryId="e640-c929-c184-c493" hidden="false" import="true" sortIndex="1">
           <constraints>
             <constraint id="3755-ac5c-ee66-9130" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="1"/>
             <constraint id="729e-cf36-fbd3-adec" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="1"/>
           </constraints>
           <entryLinks>
             <entryLink name="M18 BAER" id="2f4b-ba67-a770-d85f" collective="false" hidden="false" import="true" targetId="4857-8265-15c4-eebe" type="selectionEntry"/>
-            <entryLink name="CKF Saber" id="68ef-e19f-c7dc-276c" collective="false" hidden="false" import="true" targetId="0a39-0114-af7b-36fe" type="selectionEntry"/>
             <entryLink name="M1X1 Energy Carbine" id="092d-e00c-10bb-af5d" hidden="false" import="true" targetId="063d-f3d3-4147-868a" type="selectionEntry">
               <constraints>
                 <constraint id="7504-aa05-29bd-7e3a" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
@@ -3033,7 +3033,7 @@ If this Unit has the Flying Keyword, you may deploy them without resolving the T
         <infoLink name="Drop Trooper Rifleman" id="d61d-5800-d2a8-5947" hidden="false" targetId="0259-3aab-1525-1ac3" type="profile"/>
       </infoLinks>
       <selectionEntryGroups>
-        <selectionEntryGroup name="Weapon" id="0d9c-a204-f61e-3838" defaultSelectionEntryId="91a7-eefb-a2d9-580b" hidden="false" sortIndex="1">
+        <selectionEntryGroup name="Weapon" id="0d9c-a204-f61e-3838" defaultSelectionEntryId="097d-17da-fe03-d4ff" hidden="false" sortIndex="1">
           <constraints>
             <constraint id="76cc-90a9-0f0b-0faf" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
             <constraint id="8037-4b6e-2c31-62fc" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
@@ -3132,14 +3132,13 @@ If this Unit has the Flying Keyword, you may deploy them without resolving the T
         <infoLink name="Drop Trooper Corporal" id="5874-0d1a-0f2f-4f54" hidden="false" targetId="be2a-fbf3-d062-9ee1" type="profile"/>
       </infoLinks>
       <selectionEntryGroups>
-        <selectionEntryGroup name="Weapon" id="5754-7468-ac5f-7120" collective="false" defaultSelectionEntryId="2f4b-ba67-a770-d85f" hidden="false" import="true" sortIndex="1">
+        <selectionEntryGroup name="Weapon" id="5754-7468-ac5f-7120" collective="false" defaultSelectionEntryId="fc20-a59f-d8e4-7569" hidden="false" import="true" sortIndex="1">
           <constraints>
             <constraint id="d949-2dcd-58c9-3c6d" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="1"/>
             <constraint id="6f68-1185-7067-4dae" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="1"/>
           </constraints>
           <entryLinks>
             <entryLink name="M18 BAER" id="a19b-8528-4c30-1aa1" collective="false" hidden="false" import="true" targetId="4857-8265-15c4-eebe" type="selectionEntry"/>
-            <entryLink name="CKF Saber" id="74b6-97f9-7ff9-4947" collective="false" hidden="false" import="true" targetId="0a39-0114-af7b-36fe" type="selectionEntry"/>
             <entryLink name="M1X1 Energy Carbine" id="8e79-a3c1-4099-b6d0" hidden="false" import="true" targetId="063d-f3d3-4147-868a" type="selectionEntry">
               <constraints>
                 <constraint id="fc77-2228-a7d4-6c66" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
@@ -6098,11 +6097,6 @@ If this Unit has the Flying Keyword, you may deploy them without resolving the T
             <constraint id="0785-c707-892b-12ee" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
           </constraints>
           <entryLinks>
-            <entryLink name="CKF Saber" id="b369-e8ad-9d9f-970c" collective="false" hidden="false" import="true" targetId="0a39-0114-af7b-36fe" type="selectionEntry">
-              <constraints>
-                <constraint id="2d56-3861-dc70-889a-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
-              </constraints>
-            </entryLink>
             <entryLink name="M10 Thompson SMG" id="8c94-4ca0-df89-38d9" collective="false" hidden="false" import="true" targetId="1b17-bf28-08c9-f724" type="selectionEntry">
               <constraints>
                 <constraint id="69fa-6091-68ed-a6d6-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
@@ -6212,11 +6206,6 @@ If this Unit has the Flying Keyword, you may deploy them without resolving the T
             <constraint id="e61c-f506-c18a-9e9c" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
           </constraints>
           <entryLinks>
-            <entryLink name="CKF Saber" id="3382-9989-e81c-0517" collective="false" hidden="false" import="true" targetId="0a39-0114-af7b-36fe" type="selectionEntry">
-              <constraints>
-                <constraint id="01ee-d782-beef-7dbf" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
-              </constraints>
-            </entryLink>
             <entryLink name="M10 Thompson SMG" id="c903-3adb-545d-501c" collective="false" hidden="false" import="true" targetId="1b17-bf28-08c9-f724" type="selectionEntry">
               <constraints>
                 <constraint id="cc38-9793-cf40-9f3f" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
@@ -7144,13 +7133,13 @@ If this Unit has the Flying Keyword, you may deploy them without resolving the T
                 <constraint id="3794-d572-ac75-1541-max-max" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Able Team" id="e496-10cc-2b42-960e" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Able Team" id="e496-10cc-2b42-960e" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="d36a-287d-1ab3-56cd-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="d36a-287d-1ab3-56cd-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="f8aa-fa76-1d2a-d790" defaultSelectionEntryId="9fbc-65e9-5647-f9c8" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="f8aa-fa76-1d2a-d790" collapsible="true" defaultSelectionEntryId="9fbc-65e9-5647-f9c8" hidden="false">
                       <constraints>
                         <constraint id="4b43-af7e-b740-a5e1-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="4b43-af7e-b740-a5e1-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
@@ -7177,13 +7166,13 @@ If this Unit has the Flying Keyword, you may deploy them without resolving the T
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Baker Team" id="4bb7-6433-6126-9bce" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Baker Team" id="4bb7-6433-6126-9bce" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="05c2-7582-49d4-a3ac-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="05c2-7582-49d4-a3ac-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="5c6e-7121-93ff-5646" defaultSelectionEntryId="ea0b-46a8-57cf-33f0" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="5c6e-7121-93ff-5646" collapsible="true" defaultSelectionEntryId="ea0b-46a8-57cf-33f0" hidden="false">
                       <constraints>
                         <constraint id="b74d-dbf4-6133-6ca7-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="b74d-dbf4-6133-6ca7-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
@@ -8713,13 +8702,13 @@ This Unit may interrupt Movement Actions with other Actions, as if it had the Sc
                 <constraint id="c2a3-2694-8f51-fcba" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Able Team" id="1f90-0040-8f36-b61c" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Able Team" id="1f90-0040-8f36-b61c" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="506c-8ebf-3099-2c65-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="506c-8ebf-3099-2c65-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="cd92-200b-0cb2-e5e3" collective="false" defaultSelectionEntryId="065c-8b8e-2bca-6b14" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="cd92-200b-0cb2-e5e3" collapsible="true" collective="false" defaultSelectionEntryId="065c-8b8e-2bca-6b14" hidden="false" import="true">
                       <constraints>
                         <constraint id="f76d-bc7f-812c-2c18" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="fc3e-9a8e-76ad-a63f" field="selections" scope="parent" shared="true" type="min" value="4"/>
@@ -8761,12 +8750,12 @@ This Unit may interrupt Movement Actions with other Actions, as if it had the Sc
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Baker Team" id="8ba6-59c6-3b83-46e8" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Baker Team" id="8ba6-59c6-3b83-46e8" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="e5ec-729b-2e6e-e8b4" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="3adf-b36f-56b8-0214" collective="false" defaultSelectionEntryId="065c-8b8e-2bca-6b14" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="3adf-b36f-56b8-0214" collapsible="true" collective="false" defaultSelectionEntryId="065c-8b8e-2bca-6b14" hidden="false" import="true">
                       <constraints>
                         <constraint id="9d33-50e0-0a49-e3eb" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="6d81-63af-24af-32f6" field="selections" scope="parent" shared="true" type="min" value="4"/>
@@ -8794,12 +8783,12 @@ This Unit may interrupt Movement Actions with other Actions, as if it had the Sc
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Charlie Team" id="5705-7840-7f16-b638" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Charlie Team" id="5705-7840-7f16-b638" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="fc4f-35a3-8a8c-3da9" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="b8ee-aefb-c186-7fa2" collective="false" defaultSelectionEntryId="065c-8b8e-2bca-6b14" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="b8ee-aefb-c186-7fa2" collapsible="true" collective="false" defaultSelectionEntryId="065c-8b8e-2bca-6b14" hidden="false" import="true">
                       <constraints>
                         <constraint id="76ec-ed88-9fde-dc31" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="4"/>
                         <constraint id="e6a7-eea2-7b2d-0b20" field="selections" scope="parent" shared="true" type="min" value="4"/>
@@ -8949,7 +8938,6 @@ This Unit may interrupt Movement Actions with other Actions, as if it had the Sc
                 <constraint id="183f-ed54-9723-e0ee-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
               </constraints>
               <entryLinks>
-                <entryLink name="Fortification Reference" id="d9e7-5194-580d-14ea" hidden="false" import="true" targetId="0aea-85e9-a44d-1c1f" type="selectionEntry"/>
                 <entryLink name="Untrained" id="d819-c53b-2fb3-4087" hidden="false" import="true" targetId="bf3c-7d43-835f-bf5a" type="selectionEntry"/>
               </entryLinks>
               <selectionEntries>
@@ -8968,7 +8956,7 @@ This Unit may interrupt Movement Actions with other Actions, as if it had the Sc
             </selectionEntry>
           </selectionEntries>
           <selectionEntryGroups>
-            <selectionEntryGroup name="Squad Members" id="1913-744f-4d2a-0582" collective="false" defaultSelectionEntryId="00e3-a6a4-70cb-26de" hidden="false" import="true" sortIndex="1">
+            <selectionEntryGroup name="Squad Members" id="1913-744f-4d2a-0582" collapsible="true" collective="false" defaultSelectionEntryId="00e3-a6a4-70cb-26de" hidden="false" import="true" sortIndex="1">
               <constraints>
                 <constraint id="f21f-93ce-c808-39cd" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="10"/>
                 <constraint id="4d8f-86ba-4984-dcb1" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="10"/>
@@ -9362,7 +9350,6 @@ This Unit may interrupt Movement Actions with other Actions, as if it had the Sc
               </constraints>
               <entryLinks>
                 <entryLink name="Battlefield Preparation" id="e67a-505f-9ea9-87bd" hidden="false" import="true" targetId="e29a-356e-d59f-6017" type="selectionEntry"/>
-                <entryLink name="Fortification Reference" id="de2b-f7ae-cb42-4f52" hidden="false" import="true" targetId="0aea-85e9-a44d-1c1f" type="selectionEntry"/>
                 <entryLink name="Logistics" id="6511-603c-49f9-cde2" hidden="false" import="true" targetId="45b3-057e-82e3-152b" type="selectionEntry"/>
                 <entryLink name="Rapid Deployment" id="4403-36f1-6cc7-8f9a" hidden="false" import="true" targetId="fc04-d423-d161-6603" type="selectionEntry"/>
               </entryLinks>
@@ -9388,13 +9375,13 @@ This Unit may interrupt Movement Actions with other Actions, as if it had the Sc
                 <constraint id="8520-b56a-09a0-7cb2" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Able Team" id="1098-4c51-4e7c-dcc5" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Able Team" id="1098-4c51-4e7c-dcc5" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="66ac-6b85-d6a2-34ad-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="66ac-6b85-d6a2-34ad-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="4338-bebf-aa8e-e7f3" collective="false" defaultSelectionEntryId="dc9e-f9fd-9f54-661d" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="4338-bebf-aa8e-e7f3" collapsible="true" collective="false" defaultSelectionEntryId="dc9e-f9fd-9f54-661d" hidden="false" import="true">
                       <constraints>
                         <constraint id="a43f-5ff4-9d91-d807-min" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="6"/>
                         <constraint id="a43f-5ff4-9d91-d807-max" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="6"/>
@@ -9417,11 +9404,6 @@ This Unit may interrupt Movement Actions with other Actions, as if it had the Sc
                                 <condition childId="4f50-ceb9-f07a-86c0" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
                               </conditions>
                             </modifier>
-                            <modifier field="f6f5-857e-b9ed-803f-min-max" type="decrement" value="1">
-                              <conditions>
-                                <condition childId="4f50-ceb9-f07a-86c0" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
-                              </conditions>
-                            </modifier>
                           </modifiers>
                         </entryLink>
                       </entryLinks>
@@ -9431,33 +9413,36 @@ This Unit may interrupt Movement Actions with other Actions, as if it had the Sc
                             <condition childId="4f50-ceb9-f07a-86c0" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
                           </conditions>
                         </modifier>
-                        <modifier field="a43f-5ff4-9d91-d807-max" type="decrement" value="1">
-                          <conditions>
-                            <condition childId="4f50-ceb9-f07a-86c0" field="selections" scope="parent" shared="true" type="atLeast" value="1"/>
-                          </conditions>
-                        </modifier>
                       </modifiers>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Baker Team" id="9b80-bcad-9237-c106" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Baker Team" id="9b80-bcad-9237-c106" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="ce90-395f-37de-d9bf" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
-                  <entryLinks>
-                    <entryLink name="Engineer Sergeant" id="02da-44e3-b068-a8b0" hidden="false" import="true" sortIndex="1" targetId="a8b6-9127-ff9d-b7f8" type="selectionEntry">
+                  <selectionEntryGroups>
+                    <selectionEntryGroup name="Team Members" id="d242-1747-5435-5776" collapsible="true" collective="false" defaultSelectionEntryId="dc9e-f9fd-9f54-661d" hidden="false" import="true">
                       <constraints>
-                        <constraint id="93dd-8b60-e0c5-e539" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="1"/>
-                        <constraint id="12b4-60e8-519d-eb94" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="1"/>
+                        <constraint id="04d6-379f-2b87-6fa6" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="6"/>
+                        <constraint id="8728-7d27-3fea-086f" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="6"/>
                       </constraints>
-                    </entryLink>
-                    <entryLink name="Engineer" id="ce56-8b6c-d8f4-0396" hidden="false" import="true" sortIndex="2" targetId="dc9e-f9fd-9f54-661d" type="selectionEntry">
-                      <constraints>
-                        <constraint id="57dc-2df1-58c4-648f-min" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
-                        <constraint id="57dc-2df1-58c4-648f-max" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
-                      </constraints>
-                    </entryLink>
-                  </entryLinks>
+                      <entryLinks>
+                        <entryLink name="Engineer Sergeant" id="8eba-9c2f-1968-ae34" hidden="false" import="true" sortIndex="1" targetId="a8b6-9127-ff9d-b7f8" type="selectionEntry">
+                          <constraints>
+                            <constraint id="c986-3c4c-feb3-d721" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="1"/>
+                            <constraint id="2869-c373-dc4e-96d8" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="1"/>
+                          </constraints>
+                        </entryLink>
+                        <entryLink name="Engineer" id="3af9-eac9-f733-12ff" hidden="false" import="true" sortIndex="2" targetId="dc9e-f9fd-9f54-661d" type="selectionEntry">
+                          <constraints>
+                            <constraint id="4a0d-c33c-757a-f646" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
+                            <constraint id="448a-071a-503f-c13b" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
+                          </constraints>
+                        </entryLink>
+                      </entryLinks>
+                    </selectionEntryGroup>
+                  </selectionEntryGroups>
                 </selectionEntry>
               </selectionEntries>
             </selectionEntryGroup>
@@ -11583,13 +11568,13 @@ This Unit may move up to 1D5+4&quot; towards the Attacking Unit. If it ends this
                 </modifier>
               </modifiers>
               <selectionEntries>
-                <selectionEntry name="Able Team" id="6ada-9426-f28a-2609" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Able Team" id="6ada-9426-f28a-2609" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="91e0-0364-981a-16f4-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="91e0-0364-981a-16f4-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="4b0b-4444-bd9e-d0b9" defaultSelectionEntryId="fa83-4559-128e-f8d6" hidden="false">
+                    <selectionEntryGroup name="Squad Members" id="4b0b-4444-bd9e-d0b9" collapsible="true" defaultSelectionEntryId="fa83-4559-128e-f8d6" hidden="false">
                       <constraints>
                         <constraint id="ac68-58c0-9af7-74ef" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="6"/>
                         <constraint id="0b22-0e1d-d3a3-577e" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="6"/>
@@ -11616,12 +11601,12 @@ This Unit may move up to 1D5+4&quot; towards the Attacking Unit. If it ends this
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Baker Team" id="24e0-567b-d9bd-a7b0" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Baker Team" id="24e0-567b-d9bd-a7b0" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="0137-4a30-9b3e-4a61" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="38af-ce3d-848d-caf5" defaultSelectionEntryId="20e6-09ba-c6e8-c146" hidden="false">
+                    <selectionEntryGroup name="Squad Members" id="38af-ce3d-848d-caf5" collapsible="true" defaultSelectionEntryId="20e6-09ba-c6e8-c146" hidden="false">
                       <constraints>
                         <constraint id="c6ff-80c5-8c60-c8e6" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="6"/>
                         <constraint id="7a95-1531-b1b4-c92f" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="6"/>

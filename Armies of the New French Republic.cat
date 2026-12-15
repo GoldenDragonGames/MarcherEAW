@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<catalogue name="Forces of the New French Republic" id="4fc5-7684-3b46-838d" authorContact="goldendragontabletopgames@gmail.com" authorName="Golden Dragon Games Team" authorUrl="goldendragongames.net" battleScribeVersion="2.03" gameSystemId="969e-2588-ed56-37c3" gameSystemRevision="2" icon="icons/factions/forces-of-the-new-french-republic.svg" library="false" revision="1" type="catalogue" xmlns="http://www.battlescribe.net/schema/catalogueSchema">
+<catalogue name="Forces of the New French Republic" id="4fc5-7684-3b46-838d" authorContact="goldendragontabletopgames@gmail.com" authorName="Golden Dragon Games Team" authorUrl="goldendragongames.net" battleScribeVersion="2.03" gameSystemId="969e-2588-ed56-37c3" gameSystemRevision="2" icon="icons/profiles/elan-bonuses.svg" library="false" revision="1" type="catalogue" xmlns="http://www.battlescribe.net/schema/catalogueSchema">
   <readme>Check out our stuff through http://linktr.ee/goldendragongames!</readme>
   <catalogueLinks>
     <catalogueLink name="Armies of the United States of America" id="8be0-9a52-54d7-3590" targetId="d372-9028-aa84-9c11" type="catalogue"/>
@@ -949,26 +949,25 @@
       </modifiers>
     </entryLink>
   </entryLinks>
-  <rules>
-    <rule name="Levée En Masse" id="da6c-ffc6-6ce0-9ee7" hidden="true">
-      <description>Units with the NFR keyword may transfer Aim tokens to or from friendly Units within 6” of themselves during their Activation.
+  <selectionEntries>
+    <selectionEntry name="Levée En Masse" id="201b-a2b7-356d-dea0" hidden="false" import="true" type="upgrade">
+      <categoryLinks>
+        <categoryLink name="National Idea" id="d238-a30e-9d96-f5ca" hidden="false" primary="true" targetId="317a-c52d-f602-4bb5"/>
+      </categoryLinks>
+      <constraints>
+        <constraint id="4403-476d-1d8a-d6a1-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+        <constraint id="4403-476d-1d8a-d6a1-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
+      <rules>
+        <rule name="Levée En Masse" id="da6c-ffc6-6ce0-9ee7" hidden="false">
+          <description>Units with the NFR keyword may transfer Aim tokens to or from friendly Units within 6” of themselves during their Activation.
 
 
 When a Unit with the NFR Keyword performs an Attack Action, they may spend Aim tokens to increase the A.P. of one of their weapon profiles by one up to two times.</description>
-      <modifiers>
-        <modifier field="hidden" type="set" value="false">
-          <conditionGroups>
-            <conditionGroup type="and">
-              <conditions>
-                <condition childId="01ba-2120-7904-bce7" field="selections" includeChildSelections="true" scope="force" shared="true" type="instanceOf" value="1"/>
-                <condition childId="4fc5-7684-3b46-838d" field="selections" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
-              </conditions>
-            </conditionGroup>
-          </conditionGroups>
-        </modifier>
-      </modifiers>
-    </rule>
-  </rules>
+        </rule>
+      </rules>
+    </selectionEntry>
+  </selectionEntries>
   <sharedProfiles>
     <profile name="New Profile" id="2229-2c38-283e-c58a" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
       <characteristics>
@@ -6170,13 +6169,13 @@ Area, Light Terrain, Subterranean</characteristic>
                 <constraint id="4a4f-8cb7-6764-7a41" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Rouge" id="33ee-e8e8-0d4b-f4fe" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Fire Team Rouge" id="33ee-e8e8-0d4b-f4fe" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="801e-37a5-e49b-c618-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="801e-37a5-e49b-c618-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="7b35-a380-af76-a0f7" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true">
+                    <selectionEntryGroup name="Squad Members" id="7b35-a380-af76-a0f7" collapsible="true" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true">
                       <constraints>
                         <constraint id="b8f3-4e3d-2ddd-aa58-min-min" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="b8f3-4e3d-2ddd-aa58-min-max" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
@@ -6222,13 +6221,13 @@ Area, Light Terrain, Subterranean</characteristic>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Bleu" id="5d10-8a40-9461-895a" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Fire Team Bleu" id="5d10-8a40-9461-895a" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="fc03-a1e4-9775-f156-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="fc03-a1e4-9775-f156-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="83a0-c483-8b74-f845" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true">
+                    <selectionEntryGroup name="Squad Members" id="83a0-c483-8b74-f845" collapsible="true" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true">
                       <constraints>
                         <constraint id="d0ad-f643-c2cc-0e86-min" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="d0ad-f643-c2cc-0e86-max" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
@@ -6255,12 +6254,12 @@ Area, Light Terrain, Subterranean</characteristic>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Vert" id="2e64-df43-9da0-cb87" hidden="false" import="true" sortIndex="3" type="upgrade">
+                <selectionEntry name="Fire Team Vert" id="2e64-df43-9da0-cb87" collapsible="true" hidden="false" import="true" sortIndex="3" type="upgrade">
                   <constraints>
                     <constraint id="6606-bd09-6e5e-6a6b" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="9c57-01c6-99f9-40e8" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true">
+                    <selectionEntryGroup name="Squad Members" id="9c57-01c6-99f9-40e8" collapsible="true" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true">
                       <constraints>
                         <constraint id="2675-8d2f-a6cb-5851-min" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="2675-8d2f-a6cb-5851-max" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
@@ -6341,7 +6340,7 @@ Area, Light Terrain, Subterranean</characteristic>
             </selectionEntry>
           </selectionEntries>
           <selectionEntryGroups>
-            <selectionEntryGroup name="Squad Members" id="1743-74b2-469a-4a23" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true" sortIndex="1">
+            <selectionEntryGroup name="Squad Members" id="1743-74b2-469a-4a23" collapsible="true" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true" sortIndex="1">
               <constraints>
                 <constraint id="a237-d2e6-18f9-3eeb-min" field="selections" scope="parent" shared="true" type="min" value="15"/>
                 <constraint id="a237-d2e6-18f9-3eeb-max" field="selections" scope="parent" shared="true" type="max" value="20"/>
@@ -6439,13 +6438,13 @@ Area, Light Terrain, Subterranean</characteristic>
                 <constraint id="44ea-56ac-d0cb-bae6" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Rouge" id="7586-23f3-dbb8-3b7c" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Fire Team Rouge" id="7586-23f3-dbb8-3b7c" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="ce40-ab1f-1089-136c-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="ce40-ab1f-1089-136c-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="c467-354c-219-3f3a" collective="false" defaultSelectionEntryId="16be-90a-3a80-ef7c" hidden="false" import="true">
+                    <selectionEntryGroup name="Squad Members" id="c467-354c-219-3f3a" collapsible="true" collective="false" defaultSelectionEntryId="16be-90a-3a80-ef7c" hidden="false" import="true">
                       <constraints>
                         <constraint id="81bd-f051-b84c-b2d1" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="4f9e-c121-ba3-47a4" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
@@ -6486,12 +6485,12 @@ Area, Light Terrain, Subterranean</characteristic>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Bleu" id="bee3-94eb-000c-fba1" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Fire Team Bleu" id="bee3-94eb-000c-fba1" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="b152-51de-98dc-f2bf" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="7661-6df9-eef5-62c0" collective="false" defaultSelectionEntryId="16be-90a-3a80-ef7c" hidden="false" import="true">
+                    <selectionEntryGroup name="Squad Members" id="7661-6df9-eef5-62c0" collapsible="true" collective="false" defaultSelectionEntryId="16be-90a-3a80-ef7c" hidden="false" import="true">
                       <constraints>
                         <constraint id="6c1f-dafb-8b2e-f284" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="d325-7b92-64eb-94df" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
@@ -6707,7 +6706,7 @@ Area, Light Terrain, Subterranean</characteristic>
             </selectionEntry>
           </selectionEntries>
           <selectionEntryGroups>
-            <selectionEntryGroup name="Squad Members" id="fa08-b7e7-9242-77c0" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true" sortIndex="1">
+            <selectionEntryGroup name="Squad Members" id="fa08-b7e7-9242-77c0" collapsible="true" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true" sortIndex="1">
               <constraints>
                 <constraint id="a53b-2626-dc6b-7a02" field="selections" scope="parent" shared="true" type="min" value="5"/>
                 <constraint id="8fed-f46b-29a6-a463" field="selections" scope="parent" shared="true" type="max" value="5"/>
@@ -7056,7 +7055,6 @@ Area, Light Terrain, Subterranean</characteristic>
                 <entryLink name="Burrowing" id="65f1-d71f-f6c6-e410" hidden="false" import="true" targetId="fa56-afdd-817a-77fe" type="selectionEntry"/>
                 <entryLink name="Logistics" id="fc15-ad94-6060-b47a" hidden="false" import="true" targetId="45b3-057e-82e3-152b" type="selectionEntry"/>
                 <entryLink name="Rapid Deployment" id="f11b-de4d-4786-4284" hidden="false" import="true" targetId="fc04-d423-d161-6603" type="selectionEntry"/>
-                <entryLink name="Fortification Reference" id="b6e3-b081-9e41-5e48" hidden="false" import="true" targetId="0aea-85e9-a44d-1c1f" type="selectionEntry"/>
               </entryLinks>
             </selectionEntry>
           </selectionEntries>
@@ -7067,13 +7065,13 @@ Area, Light Terrain, Subterranean</characteristic>
                 <constraint id="c208-58bb-d522-7f61-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Rouge" id="1ee9-443e-9329-30cc" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Fire Team Rouge" id="1ee9-443e-9329-30cc" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="0ae3-6712-6c89-3deb-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="0ae3-6712-6c89-3deb-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="7a5a-7a04-dafa-6cf8" collective="false" defaultSelectionEntryId="ef01-1efb-76ed-eb62" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="7a5a-7a04-dafa-6cf8" collapsible="true" collective="false" defaultSelectionEntryId="ef01-1efb-76ed-eb62" hidden="false" import="true">
                       <constraints>
                         <constraint id="e01-7ac4-6ab3-e5eb" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="9c05-c0a0-eedd-6f68" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
@@ -7114,13 +7112,13 @@ Area, Light Terrain, Subterranean</characteristic>
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Bleu" id="9429-cbff-89ae-aa76" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Fire Team Bleu" id="9429-cbff-89ae-aa76" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="c768-0aef-81de-1fa0-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="c768-0aef-81de-1fa0-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="1273-276d-c8f4-9af5" collective="false" defaultSelectionEntryId="ef01-1efb-76ed-eb62" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="1273-276d-c8f4-9af5" collapsible="true" collective="false" defaultSelectionEntryId="ef01-1efb-76ed-eb62" hidden="false" import="true">
                       <constraints>
                         <constraint id="7633-ef1f-a2e2-804f" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="f1c4-e85e-1124-f293" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
@@ -7323,7 +7321,7 @@ Area, Light Terrain, Subterranean</characteristic>
             </selectionEntry>
           </selectionEntries>
           <selectionEntryGroups>
-            <selectionEntryGroup name="Squad Members" id="258b-2172-3fb7-bbea" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true" sortIndex="1">
+            <selectionEntryGroup name="Squad Members" id="258b-2172-3fb7-bbea" collapsible="true" collective="false" defaultSelectionEntryId="3a32-d9a5-eaa4-fee2" hidden="false" import="true" sortIndex="1">
               <constraints>
                 <constraint id="c072-6a99-264e-b2fa" field="selections" scope="parent" shared="true" type="min" value="5"/>
                 <constraint id="409d-6aed-5e90-966a" field="selections" scope="parent" shared="true" type="max" value="5"/>
@@ -8551,13 +8549,13 @@ Troop Units that were issued an Order by this Officer gain Build as a Standard A
                 <constraint id="10b4-2488-7fc8-ad12" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Rouge" id="8d27-e9cb-5cc6-fc56" hidden="false" import="true" sortIndex="1" type="upgrade">
+                <selectionEntry name="Fire Team Rouge" id="8d27-e9cb-5cc6-fc56" collapsible="true" hidden="false" import="true" sortIndex="1" type="upgrade">
                   <constraints>
                     <constraint id="e2d9-b0ae-c3ae-9947-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="e2d9-b0ae-c3ae-9947-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="71fc-fefd-555d-8082" collective="false" defaultSelectionEntryId="e8de-0735-b00d-6c9f" hidden="false" import="true">
+                    <selectionEntryGroup name="Squad Members" id="71fc-fefd-555d-8082" collapsible="true" collective="false" defaultSelectionEntryId="e8de-0735-b00d-6c9f" hidden="false" import="true">
                       <constraints>
                         <constraint id="00b5-e62b-3cd1-c97b" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="5688-f511-732f-4e51" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
@@ -8591,12 +8589,12 @@ Troop Units that were issued an Order by this Officer gain Build as a Standard A
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Bleu" id="4871-3a24-1e0c-c53c" hidden="false" import="true" sortIndex="2" type="upgrade">
+                <selectionEntry name="Fire Team Bleu" id="4871-3a24-1e0c-c53c" collapsible="true" hidden="false" import="true" sortIndex="2" type="upgrade">
                   <constraints>
                     <constraint id="f038-652a-1e53-0dd6" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Squad Members" id="a667-cd96-e36a-8a52" collective="false" defaultSelectionEntryId="e8de-0735-b00d-6c9f" hidden="false" import="true">
+                    <selectionEntryGroup name="Squad Members" id="a667-cd96-e36a-8a52" collapsible="true" collective="false" defaultSelectionEntryId="e8de-0735-b00d-6c9f" hidden="false" import="true">
                       <constraints>
                         <constraint id="5973-09f1-a054-39bb" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="8e72-50af-3878-ac6e" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>

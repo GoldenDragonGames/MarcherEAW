@@ -17,12 +17,6 @@
         </modifier>
       </modifiers>
     </categoryEntry>
-    <categoryEntry name="Armor Platoon Configuration" id="8d88-522f-d086-d712" hidden="false"/>
-    <categoryEntry name="Artillery Platoon Configuration" id="a448-7c15-64c5-b50f" hidden="false"/>
-    <categoryEntry name="Infantry Platoon Configuration" id="85c7-9688-a121-1bdc" hidden="false"/>
-    <categoryEntry name="Recon Platoon Configuration" id="baba-9300-79c2-8556" hidden="false"/>
-    <categoryEntry name="Support Platoon Configuration" id="3cff-c57c-6289-d24c" hidden="false"/>
-    <categoryEntry name="Mechanized Platoon Configuration" id="e281-74c9-b00c-1884" hidden="false"/>
     <categoryEntry name="Hero" id="33a5-8b7e-49bb-c30d" hidden="false" icon="icons/categories/hero.svg"/>
     <categoryEntry name="Walker" id="7da2-822e-291f-eccc" hidden="false"/>
     <categoryEntry name="AUX Armor" id="8136-fed2-db8d-c7a0" hidden="false" icon="icons/categories/core-armor.svg"/>
@@ -86,27 +80,21 @@
     <categoryEntry name="AUX Pacification" id="1ce8-430c-2a91-31fb" hidden="false" icon="icons/categories/core-pacification.svg"/>
     <categoryEntry name="BRE" id="b100-ce4e-c964-af8d" hidden="false"/>
     <categoryEntry name="CORE Pacification" id="a9bf-60cd-c79d-de30" hidden="false" icon="icons/categories/core-pacification.svg"/>
-    <categoryEntry name="Pacification Task Force Configuration" id="7596-4716-5606-8a68" hidden="false"/>
     <categoryEntry name="SPC Pacification" id="a56a-77ef-ff07-8a8f" hidden="false" icon="icons/categories/spc-pacification.svg"/>
     <categoryEntry name="CORE Retainer" id="5300-59e6-6db3-c957" hidden="false" icon="icons/categories/core-retainer.svg"/>
     <categoryEntry name="EOJ" id="f273-43c7-03e5-764e" hidden="false"/>
     <categoryEntry name="IJA" id="d34f-eedb-f296-27aa" hidden="false"/>
     <categoryEntry name="IJN" id="7b62-662e-b4a3-f92f" hidden="false"/>
-    <categoryEntry name="Urinke Detachment Configuration" id="1c45-7994-0d13-1fdd" hidden="false"/>
     <categoryEntry name="AUX Zeppelin" id="f250-22aa-20d6-46a7" hidden="false" icon="icons/categories/core-zeppelin.svg"/>
     <categoryEntry name="CORE Zeppelin" id="d3e6-9cfb-4ddb-2020" hidden="false" icon="icons/categories/core-zeppelin.svg"/>
     <categoryEntry name="HRE" id="496e-47e7-7a85-4016" hidden="false"/>
-    <categoryEntry name="Zeppelin Configuration" id="fb3d-fd4e-cbbf-62d7" hidden="false"/>
     <categoryEntry name="CORE Partisan" id="ab0f-f79b-bc5d-a312" hidden="false" icon="icons/categories/core-partisan.svg"/>
     <categoryEntry name="NFR" id="2018-9722-0c01-f30e" hidden="false"/>
-    <categoryEntry name="Partisan Cell Configuration" id="8720-8576-acb1-c08e" hidden="false"/>
     <categoryEntry name="AUX Rail" id="66f8-133e-bf09-29ff" hidden="false" icon="icons/categories/core-rail.svg"/>
     <categoryEntry name="CORE Rail" id="368f-586d-f503-841e" hidden="false" icon="icons/categories/core-rail.svg"/>
-    <categoryEntry name="Rail Configuration" id="42f4-579a-a43d-b8cc" hidden="false"/>
     <categoryEntry name="RUS" id="51a0-4deb-b01b-931e" hidden="false"/>
     <categoryEntry name="AUX Starborne" id="b3c6-65b4-b49c-a828" hidden="false" icon="icons/categories/core-starborne.svg"/>
     <categoryEntry name="CORE Starborne" id="4c05-06c2-f6ab-92b1" hidden="false" icon="icons/categories/core-starborne.svg"/>
-    <categoryEntry name="Starborne Platoon Configuration" id="0b49-4c06-5cea-c6a0" hidden="false"/>
     <categoryEntry name="USA" id="4455-94a1-ea5e-b9ec" hidden="false"/>
     <categoryEntry name="Battery" id="eb80-161e-f2a5-8496" hidden="false"/>
     <categoryEntry name="Field Commander" id="6ea8-04f4-b21b-7fcf" hidden="false"/>
@@ -116,8 +104,8 @@
     <categoryEntry name="Medium" id="f94f-807f-eca3-d850" hidden="false"/>
     <categoryEntry name="Heavy" id="bfe4-e968-133b-c62c" hidden="false"/>
     <categoryEntry name="Command Unit" id="31ae-ff65-b3d1-e277" hidden="true"/>
-    <categoryEntry name="Configuration" id="aae3-bfd0-8130-e87e" hidden="false" icon="icons/system.svg"/>
-    <categoryEntry name="Index" id="1a74-a595-3aa8-c77e" hidden="false"/>
+    <categoryEntry name="Reference" id="aae3-bfd0-8130-e87e" hidden="false" icon="icons/categories/reference.svg"/>
+    <categoryEntry name="National Idea" id="317a-c52d-f602-4bb5" hidden="false" icon="icons/categories/national-idea.svg"/>
   </categoryEntries>
   <costTypes>
     <costType name="Munitions" id="Points" defaultCostLimit="2000" hidden="false"/>
@@ -128,7 +116,7 @@
   <entryLinks>
     <entryLink name="Special Requisition Reference" id="520f-0c6b-d403-49b9" hidden="false" import="true" targetId="0085-fb8b-223e-246b" type="selectionEntry">
       <categoryLinks>
-        <categoryLink name="Configuration" id="791c-e763-f8a2-e517" primary="true" targetId="aae3-bfd0-8130-e87e"/>
+        <categoryLink name="Reference" id="791c-e763-f8a2-e517" primary="true" targetId="aae3-bfd0-8130-e87e"/>
       </categoryLinks>
     </entryLink>
     <entryLink name="Tank Ace" id="2577-b5e3-3d3e-5694" hidden="false" import="true" targetId="354d-3410-a359-a68c" type="selectionEntry">
@@ -214,11 +202,23 @@
         </modifier>
       </modifiers>
     </entryLink>
+    <entryLink name="Fortification Reference" id="5718-6a87-39e9-7502" hidden="false" import="true" targetId="0aea-85e9-a44d-1c1f" type="selectionEntry">
+      <categoryLinks>
+        <categoryLink name="Reference" id="c00d-7bb4-d157-982c" hidden="false" primary="true" targetId="aae3-bfd0-8130-e87e"/>
+      </categoryLinks>
+    </entryLink>
   </entryLinks>
   <forceEntries>
     <forceEntry name="Company" id="01ba-2120-7904-bce7" childForcesLabel="Platoons" hidden="false" icon="icons/forces/company.svg">
       <categoryLinks>
+        <categoryLink name="National Idea" id="f0d7-fdfe-d604-4fda" hidden="false" targetId="317a-c52d-f602-4bb5">
+          <constraints>
+            <constraint id="a659-5365-03db-077f-min" field="selections" scope="parent" shared="true" type="min" value="1"/>
+            <constraint id="a659-5365-03db-077f-max" field="selections" scope="parent" shared="true" type="max" value="1"/>
+          </constraints>
+        </categoryLink>
         <categoryLink name="Army Specialization" id="5c42-63b0-1c59-f99f" hidden="false" targetId="b200-6914-09f3-4db0"/>
+        <categoryLink name="Reference" id="3837-3620-5edb-e9ee" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
       </categoryLinks>
       <constraints>
         <constraint id="5914-9c8a-1c82-c892-min" field="forces" scope="parent" shared="true" type="min" value="1"/>
@@ -228,8 +228,6 @@
       <forceEntries>
         <forceEntry name="Infantry Platoon" id="2250-4111-e2c2-bb10" hidden="true" icon="icons/forces/infantry-platoon.svg">
           <categoryLinks>
-            <categoryLink name="Infantry Platoon Configuration" id="e852-1fd2-77ea-6fc3" hidden="false" primary="false" targetId="85c7-9688-a121-1bdc"/>
-            <categoryLink name="Configuration" id="3837-3620-5edb-e9ee" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="Command" id="e4c1-dc1e-d31f-7065" hidden="false" targetId="70eb-c264-a9cb-1bfe">
               <constraints>
                 <constraint id="71be-21e1-b51a-cdcc" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
@@ -361,7 +359,6 @@
         </forceEntry>
         <forceEntry name="Armor Platoon" id="fae0-4a12-4ae4-5f9b" hidden="true" icon="icons/forces/armor-platoon.svg">
           <categoryLinks>
-            <categoryLink name="Configuration" id="c6d8-cd72-2d55-f4f3" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="Command" id="125f-6646-3405-160a" hidden="false" targetId="70eb-c264-a9cb-1bfe">
               <constraints>
                 <constraint id="beab-a037-c98d-f6d4" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
@@ -504,7 +501,6 @@
         </forceEntry>
         <forceEntry name="Artillery Platoon" id="d61b-5a5c-9008-3c0b" hidden="true" icon="icons/forces/artillery-platoon.svg">
           <categoryLinks>
-            <categoryLink name="Configuration" id="1b7d-e51d-6238-3aea" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="Command" id="88e8-dd88-670f-ca67" hidden="false" targetId="70eb-c264-a9cb-1bfe">
               <constraints>
                 <constraint id="1a5e-3a41-33ef-0b84" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
@@ -680,7 +676,6 @@
         </forceEntry>
         <forceEntry name="Mechanized Platoon" id="29bb-b3e2-3fbb-9ad5" hidden="true" icon="icons/forces/mechanized-platoon.svg">
           <categoryLinks>
-            <categoryLink name="Configuration" id="9843-11fb-3136-9f1b" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="Command" id="4924-42e4-59c7-a760" hidden="false" targetId="70eb-c264-a9cb-1bfe">
               <constraints>
                 <constraint id="7650-e1e6-938e-7490" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
@@ -813,7 +808,6 @@
         </forceEntry>
         <forceEntry name="Recon Platoon" id="df9c-5241-555f-2018" hidden="true" icon="icons/forces/recon-platoon.svg">
           <categoryLinks>
-            <categoryLink name="Configuration" id="cd02-1128-7545-b733" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="Command" id="85ce-3a90-edf6-5152" hidden="false" targetId="70eb-c264-a9cb-1bfe">
               <constraints>
                 <constraint id="4889-5867-3a08-7e9f" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
@@ -948,7 +942,6 @@
         </forceEntry>
         <forceEntry name="Support Platoon" id="c571-bda4-1e0f-ed1f" hidden="true" icon="icons/forces/support-platoon.svg">
           <categoryLinks>
-            <categoryLink name="Configuration" id="7b34-05fb-c098-3132" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="Command" id="fcfb-2bd5-36b0-c375" hidden="false" targetId="70eb-c264-a9cb-1bfe">
               <constraints>
                 <constraint id="e399-8a37-db84-87a3" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
@@ -1088,7 +1081,6 @@
         </forceEntry>
         <forceEntry name="Automated Pacification Task Force" id="d6f3-788c-2c4c-503b" hidden="false" icon="icons/forces/automated-pacification-task-force.svg">
           <categoryLinks>
-            <categoryLink name="Configuration" id="f18d-0d15-1e4c-3b95" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="CORE Pacification" id="3a0c-64f0-cd4d-e6fd" hidden="false" targetId="a9bf-60cd-c79d-de30">
               <constraints>
                 <constraint id="2182-f27c-83b0-ca61" field="selections" scope="parent" shared="true" type="min" value="2"/>
@@ -1172,7 +1164,6 @@
         </forceEntry>
         <forceEntry name="Urinke Imperial Command Detachment" id="b546-2955-e4ad-2f31" hidden="false" icon="icons/forces/urinke-imperial-command-detachment.svg">
           <categoryLinks>
-            <categoryLink name="Configuration" id="c0d0-430a-9947-5964" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="Command" id="3b00-4084-4032-9acc" hidden="false" targetId="70eb-c264-a9cb-1bfe">
               <constraints>
                 <constraint id="e557-d702-7a20-f0ad" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
@@ -1243,7 +1234,6 @@
         </forceEntry>
         <forceEntry name="Zeppelin Task Force" id="94df-db09-3266-46a5" hidden="false" icon="icons/forces/zeppelin-task-force.svg">
           <categoryLinks>
-            <categoryLink name="Configuration" id="7122-a840-09d2-7c43" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="Command" id="f002-cc6b-e643-2364" hidden="false" targetId="70eb-c264-a9cb-1bfe">
               <constraints>
                 <constraint id="fafe-dd68-46b2-f21b" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
@@ -1311,7 +1301,6 @@ Note: Enemy Units that perform a Free Capture Action may try again with a Standa
         </forceEntry>
         <forceEntry name="Partisan Cell" id="32f9-f13e-ea22-42ec" hidden="false" icon="icons/forces/partisan-cell.svg">
           <categoryLinks>
-            <categoryLink name="Configuration" id="0b80-1968-806e-d5e2" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="Command" id="8d9b-9c2f-3f13-d3f8" hidden="false" targetId="70eb-c264-a9cb-1bfe">
               <constraints>
                 <constraint id="26a6-8d37-62c2-77e6" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
@@ -1378,11 +1367,10 @@ maximum of 5.</characteristic>
         </forceEntry>
         <forceEntry name="Armored Train Detachment" id="cd9f-9d4b-8425-d8ca" hidden="false" icon="icons/forces/armored-train-detachment.svg">
           <categoryLinks>
-            <categoryLink name="Configuration" id="bb3c-03a4-8182-45d5" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="Command" id="6534-ad9c-72d9-f391" hidden="false" targetId="70eb-c264-a9cb-1bfe"/>
             <categoryLink name="CORE Rail" id="0530-f1e2-7339-3262" hidden="false" targetId="368f-586d-f503-841e">
               <constraints>
-                <constraint id="a4c6-864c-aaf7-cbe6-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+                <constraint id="a4c6-864c-aaf7-cbe6-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="2"/>
                 <constraint id="a4c6-864c-aaf7-cbe6-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
               </constraints>
             </categoryLink>
@@ -1427,7 +1415,6 @@ maximum of 5.</characteristic>
         </forceEntry>
         <forceEntry name="Starborne Air Support Platoon" id="34ba-1720-6fa5-fe76" hidden="false" icon="icons/forces/starborne-air-support-platoon.svg">
           <categoryLinks>
-            <categoryLink name="Configuration" id="97be-7f01-ea90-00d2" hidden="false" targetId="aae3-bfd0-8130-e87e"/>
             <categoryLink name="Command" id="935f-90ea-16b7-42d4" hidden="false" targetId="70eb-c264-a9cb-1bfe">
               <constraints>
                 <constraint id="5afc-7f0e-1325-4fe6" field="selections" includeChildSelections="true" scope="force" shared="true" type="min" value="1"/>
@@ -1503,7 +1490,7 @@ maximum of 5.</characteristic>
         </forceEntry>
       </forceEntries>
     </forceEntry>
-    <forceEntry name="Unit Index" id="6ec5-b8e0-1d46-b24e" hidden="false" icon="icons/system.svg">
+    <forceEntry name="Unit Index" id="6ec5-b8e0-1d46-b24e" hidden="false" icon="icons/categories/reference.svg">
       <categoryLinks>
         <categoryLink name="Command" id="ac5f-8f1d-37eb-e7b7" hidden="false" targetId="70eb-c264-a9cb-1bfe"/>
         <categoryLink name="Hero" id="4d5c-f629-e814-4e41" hidden="false" targetId="33a5-8b7e-49bb-c30d"/>
@@ -1631,9 +1618,14 @@ maximum of 5.</characteristic>
         </characteristicType>
       </characteristicTypes>
     </profileType>
-    <profileType name="Elan Bonuses" id="96ad-a297-205e-f7d4" hidden="false" icon="icons/factions/forces-of-the-new-french-republic.svg">
+    <profileType name="Elan Bonuses" id="96ad-a297-205e-f7d4" hidden="false" icon="icons/profiles/elan-bonuses.svg">
       <characteristicTypes>
         <characteristicType name="Effect" id="379a-badf-d2ab-4aa5" kind="annotation"/>
+      </characteristicTypes>
+    </profileType>
+    <profileType name="National Idea" id="0348-a338-8510-b42f" hidden="false" kind="rule">
+      <characteristicTypes>
+        <characteristicType name="Rules" id="f709-ea55-879d-ec15" kind="longText"/>
       </characteristicTypes>
     </profileType>
   </profileTypes>
@@ -1945,10 +1937,10 @@ You may not return Attache or Automaton models with this Action.</characteristic
     </selectionEntry>
     <selectionEntry name="Fortification Reference" id="0aea-85e9-a44d-1c1f" hidden="false" import="true" type="upgrade">
       <constraints>
-        <constraint id="ce19-c686-cf09-d332" automatic="false" field="selections" includeChildSelections="false" percentValue="false" scope="unit" shared="true" type="max" value="1"/>
+        <constraint id="ce19-c686-cf09-d332" automatic="false" field="selections" includeChildForces="true" includeChildSelections="true" percentValue="false" scope="roster" shared="true" type="max" value="1"/>
       </constraints>
       <infoGroups>
-        <infoGroup name="Fortifications" id="c7b3-66e0-c948-eef2" hidden="false">
+        <infoGroup name="Generic Fortifications" id="c7b3-66e0-c948-eef2" hidden="false">
           <profiles>
             <profile name="Hedgehog Tank Trap" id="2781-f86f-154f-0a0c" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
               <characteristics>
@@ -2010,36 +2002,25 @@ Area, Light Terrain, Subterranean, Rough</characteristic>
                 <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">3” x 8”, Flat.</characteristic>
               </characteristics>
             </profile>
-            <profile name="Supply Depot Tent (USA)" id="b4e1-5e93-5f9a-a15c" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+          </profiles>
+        </infoGroup>
+        <infoGroup name="Faction Specific Fortifications" id="8c06-b9e2-7f6e-189f" hidden="false">
+          <profiles>
+            <profile name="G.R.A.I.L Relay (BRE)" id="05d1-a43a-77c9-aaac" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
               <characteristics>
-                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">2</characteristic>
-                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">At the start of each Command Phase gain a Supply Point. Friendly Units within 3&quot; of this Fortification may perform the Supply Gathering Action as a Standard Action. Friendly Fortifications within 12&quot; gain the Supply Line keyword.
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">3</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">While on the board, the roll to gain new G.R.A.I.L dice is reduced by 1.
 
 
-Area, Light Terrain, Impassable</characteristic>
-                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">2.5” x 2.5” x 2”</characteristic>
+Units do not gain the benefit of Cover for touching this Fortification.
+
+Area, Medium Terrain, Rough</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">3&quot; x 3&quot; x 3&quot;</characteristic>
               </characteristics>
               <modifiers>
                 <modifier field="hidden" type="set" value="true">
                   <conditions>
-                    <condition childId="d372-9028-aa84-9c11" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
-                  </conditions>
-                </modifier>
-              </modifiers>
-            </profile>
-            <profile name="Secret Tunnel (NFR)" id="2fac-3ad1-caee-bd63" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
-              <alias>Taupe</alias>
-              <characteristics>
-                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">2</characteristic>
-                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">Troop Units in your Army within 3&quot; of a Taupe Token may travel through the Secret Tunnel. If they do, select another Taupe Token within Range, and set the Unit up within 3&quot; of that Token. The Range of this ability is 15&quot; per Action spent to travel. A Unit may not travel in this way more than once per Round.
-
-Area, Light Terrain, Subterranean</characteristic>
-                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">40mm Circular</characteristic>
-              </characteristics>
-              <modifiers>
-                <modifier field="hidden" type="set" value="true">
-                  <conditions>
-                    <condition childId="4fc5-7684-3b46-838d" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                    <condition childId="381c-41bb-e273-4cf0" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
                   </conditions>
                 </modifier>
               </modifiers>
@@ -2101,21 +2082,36 @@ Linear, Medium Terrain, Rough</characteristic>
                 </modifier>
               </modifiers>
             </profile>
-            <profile name="G.R.A.I.L Relay (BRE)" id="05d1-a43a-77c9-aaac" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+            <profile name="Secret Tunnel (NFR)" id="2fac-3ad1-caee-bd63" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <alias>Taupe</alias>
               <characteristics>
-                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">3</characteristic>
-                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">While on the board, the roll to gain new G.R.A.I.L dice is reduced by 1.
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">2</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">Troop Units in your Army within 3&quot; of a Taupe Token may travel through the Secret Tunnel. If they do, select another Taupe Token within Range, and set the Unit up within 3&quot; of that Token. The Range of this ability is 15&quot; per Action spent to travel. A Unit may not travel in this way more than once per Round.
 
-
-Units do not gain the benefit of Cover for touching this Fortification.
-
-Area, Medium Terrain, Rough</characteristic>
-                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">3&quot; x 3&quot; x 3&quot;</characteristic>
+Area, Light Terrain, Subterranean</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">40mm Circular</characteristic>
               </characteristics>
               <modifiers>
                 <modifier field="hidden" type="set" value="true">
                   <conditions>
-                    <condition childId="381c-41bb-e273-4cf0" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                    <condition childId="4fc5-7684-3b46-838d" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
+                  </conditions>
+                </modifier>
+              </modifiers>
+            </profile>
+            <profile name="Supply Depot Tent (USA)" id="b4e1-5e93-5f9a-a15c" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
+              <characteristics>
+                <characteristic name="Supply Cost" typeId="56dd-c8a0-4289-fb06">2</characteristic>
+                <characteristic name="Effect" typeId="6ebb-50ef-b07e-23ab">At the start of each Command Phase gain a Supply Point. Friendly Units within 3&quot; of this Fortification may perform the Supply Gathering Action as a Standard Action.
+
+
+Area, Light Terrain, Impassable</characteristic>
+                <characteristic name="Dimensions" typeId="0e74-2a74-ad59-2775">2.5” x 2.5” x 2”</characteristic>
+              </characteristics>
+              <modifiers>
+                <modifier field="hidden" type="set" value="true">
+                  <conditions>
+                    <condition childId="d372-9028-aa84-9c11" field="selections" scope="primary-catalogue" shared="true" type="notInstanceOf" value="1"/>
                   </conditions>
                 </modifier>
               </modifiers>

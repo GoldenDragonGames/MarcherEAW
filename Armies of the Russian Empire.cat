@@ -1053,80 +1053,75 @@
       </modifiers>
     </entryLink>
   </entryLinks>
-  <infoLinks>
-    <infoLink name="Russian Faction Rules" id="3bd0-b7d0-47b6-cf84" hidden="true" targetId="e589-1e04-d9d6-0a03" type="infoGroup">
-      <modifiers>
-        <modifier field="hidden" type="set" value="false">
-          <conditionGroups>
-            <conditionGroup type="and">
-              <conditions>
-                <condition childId="01ba-2120-7904-bce7" field="selections" includeChildSelections="true" scope="force" shared="true" type="instanceOf" value="1"/>
-                <condition childId="dd1d-4e84-685a-d547" field="selections" includeChildSelections="true" scope="primary-catalogue" shared="true" type="instanceOf" value="1"/>
-              </conditions>
-            </conditionGroup>
-          </conditionGroups>
-        </modifier>
-      </modifiers>
-    </infoLink>
-  </infoLinks>
-  <sharedInfoGroups>
-    <infoGroup name="Russian Faction Rules" id="e589-1e04-d9d6-0a03" hidden="false">
-      <profiles>
-        <profile name="Category 1" id="b581-f8bc-0991-c97e" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
-          <characteristics>
-            <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">5+</characteristic>
-            <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">N/A</characteristic>
-            <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">All Ranged Attacks are Obscured once.</characteristic>
-          </characteristics>
-        </profile>
-        <profile name="Category 2" id="8579-e1b8-e84f-3690" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
-          <characteristics>
-            <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">6+</characteristic>
-            <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">5+</characteristic>
-            <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">Every time a Unit Activates, apply one Suppression Token to it.</characteristic>
-          </characteristics>
-        </profile>
-        <profile name="Category 3" id="4034-9439-509d-1608" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
-          <characteristics>
-            <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">8+</characteristic>
-            <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">6+</characteristic>
-            <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">All Units count as half health for the purposes of Objective Control.</characteristic>
-          </characteristics>
-        </profile>
-        <profile name="Category 4" id="ab7e-2343-4d1d-52dd" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
-          <characteristics>
-            <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">10+</characteristic>
-            <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">8+</characteristic>
-            <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">All Movement is considered to be over Rough Terrain.</characteristic>
-          </characteristics>
-        </profile>
-        <profile name="Category 5" id="191e-2a51-10e7-7875" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
-          <characteristics>
-            <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">10+</characteristic>
-            <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">9+</characteristic>
-            <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">All Weapons gain the Innaccurate Special Rule.</characteristic>
-          </characteristics>
-        </profile>
-        <profile name="Category 6" id="8f76-5baa-655a-2a18" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
-          <characteristics>
-            <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">10+</characteristic>
-            <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">9+</characteristic>
-            <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">Every time a Unit activates, it must make three Morale Checks.</characteristic>
-          </characteristics>
-        </profile>
-      </profiles>
+  <selectionEntries>
+    <selectionEntry name="General Winter" id="05d8-a42e-ed30-f8f9" hidden="false" import="true" type="upgrade">
+      <categoryLinks>
+        <categoryLink name="National Idea" id="2c04-bb86-0ad0-f72b" hidden="false" primary="true" targetId="317a-c52d-f602-4bb5"/>
+      </categoryLinks>
+      <constraints>
+        <constraint id="0da6-8478-7cf1-dc59-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
+        <constraint id="0da6-8478-7cf1-dc59-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
+      </constraints>
+      <infoGroups>
+        <infoGroup name="The Blizzard" id="e589-1e04-d9d6-0a03" hidden="false">
+          <profiles>
+            <profile name="Category 1" id="b581-f8bc-0991-c97e" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
+              <characteristics>
+                <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">5+</characteristic>
+                <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">N/A</characteristic>
+                <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">All Ranged Attacks are Obscured once.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Category 2" id="8579-e1b8-e84f-3690" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
+              <characteristics>
+                <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">6+</characteristic>
+                <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">5+</characteristic>
+                <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">Every time a Unit Activates, apply one Suppression Token to it.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Category 3" id="4034-9439-509d-1608" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
+              <characteristics>
+                <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">8+</characteristic>
+                <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">6+</characteristic>
+                <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">All Units count as half health for the purposes of Objective Control.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Category 4" id="ab7e-2343-4d1d-52dd" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
+              <characteristics>
+                <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">10+</characteristic>
+                <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">8+</characteristic>
+                <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">All Movement is considered to be over Rough Terrain.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Category 5" id="191e-2a51-10e7-7875" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
+              <characteristics>
+                <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">10+</characteristic>
+                <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">9+</characteristic>
+                <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">All Weapons gain the Innaccurate Special Rule.</characteristic>
+              </characteristics>
+            </profile>
+            <profile name="Category 6" id="8f76-5baa-655a-2a18" hidden="false" typeId="c141-3197-a403-b085" typeName="The Blizzard">
+              <characteristics>
+                <characteristic name="Score To Increase" typeId="fe39-6149-4e68-b51f">10+</characteristic>
+                <characteristic name="Score To Maintain" typeId="c1f2-cd31-ea40-488c">9+</characteristic>
+                <characteristic name="Effect" typeId="477a-4bf9-6e6e-9caf">Every time a Unit activates, it must make three Morale Checks.</characteristic>
+              </characteristics>
+            </profile>
+          </profiles>
+        </infoGroup>
+      </infoGroups>
       <rules>
-        <rule name="General Winter" id="3604-5784-f6dc-34e0" hidden="false">
-          <description>At the beginning of the game, before any units are placed on the battlefield, The Blizzard condition is applied to the entire battlefield, starting at Category 1. The Blizzard may not gain more than one Category Level per Round. At the end of each Round, if the Blizzard Category has not been increased or maintained, it loses one Category.</description>
-        </rule>
         <rule name="Acclimated" id="0b7f-a7e1-4825-868d" hidden="false">
           <description>Units with the RUS keyword are affected by two fewer Category Levels of the Blizzard Condition.
  
 Units with the RUS keyword may automatically shed one Suppression Token each time they Activate.</description>
         </rule>
+        <rule name="General Winter" id="3604-5784-f6dc-34e0" hidden="false">
+          <description>At the beginning of the game, before any units are placed on the battlefield, The Blizzard condition is applied to the entire battlefield, starting at Category 1. The Blizzard may not gain more than one Category Level per Round. At the end of each Round, if the Blizzard Category has not been increased or maintained, it loses one Category.</description>
+        </rule>
       </rules>
-    </infoGroup>
-  </sharedInfoGroups>
+    </selectionEntry>
+  </selectionEntries>
   <sharedProfiles>
     <profile name="Railhead" id="1a0b-015f-4935-3a7e" hidden="false" typeId="1269-adf9-ff97-be76" typeName="Fortification">
       <characteristics>
@@ -1603,9 +1598,7 @@ Area, Light Terrain, Subterranean, Rough</characteristic>
       <description>This Unit must be deployed with its wheels in contact with and properly aligned with the Rail Network. This Unit&apos;s wheels must be in contact and properly aligned with the Rail Network at all times. If this Unit does not fit on the Rail Network during Deployment, it may be placed En Route. If, during the Setup phase, there is enough space on the Rail Network for this Unit to be Deployed, it must be Deployed.</description>
     </rule>
     <rule name="Train Carriage" id="c662-e154-fc43-0ced" hidden="false">
-      <description>This Unit must be Deployed within 1&quot; of the BP-21 &quot;Gulyay-Gorod&quot; Armored Train Engine, or any other Units that are being Towed by the BP-21 &quot;Gulyay-Gorod&quot; Armored Train Engine. This Unit may not take any Movement Actions, and, once it has been Deployed, so long as that Unit has not been Destroyed, it is always considered to be Towed by the BP-21 &quot;Gulyay-Gorod&quot; Armored Train Engine. This Unit may take Actions while being Towed. If this Unit is Destroyed, it may no longer be selected to Activate, but remains on the Battlefield and moves along with the Engine.
-
-This Unit may not take Upgrades.</description>
+      <description>This Unit must be Deployed within 1&quot; of the BP-21 &quot;Gulyay-Gorod&quot; Armored Train Engine, or any other Units that are being Towed by the BP-21 &quot;Gulyay-Gorod&quot; Armored Train Engine. This Unit may not perform any Movement Actions, may not be subject to any kind of Forced movement, and, once it has been Deployed, so long as that Unit has not been Destroyed, it is always considered to be Towed by the BP-21 &quot;Gulyay-Gorod&quot; Armored Train Engine. This Unit may take Actions while being Towed. If this Unit is Destroyed, it may no longer be selected to Activate, but remains on the Battlefield and moves along with the Engine.</description>
     </rule>
     <rule name="Rolling Might" id="302b-8478-e4f8-f998" hidden="false">
       <description>If this Unit is within 3&quot; of an Objective and has not been destroyed, Enemy Units may not capture that Objective.</description>
@@ -6266,7 +6259,7 @@ Each time you perform the Freeze action, you may roll an additional die for ever
                     <constraint id="9551-a485-6400-ac36-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="2b45-43ce-7c0d-da0a" collective="false" defaultSelectionEntryId="72d4-37d8-9d36-a3b5" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="2b45-43ce-7c0d-da0a" collapsible="true" collective="false" defaultSelectionEntryId="72d4-37d8-9d36-a3b5" hidden="false" import="true">
                       <constraints>
                         <constraint id="0ed4-7eb0-36c5-aa57" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="810e-e9a0-3541-bc9d" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
@@ -6318,7 +6311,7 @@ Each time you perform the Freeze action, you may roll an additional die for ever
                     <constraint id="bbab-10c3-5495-3308-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="8ae8-ab93-c1b6-bb67" collective="false" defaultSelectionEntryId="72d4-37d8-9d36-a3b5" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="8ae8-ab93-c1b6-bb67" collapsible="true" collective="false" defaultSelectionEntryId="72d4-37d8-9d36-a3b5" hidden="false" import="true">
                       <constraints>
                         <constraint id="49ad-d5d2-cbaa-ff9d" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="f6f6-2557-f2a8-2054" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
@@ -6355,7 +6348,7 @@ Each time you perform the Freeze action, you may roll an additional die for ever
                     <constraint id="cae1-fc94-06c9-b593" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="50e9-33cb-1b79-3783" collective="false" defaultSelectionEntryId="72d4-37d8-9d36-a3b5" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="50e9-33cb-1b79-3783" collapsible="true" collective="false" defaultSelectionEntryId="72d4-37d8-9d36-a3b5" hidden="false" import="true">
                       <constraints>
                         <constraint id="7458-7f35-a731-1ad5" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="d80a-cb3d-ec60-ce8d" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
@@ -6392,7 +6385,7 @@ Each time you perform the Freeze action, you may roll an additional die for ever
                     <constraint id="f607-0513-19e2-15e2" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="6ab1-e62d-d0fc-5308" collective="false" defaultSelectionEntryId="72d4-37d8-9d36-a3b5" hidden="false" import="true">
+                    <selectionEntryGroup name="Team Members" id="6ab1-e62d-d0fc-5308" collapsible="true" collective="false" defaultSelectionEntryId="72d4-37d8-9d36-a3b5" hidden="false" import="true">
                       <constraints>
                         <constraint id="2cdb-4023-2919-188c" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="baa1-4a61-3ea9-5436" field="selections" includeChildForces="false" includeChildSelections="false" percentValue="false" scope="parent" shared="true" type="min" value="5"/>
@@ -6475,13 +6468,13 @@ Each time you perform the Freeze action, you may roll an additional die for ever
                 <constraint id="4ecc-87da-fb31-9f4d-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Anna" id="5f33-e2c5-9415-11e4" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Anna" id="5f33-e2c5-9415-11e4" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="6940-2c5b-03f1-e0c8-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="6940-2c5b-03f1-e0c8-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="c287-a749-2ced-daef" defaultSelectionEntryId="55c7-59ce-0444-9173" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="c287-a749-2ced-daef" collapsible="true" defaultSelectionEntryId="55c7-59ce-0444-9173" hidden="false">
                       <constraints>
                         <constraint id="8f5d-52f8-21bf-8064-max-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="8f5d-52f8-21bf-8064-max-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
@@ -6522,13 +6515,13 @@ Each time you perform the Freeze action, you may roll an additional die for ever
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Boris" id="ded4-cf07-e820-ef45" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Boris" id="ded4-cf07-e820-ef45" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="c7b6-4f81-3447-1f1d-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="c7b6-4f81-3447-1f1d-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="c08a-c2eb-9797-aacd" defaultSelectionEntryId="55c7-59ce-0444-9173" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="c08a-c2eb-9797-aacd" collapsible="true" defaultSelectionEntryId="55c7-59ce-0444-9173" hidden="false">
                       <constraints>
                         <constraint id="a998-8aa8-95f8-8626" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
                         <constraint id="f3a2-06a2-e5a6-01dd" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
@@ -7146,14 +7139,13 @@ Enemy Units Engaged with this Unit may not shed Suppression Tokens.</description
             </profile>
           </profiles>
           <selectionEntries>
-            <selectionEntry name="Special Rules" id="97c2-c926-4380-f2a5" hidden="false" import="true" type="upgrade">
+            <selectionEntry name="Special Rules" id="97c2-c926-4380-f2a5" hidden="false" import="true" sortIndex="2" type="upgrade">
               <constraints>
                 <constraint id="5c6d-b0f2-2b9c-9803-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                 <constraint id="5c6d-b0f2-2b9c-9803-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
               </constraints>
               <entryLinks>
                 <entryLink name="Battlefield Preparation" id="9e42-7007-ee7d-2826" hidden="false" import="true" targetId="e29a-356e-d59f-6017" type="selectionEntry"/>
-                <entryLink name="Fortification Reference" id="a09f-4d78-aacd-0042" hidden="false" import="true" targetId="0aea-85e9-a44d-1c1f" type="selectionEntry"/>
                 <entryLink name="Logistics" id="d075-9407-e81c-f59f" hidden="false" import="true" targetId="45b3-057e-82e3-152b" type="selectionEntry"/>
                 <entryLink name="Rapid Deployment" id="642d-00e5-ff47-db34" hidden="false" import="true" targetId="fc04-d423-d161-6603" type="selectionEntry"/>
               </entryLinks>
@@ -7173,19 +7165,19 @@ Enemy Units Engaged with this Unit may not shed Suppression Tokens.</description
             </selectionEntry>
           </selectionEntries>
           <selectionEntryGroups>
-            <selectionEntryGroup name="Fire Teams" id="3d5c-8e6d-be76-5275" hidden="false">
+            <selectionEntryGroup name="Fire Teams" id="3d5c-8e6d-be76-5275" hidden="false" sortIndex="1">
               <constraints>
                 <constraint id="5cd6-eb5b-41f7-46d3-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="2"/>
                 <constraint id="5cd6-eb5b-41f7-46d3-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="2"/>
               </constraints>
               <selectionEntries>
-                <selectionEntry name="Fire Team Anna" id="a0b3-d888-3ed5-b742" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Anna" id="a0b3-d888-3ed5-b742" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="7e76-8081-1420-a909-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="7e76-8081-1420-a909-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="0591-1970-d0b3-ed51" defaultSelectionEntryId="0c2c-0543-0c9e-42db" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="0591-1970-d0b3-ed51" collapsible="true" defaultSelectionEntryId="0c2c-0543-0c9e-42db" hidden="false">
                       <constraints>
                         <constraint id="cd0c-62cb-aa4b-c6e5" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="d937-e1bb-b411-23ed" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
@@ -7226,13 +7218,13 @@ Enemy Units Engaged with this Unit may not shed Suppression Tokens.</description
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Boris" id="f560-3a84-1c39-cf98" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Boris" id="f560-3a84-1c39-cf98" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="a2f7-abde-329a-9b76-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="a2f7-abde-329a-9b76-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="7604-1543-9ee4-bd7f" defaultSelectionEntryId="0c2c-0543-0c9e-42db" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="7604-1543-9ee4-bd7f" collapsible="true" defaultSelectionEntryId="0c2c-0543-0c9e-42db" hidden="false">
                       <constraints>
                         <constraint id="d12c-f89e-f2bf-ce11" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="8be3-23d5-98dd-84d2" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
@@ -7303,7 +7295,6 @@ Enemy Units Engaged with this Unit may not shed Suppression Tokens.</description
               </constraints>
               <entryLinks>
                 <entryLink name="Catastrophic Detonation" id="0098-305b-68f2-8674" hidden="false" import="true" targetId="6361-ef6f-71fb-f939" type="selectionEntry"/>
-                <entryLink name="Fortification Reference" id="9a28-a7d4-7219-6d30" hidden="false" import="true" targetId="0aea-85e9-a44d-1c1f" type="selectionEntry"/>
               </entryLinks>
               <selectionEntries>
                 <selectionEntry name="Drevlian Fire" id="d460-85c4-ec37-6dec" hidden="false" import="true" sortIndex="1" type="upgrade">
@@ -7850,13 +7841,13 @@ Enemy Units Engaged with this Unit may not shed Suppression Tokens.</description
           <selectionEntryGroups>
             <selectionEntryGroup name="Fire Teams" id="4c0a-82f2-0b33-7ad1" hidden="false" sortIndex="1">
               <selectionEntries>
-                <selectionEntry name="Fire Team One" id="405c-1306-daf3-70a5" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team One" id="405c-1306-daf3-70a5" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="6ca1-9010-198b-60d5-min" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
                     <constraint id="6ca1-9010-198b-60d5-max" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="80ce-1a83-be8b-d4cd" defaultSelectionEntryId="e867-5bc9-6f31-66bc" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="80ce-1a83-be8b-d4cd" collapsible="true" defaultSelectionEntryId="e867-5bc9-6f31-66bc" hidden="false">
                       <constraints>
                         <constraint id="9613-c97d-fb48-cd16" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="0d22-2567-62fe-cf8f" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
@@ -7895,12 +7886,12 @@ Enemy Units Engaged with this Unit may not shed Suppression Tokens.</description
                     </selectionEntryGroup>
                   </selectionEntryGroups>
                 </selectionEntry>
-                <selectionEntry name="Fire Team Two" id="2760-423b-b881-223b" hidden="false" import="true" type="upgrade">
+                <selectionEntry name="Fire Team Two" id="2760-423b-b881-223b" collapsible="true" hidden="false" import="true" type="upgrade">
                   <constraints>
                     <constraint id="cd06-ace6-c0a4-27d9" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="1"/>
                   </constraints>
                   <selectionEntryGroups>
-                    <selectionEntryGroup name="Team Members" id="08fe-8198-e751-b147" defaultSelectionEntryId="e867-5bc9-6f31-66bc" hidden="false">
+                    <selectionEntryGroup name="Team Members" id="08fe-8198-e751-b147" collapsible="true" defaultSelectionEntryId="e867-5bc9-6f31-66bc" hidden="false">
                       <constraints>
                         <constraint id="d1a8-a55e-1f23-2bda" field="selections" includeChildSelections="false" scope="parent" shared="true" type="max" value="5"/>
                         <constraint id="3ec8-83d7-0a4f-fa14" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="5"/>
@@ -8790,7 +8781,7 @@ Each time a Unit in this Army performs Last Rites, this Unit must immediately pe
     </selectionEntryGroup>
     <selectionEntryGroup name="Rail" id="447c-962b-407c-35b0" hidden="false">
       <selectionEntries>
-        <selectionEntry name="BP-26 &quot;Gulyay-Gorod&quot; Armored Train Engine" id="d125-7cd7-8e6a-ad1f" hidden="false" import="true" type="unit">
+        <selectionEntry name="BP-26 &quot;Gulyay-Gorod&quot; Armored Train Engine" id="d125-7cd7-8e6a-ad1f" hidden="false" import="true" sortIndex="1" type="unit">
           <constraints>
             <constraint id="8967-7880-4f4b-8b21" field="selections" includeChildSelections="false" scope="parent" shared="true" type="min" value="1"/>
           </constraints>
@@ -8802,6 +8793,7 @@ Each time a Unit in this Army performs Last Rites, this Unit must immediately pe
           </costs>
           <infoLinks>
             <infoLink name="Railhead" id="d311-704a-5cb8-427e" hidden="false" targetId="1a0b-015f-4935-3a7e" type="profile"/>
+            <infoLink name="Vehicle Actions" id="e928-4e4f-e59f-49f4" hidden="false" targetId="ed5a-9492-6407-a9f1" type="profile"/>
           </infoLinks>
           <profiles>
             <profile name="BP-26 &quot;Gulyay-Gorod&quot; Armored Train Engine" id="4601-82fe-1d3f-65a7" hidden="false" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition">
@@ -8809,7 +8801,7 @@ Each time a Unit in this Army performs Last Rites, this Unit must immediately pe
                 <characteristic name="Composition" typeId="1f57-7b47-fc27-63ac">1x Turret (1x Mantlet, 1x Coaxial, 1x Rear Mount, 0-1x Pintle Mount), 2x Turret (Mantlet)</characteristic>
                 <characteristic name="Keywords" typeId="8b2b-8745-edb5-df14">RUS, (CORE) Rail, Vehicle, Heavy</characteristic>
                 <characteristic name="Base Size" typeId="d264-e5f6-d2b5-2624">N/A</characteristic>
-                <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">3-5</characteristic>
+                <characteristic name="Models in Unit" typeId="79fc-3188-cd1e-2b49">1</characteristic>
                 <characteristic name="Upgrade Slots" typeId="a4fe-57aa-eb89-f8f4">0</characteristic>
               </characteristics>
             </profile>
@@ -9024,7 +9016,7 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
                   </constraints>
                   <rules>
                     <rule name="Armored Train Engine" id="171f-38a0-a257-19b5" hidden="false">
-                      <description>When this Model moves, all Models connected to it Move as well.</description>
+                      <description>When this Model moves, all Models connected to it Move as well. This Unit may not be subject to any kind of Forced movement.</description>
                     </rule>
                   </rules>
                 </selectionEntry>
@@ -9032,13 +9024,16 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
             </selectionEntry>
           </selectionEntries>
         </selectionEntry>
-        <selectionEntry name="Armored Train Carriage" id="ec3a-7d0a-7954-33db" hidden="false" import="true" type="unit">
+        <selectionEntry name="Armored Train Carriage" id="ec3a-7d0a-7954-33db" hidden="false" import="true" sortIndex="2" type="unit">
           <costs>
             <cost name="Munitions" typeId="Points" value="-30"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <infoLinks>
+            <infoLink name="Carriage Actions" id="a219-c615-f710-9038" hidden="false" targetId="1761-68e7-b0e6-e086" type="profile"/>
+          </infoLinks>
           <profiles>
             <profile name="BP-21 &quot;Gulyay-Gorod&quot; Armored Train Carriage" id="1bf5-5791-797b-5c66" hidden="false" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition">
               <characteristics>
@@ -9196,13 +9191,16 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
             </selectionEntry>
           </selectionEntries>
         </selectionEntry>
-        <selectionEntry name="Armored Train Artillery Carriage" id="ffc1-f3be-f269-04ff" hidden="false" import="true" type="unit">
+        <selectionEntry name="Armored Train Artillery Carriage" id="ffc1-f3be-f269-04ff" hidden="false" import="true" sortIndex="5" type="unit">
           <costs>
             <cost name="Munitions" typeId="Points" value="-30"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <infoLinks>
+            <infoLink name="Carriage Actions" id="7a96-2f9f-09e5-de15" hidden="false" targetId="1761-68e7-b0e6-e086" type="profile"/>
+          </infoLinks>
           <profiles>
             <profile name="BP-21 &quot;Gulyay-Gorod&quot; Armored Train Artillery Carriage" id="3745-4563-a1ea-c13f" hidden="false" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition">
               <characteristics>
@@ -9293,13 +9291,16 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
             </selectionEntry>
           </selectionEntries>
         </selectionEntry>
-        <selectionEntry name="Armored Train Cloud Engine Carriage" id="8dde-59e1-b227-cbb5" hidden="false" import="true" type="unit">
+        <selectionEntry name="Armored Train Cloud Engine Carriage" id="8dde-59e1-b227-cbb5" hidden="false" import="true" sortIndex="3" type="unit">
           <costs>
             <cost name="Munitions" typeId="Points" value="-30"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <infoLinks>
+            <infoLink name="Carriage Actions" id="06f2-7837-d4ae-0bb6" hidden="false" targetId="1761-68e7-b0e6-e086" type="profile"/>
+          </infoLinks>
           <profiles>
             <profile name="BP-21 &quot;Gulyay-Gorod&quot; Armored Train Cloud Engine Carriage" id="dd47-7e86-963d-a6c9" hidden="false" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition">
               <characteristics>
@@ -9414,7 +9415,7 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
             </selectionEntry>
           </selectionEntries>
         </selectionEntry>
-        <selectionEntry name="Armored Train Command Carriage" id="e973-e89d-6022-7f82" hidden="false" import="true" type="unit">
+        <selectionEntry name="Armored Train Command Carriage" id="e973-e89d-6022-7f82" hidden="false" import="true" sortIndex="4" type="unit">
           <costs>
             <cost name="Munitions" typeId="Points" value="-30"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
@@ -9424,6 +9425,9 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
           <entryLinks>
             <entryLink name="Officer Upgrades" id="9f17-3b9c-ad21-7493" hidden="false" import="true" targetId="76a7-ae12-5d20-f79a" type="selectionEntryGroup"/>
           </entryLinks>
+          <infoLinks>
+            <infoLink name="Carriage Actions" id="5780-ba2c-7bef-3f08" hidden="false" targetId="1761-68e7-b0e6-e086" type="profile"/>
+          </infoLinks>
           <profiles>
             <profile name="BP-21 &quot;Gulyay-Gorod&quot; Armored Train Command Carriage" id="0ea1-6790-375c-a524" hidden="false" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition">
               <characteristics>
@@ -9515,13 +9519,16 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
             </selectionEntry>
           </selectionEntries>
         </selectionEntry>
-        <selectionEntry name="Fortified Train Firing Carriage" id="d908-4498-5b60-8f49" hidden="false" import="true" type="unit">
+        <selectionEntry name="Fortified Train Firing Carriage" id="d908-4498-5b60-8f49" hidden="false" import="true" sortIndex="6" type="unit">
           <costs>
             <cost name="Munitions" typeId="Points" value="-15"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
             <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
           </costs>
+          <infoLinks>
+            <infoLink name="Carriage Actions" id="17de-96cc-146f-c0cd" hidden="false" targetId="1761-68e7-b0e6-e086" type="profile"/>
+          </infoLinks>
           <profiles>
             <profile name="BP-21 &quot;Gulyay-Gorod&quot; Armored Train Firing Carriage" id="cf5f-b1f7-dac7-2ecf" hidden="false" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition">
               <characteristics>
@@ -9589,13 +9596,16 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
             </selectionEntry>
           </selectionEntries>
         </selectionEntry>
-        <selectionEntry name="Train Troop Carriage" id="d41d-944c-c130-de84" hidden="false" import="true" type="unit">
+        <selectionEntry name="Train Troop Carriage" id="d41d-944c-c130-de84" hidden="false" import="true" sortIndex="8" type="unit">
           <costs>
-            <cost name="Munitions" typeId="Points" value="-15"/>
+            <cost name="Munitions" typeId="Points" value="-5"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
           </costs>
+          <infoLinks>
+            <infoLink name="Carriage Actions" id="ed64-76bb-62ef-7cf9" hidden="false" targetId="1761-68e7-b0e6-e086" type="profile"/>
+          </infoLinks>
           <profiles>
             <profile name="Train Troop Carriage" id="08f6-2230-2631-0c7f" hidden="false" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition">
               <characteristics>
@@ -9637,6 +9647,7 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
               </constraints>
               <entryLinks>
                 <entryLink name="Fixed Loadout" id="7916-b434-907b-92cd" hidden="false" import="true" targetId="3598-8a56-38dd-4abf" type="selectionEntry"/>
+                <entryLink name="Trailer" id="9659-88c9-cd43-bf63" hidden="false" import="true" targetId="dc21-0be8-4fb7-6be9" type="selectionEntry"/>
               </entryLinks>
               <selectionEntries>
                 <selectionEntry name="Train Carriage" id="20ab-dc95-bd16-c5d6" hidden="false" import="true" type="upgrade">
@@ -9664,7 +9675,7 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
                   </constraints>
                   <rules>
                     <rule name="Troop Carriage" id="1bcd-7789-7504-d360" hidden="false">
-                      <description>Once per Game, during this Model&apos;s activation, as a Difficult Action, you may use the Reinforcements Special Requisition. ignore the end of round timing requirement. If you do, the selected Unit returns with all Models, and is deployed with 4&quot; of this Model.</description>
+                      <description>Once per Game, instead of Activating a Unit, you may use the Reinforcements Special Requisition ignoring the end of round timing requirement. If you do, the selected Unit returns with all Models, and is deployed with 4&quot; of this Model.</description>
                     </rule>
                   </rules>
                 </selectionEntry>
@@ -9672,13 +9683,16 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
             </selectionEntry>
           </selectionEntries>
         </selectionEntry>
-        <selectionEntry name="Flatbed Train Carriage" id="6a57-ab2c-e25c-1c63" hidden="false" import="true" type="unit">
+        <selectionEntry name="Flatbed Train Carriage" id="6a57-ab2c-e25c-1c63" hidden="false" import="true" sortIndex="7" type="unit">
           <costs>
-            <cost name="Munitions" typeId="Points" value="-15"/>
+            <cost name="Munitions" typeId="Points" value="-5"/>
             <cost name="Supply" typeId="284c-5503-e866-a2e0" value="0"/>
             <cost name="Intel" typeId="2f82-38f2-c47a-db0a" value="0"/>
-            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="1"/>
+            <cost name="Activations" typeId="a4ae-e848-77a7-6d45" value="0"/>
           </costs>
+          <infoLinks>
+            <infoLink name="Carriage Actions" id="26c0-54de-494c-3034" hidden="false" targetId="1761-68e7-b0e6-e086" type="profile"/>
+          </infoLinks>
           <profiles>
             <profile name="Train Flatbed Carriage" id="8e24-83bb-ea4a-be83" hidden="false" typeId="0322-11e4-8667-bbe3" typeName="Unit Composition">
               <characteristics>
@@ -9720,6 +9734,7 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
               </constraints>
               <entryLinks>
                 <entryLink name="Fixed Loadout" id="625e-a6a0-ccfa-865e" hidden="false" import="true" targetId="3598-8a56-38dd-4abf" type="selectionEntry"/>
+                <entryLink name="Trailer" id="afe0-f1a7-aa92-2adc" hidden="false" import="true" targetId="dc21-0be8-4fb7-6be9" type="selectionEntry"/>
               </entryLinks>
               <selectionEntries>
                 <selectionEntry name="Train Carriage" id="d898-8f24-9457-b3cc" hidden="false" import="true" type="upgrade">
@@ -9743,7 +9758,7 @@ Additional Rail Segments may be built by Engineer Units at the cost of 2SP per R
                 <selectionEntry name="Flatbed" id="3a5c-dc26-f99f-5d20" hidden="false" import="true" type="upgrade">
                   <rules>
                     <rule name="Flatbed" id="ac9e-0287-80f1-8bb8" hidden="false">
-                      <description>Once per Game, during this Model&apos;s activation, as a Difficult Action, you may Unload Cargo, if you do, select a Destroyed Vehicle in your Army. At a cost of 1SP for every 5 Maximum HP that Unit has, you may redeploy it at full HP within 4&quot; of this Unit.</description>
+                      <description>Once per Game, instead of Activating a Unit, you may Unload Cargo, if you do, select a Destroyed Vehicle in your Army. At a cost of 1SP for every 5 Maximum HP that Unit has, you may redeploy it at full HP within 4&quot; of this Unit.</description>
                     </rule>
                   </rules>
                 </selectionEntry>
